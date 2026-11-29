@@ -1813,7 +1813,9 @@ window.MAPPA_DATI={"edifici":{"type":"FeatureCollection","features":[{"type":"Fe
       }).join("") + "</ol>"));
 
     // 6. Costi
-    var sm = p.stima || {};
+    // Niente stima dei costi per gli edifici in uso: non c'è niente da riaprire (Antonio, 29/11/2026)
+    var inUso = !es && uso(p) === "in_uso";
+    var sm = inUso ? {} : (p.stima || {});
     var conStima = sm.min_eur != null && sm.max_eur != null;
     var costi = conStima ?
       '<p class="forchetta">Tra ' + esc(numIt(sm.min_eur)) + " € e " + esc(numIt(sm.max_eur)) + " €</p>" +
@@ -1829,7 +1831,7 @@ window.MAPPA_DATI={"edifici":{"type":"FeatureCollection","features":[{"type":"Fe
     var fotoNostre = foto.filter(function (f) { return f.origine !== "online"; });
     if (!fotoNostre.length && !p.verifica) manca.push([foto.length ? "Le foto del sopralluogo" : "Le foto", "facciata, ingresso e intorno, solo dall'esterno e senza persone né targhe."]);
     if (!st.length) manca.push(["La storia", "dalla ricerca d'archivio e dall'accesso agli atti: ogni passaggio con la sua fonte."]);
-    if (!conStima) manca.push(["La stima dei costi per riaprirlo", 'dopo il sopralluogo, con un tecnico: una stima di massima, non una perizia. <a href="#metodo">Come si fanno le stime</a>']);
+    if (!conStima && !inUso) manca.push(["La stima dei costi per riaprirlo", 'dopo il sopralluogo, con un tecnico: una stima di massima, non una perizia. <a href="#metodo">Come si fanno le stime</a>']);
     if (manca.length) h.push(sezione(x + "manca", "Cosa manca ancora", '<ul class="manca">' + manca.map(function (m) {
       return "<li><i></i><div><b>" + esc(m[0]) + "</b><span>" + m[1] + "</span></div></li>"; }).join("") + "</ul>" +
       (es ? "" : '<p class="nota">Lo conosci? <a ' + linkScrivici(p.id) + ">Raccontaci questo edificio</a>.</p>")));
@@ -1876,6 +1878,7 @@ window.MAPPA_DATI={"edifici":{"type":"FeatureCollection","features":[{"type":"Fe
       [!!p.data_sopralluogo, "Visto sul posto", p.data_sopralluogo ? dataIt(p.data_sopralluogo) : "stato, dall'esterno"],
       [foto.filter(function (f) { return f.origine !== "online"; }).length > 0, "Foto del sopralluogo", "senza persone né targhe"], [(p.storia || []).length > 0, "Storia", "archivio e accesso agli atti"],
       [p.stima && p.stima.min_eur != null, "Stima dei costi", "con un tecnico"]];
+    if (inUso) passi.pop();
     h.push('<section class="sez"><h2>A che punto è</h2><ul class="tracc">' + passi.map(function (s) {
       return "<li" + (s[0] ? ' class="si"' : "") + "><i>" + (s[0] ? "✓" : "") + "</i><div><b>" + esc(s[1]) + "</b><span>" + esc(s[2]) + "</span></div></li>";
     }).join("") + "</ul></section>");
