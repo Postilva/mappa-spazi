@@ -29,21 +29,14 @@
     "verificata": false
   },
   "quartiere": "",
-  "stato": "da_verificare",
+  "stato": "in_uso",
   "data_sopralluogo": "2026-11-29",
   "autori": [],
-  "foto": [
-    {
-      "file": "img/sop-319-63565-1.jpg",
-      "descrizione": "Il chiosco con l'insegna",
-      "data": "2026-11-29",
-      "origine": "sopralluogo"
-    }
-  ],
+  "foto": [],
   "storia": [
     {
       "data": "2026-11-29",
-      "testo": "Chiosco con l'insegna «Onbus.it» e distributori automatici; chiuso di domenica. Da capire se è una biglietteria o il servizio igienico della fermata, come detto da chi era sul posto.",
+      "testo": "Servizio igienico della fermata dei bus al porto mercantile, accanto al terminal Kyma (secondo chi era sul posto); chiuso la domenica. Foto da rifare.",
       "fonte": "sopralluogo Postilva del 29/11/2026, dall'esterno",
       "chiusura": false
     }
@@ -83,5 +76,5 @@
     }
   ],
   "ultima_modifica": "2026-11-29",
-  "uso_verificato": "da_capire"
+  "uso_verificato": "in_uso"
 }
