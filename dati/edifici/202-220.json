@@ -18,7 +18,7 @@
       "categoria_descrizione": "Abitazione di tipo economico"
     }
   ],
-  "nome": "",
+  "nome": "Ex istituto «F.S. Nitti»",
   "indirizzo": "",
   "lat": 40.4972915,
   "lon": 17.2301465,
@@ -35,11 +35,43 @@
     "verificata": false
   },
   "quartiere": "Tamburi",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "abbandonato",
+  "data_sopralluogo": "2026-11-29",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-202-220-1.jpg",
+      "descrizione": "Il complesso dalla strada",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-202-220-2.jpg",
+      "descrizione": "Un corpo dell'edificio",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-202-220-3.jpg",
+      "descrizione": "Pensilina dell'ingresso con la scritta",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-202-220-4.jpg",
+      "descrizione": "Facciata, finestre rotte",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "2026-11-29",
+      "testo": "Complesso scolastico chiuso e in abbandono: finestre rotte, rifiuti e vegetazione nel cortile. Sulla pensilina dell'ingresso la scritta «… di Stato per i servizi commerciali e turistici \"F.S. Nitti\"». Edificio molto grande, su due piani.",
+      "fonte": "sopralluogo Postilva del 29/11/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -74,5 +106,6 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-11-29",
+  "uso_verificato": "chiuso"
 }

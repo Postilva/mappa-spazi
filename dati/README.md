@@ -58,7 +58,7 @@ Attenzione: una particella non è sempre un edificio (può contenere più corpi 
 | `superficie_m2`, `uso_originario` | sopralluogo e ricerca d'archivio |
 | `stato` | sopralluogo: `in_uso`, `chiuso`, `abbandonato`, `rudere`, `da_verificare` |
 | `data_sopralluogo`, `autori` | sopralluogo (solo nomi) |
-| `foto` | sopralluogo |
+| `foto` | sopralluogo: file in `sito/src/img/sop-<id>-<n>.jpg` (lato lungo 1200 px, max ~300 KB, senza dati GPS; targhe tagliate), `origine: "sopralluogo"`. Dal 29/11/2026 anche `uso_verificato` (in_uso, chiuso, da_capire) e una voce in `storia` con quello che si è visto |
 | `storia` | ricerca, accesso agli atti (una fonte per ogni passaggio) |
 | `stima` | tecnico (livello 1–3, forchetta, prezzario) |
 | `idee_riuso` | incontri e segnalazioni |

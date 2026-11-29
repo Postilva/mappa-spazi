@@ -29,11 +29,31 @@
     "verificata": false
   },
   "quartiere": "Tamburi",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-11-29",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-203-3295-1.jpg",
+      "descrizione": "Il chiosco",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-203-3295-2.jpg",
+      "descrizione": "Lato con i tavolini",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "2026-11-29",
+      "testo": "Chiosco-bar «Il Chiosco», in attività, aperto anche la domenica.",
+      "fonte": "sopralluogo Postilva del 29/11/2026, dall'esterno",
+      "chiusura": false
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -68,5 +88,6 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-11-29",
+  "uso_verificato": "in_uso"
 }

@@ -29,11 +29,25 @@
     "verificata": false
   },
   "quartiere": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "chiuso",
+  "data_sopralluogo": "2026-11-29",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-319-63562-1.jpg",
+      "descrizione": "Il locale",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "2026-11-29",
+      "testo": "Locale chiuso, apertura murata.",
+      "fonte": "sopralluogo Postilva del 29/11/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -68,5 +82,6 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-11-29",
+  "uso_verificato": "chiuso"
 }

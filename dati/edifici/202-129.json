@@ -47,11 +47,37 @@
     "verificata": false
   },
   "quartiere": "Tamburi",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-11-29",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-202-129-1.jpg",
+      "descrizione": "Facciata dall'incrocio",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-202-129-2.jpg",
+      "descrizione": "Retro e area verde",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-202-129-3.jpg",
+      "descrizione": "Scala esterna e area verde",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "2026-11-29",
+      "testo": "Sede della Circoscrizione Tamburi-Lido Azzurro; al piano terra una farmacia. Da fuori non si capisce se tutti gli uffici siano usati: da riguardare in orario d'ufficio. Nell'area verde accanto, rifiuti a terra.",
+      "fonte": "sopralluogo Postilva del 29/11/2026, dall'esterno",
+      "chiusura": false
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -86,5 +112,6 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-11-29",
+  "uso_verificato": "in_uso"
 }
