@@ -47,25 +47,25 @@
   "foto": [
     {
       "file": "img/sop-203-498-1.jpg",
-      "descrizione": "Viale e area giochi",
+      "descrizione": "Viale e area giochi del Parco di Lulù, accanto alla scuola",
       "data": "2026-11-29",
       "origine": "sopralluogo"
     },
     {
       "file": "img/sop-203-498-2.jpg",
-      "descrizione": "Cartello con gli orari",
+      "descrizione": "Cartello del Parco di Lulù con gli orari",
       "data": "2026-11-29",
       "origine": "sopralluogo"
     },
     {
       "file": "img/sop-203-498-3.jpg",
-      "descrizione": "Casetta nel giardino",
+      "descrizione": "Casetta nel Parco di Lulù",
       "data": "2026-11-29",
       "origine": "sopralluogo"
     },
     {
       "file": "img/sop-203-498-4.jpg",
-      "descrizione": "Cartello del cantiere",
+      "descrizione": "Cartello del cantiere sulle scuole del quartiere",
       "data": "2026-11-29",
       "origine": "sopralluogo"
     }
@@ -73,7 +73,7 @@
   "storia": [
     {
       "data": "2026-11-29",
-      "testo": "Area verde con casette e giochi, tenuta bene: il cartello all'ingresso la indica come «Parco di Lulù» (Comune di Taranto, fondi FAMI 2021-2027), aperto da martedì a domenica 17:00–21:00, chiuso il lunedì. All'ingresso anche il cartello di un cantiere del Commissario straordinario per le bonifiche (ventilazione meccanica nei plessi Vico, De Carolis, Deledda, Giusti e Gabelli). Da chiarire il rapporto con la scuola «Gabelli» dell'anagrafe.",
+      "testo": "Scuola «Gabelli», in uso secondo l'anagrafe del Ministero. Accanto alla scuola c'è il «Parco di Lulù», area verde con casette e giochi tenuta bene (Comune di Taranto, fondi FAMI 2021-2027; aperto da martedì a domenica 17:00–21:00, chiuso il lunedì). Da capire se il parco è nella stessa particella. All'ingresso anche il cartello di un cantiere del Commissario straordinario per le bonifiche (ventilazione meccanica nei plessi Vico, De Carolis, Deledda, Giusti e Gabelli).",
       "fonte": "sopralluogo Postilva del 29/11/2026, dall'esterno",
       "chiusura": false
     }
