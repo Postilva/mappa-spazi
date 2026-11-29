@@ -12,7 +12,7 @@
       "categoria_descrizione": "Stazioni per servizi di trasporto terrestri, marittimi ed aerei"
     }
   ],
-  "nome": "",
+  "nome": "Locale murato al terminal bus del porto",
   "indirizzo": "",
   "lat": 40.4812072,
   "lon": 17.224563,
@@ -48,8 +48,13 @@
   ],
   "storia": [
     {
+      "data": "prima ?",
+      "testo": "Cosa c'era qui e da quando è murato: non lo sappiamo.",
+      "buco": true
+    },
+    {
       "data": "2026-11-29",
-      "testo": "Locale chiuso, aperture murate. Rifiuti nell'aiuola accanto.",
+      "testo": "Chiuso, con le aperture murate.",
       "fonte": "sopralluogo Postilva del 29/11/2026, dall'esterno",
       "chiusura": true
     }
@@ -89,5 +94,38 @@
     }
   ],
   "ultima_modifica": "2026-11-29",
-  "uso_verificato": "chiuso"
+  "uso_verificato": "chiuso",
+  "scheda": {
+    "tipo": "chiuso",
+    "in_breve": [
+      "Piccolo locale del Comune al porto mercantile, accanto al terminal dei bus.",
+      "Oggi è chiuso: le aperture sono murate.",
+      "Non sappiamo da quando né perché: lo chiediamo al Comune."
+    ],
+    "visto": [
+      [
+        "Aperto?",
+        "No: porte e finestre murate."
+      ],
+      [
+        "Com'è messo",
+        "Le pareti esterne sono state intonacate di bianco, in buono stato. Rifiuti nell'aiuola accanto."
+      ],
+      [
+        "Intorno",
+        "Il piazzale del terminal bus, con altri locali uguali."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Da quando è chiuso, e perché è stato murato?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Ci sono progetti per riusarlo o assegnarlo?",
+        "stato": "da_inviare"
+      }
+    ],
+    "conosci": "Ricordi cosa c'era qui, prima che fosse murato? Raccontacelo."
+  }
 }

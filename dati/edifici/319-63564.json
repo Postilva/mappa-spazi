@@ -12,7 +12,7 @@
       "categoria_descrizione": "Stazioni per servizi di trasporto terrestri, marittimi ed aerei"
     }
   ],
-  "nome": "",
+  "nome": "Biglietteria Kyma Mobilità",
   "indirizzo": "",
   "lat": 40.4812895,
   "lon": 17.2240052,
@@ -83,5 +83,25 @@
     }
   ],
   "ultima_modifica": "2026-11-29",
-  "uso_verificato": "in_uso"
+  "uso_verificato": "in_uso",
+  "scheda": {
+    "tipo": "in_uso",
+    "chi_ce": "La <b>biglietteria di Kyma Mobilità</b> del terminal bus del porto.",
+    "visto": [
+      [
+        "Aperto?",
+        "Chiusa la domenica; secondo il personale della biglietteria è aperta nei giorni feriali."
+      ],
+      [
+        "Com'è messo",
+        "In buono stato."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "A che titolo Kyma Mobilità usa il locale?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }

@@ -66,14 +66,30 @@
   ],
   "storia": [
     {
+      "data": "1960-10-01",
+      "testo": "Nasce l'Istituto professionale «F.S. Nitti», dalla trasformazione della scuola tecnico-commerciale «Galileo Galilei» (1939). Sede centrale in via D'Aquino.",
+      "fonte": "IPSSCT «F.S. Nitti», Piano dell'offerta formativa a.s. 2010/11, pag. 2",
+      "chiusura": false
+    },
+    {
+      "data": "anni ?",
+      "testo": "Il Nitti si trasferisce qui, in via Archimede. Non sappiamo in che anno.",
+      "buco": true
+    },
+    {
       "data": "prima del 2009",
-      "testo": "Sede dell'Istituto professionale di Stato per i servizi commerciali e turistici «F.S. Nitti», arrivato qui dalla sede di via D'Aquino; poi trasferito in viale Trentino e, dall'anno scolastico 2009/10, in via Umbria. Anni esatti da verificare.",
+      "testo": "La scuola lascia via Archimede per viale Trentino; dal 2009/10 è in via Umbria.",
       "fonte": "IPSSCT «F.S. Nitti», Piano dell'offerta formativa a.s. 2010/11, pag. 2 (studentitaranto.com/pof/nitti_pof_2010-2011.pdf)",
       "chiusura": false
     },
     {
+      "data": "dopo ?",
+      "testo": "Cosa è successo dopo: altri usi? da quando è vuoto? Lo chiediamo al Comune.",
+      "buco": true
+    },
+    {
       "data": "2026-11-29",
-      "testo": "Complesso scolastico chiuso e in abbandono: finestre rotte, rifiuti e vegetazione nel cortile. Sulla pensilina dell'ingresso la scritta «… di Stato per i servizi commerciali e turistici \"F.S. Nitti\"». Edificio molto grande, su due piani.",
+      "testo": "Chiuso e in abbandono.",
       "fonte": "sopralluogo Postilva del 29/11/2026, dall'esterno",
       "chiusura": true
     }
@@ -121,5 +137,50 @@
   ],
   "ultima_modifica": "2026-11-29",
   "uso_verificato": "chiuso",
-  "uso_originario": "scuola: Istituto professionale di Stato per i servizi commerciali e turistici «F.S. Nitti» (vedi la storia)"
+  "uso_originario": "scuola: Istituto professionale di Stato per i servizi commerciali e turistici «F.S. Nitti» (vedi la storia)",
+  "scheda": {
+    "tipo": "chiuso",
+    "in_breve": [
+      "Era una sede dell'istituto professionale per il commercio e il turismo «F.S. Nitti».",
+      "Oggi è chiuso e in abbandono. È del Comune di Taranto.",
+      "Non sappiamo da quando è vuoto né se ci sono progetti: lo chiediamo al Comune."
+    ],
+    "visto": [
+      [
+        "Aperto?",
+        "No, chiuso. Nessuna attività."
+      ],
+      [
+        "Com'è messo",
+        "Degradato: finestre rotte, rifiuti e vegetazione nei cortili, ramaglie ammucchiate sotto la pensilina."
+      ],
+      [
+        "Scritte",
+        "Sulla pensilina dell'ingresso: «… di Stato per i servizi commerciali e turistici \"F.S. Nitti\"»."
+      ],
+      [
+        "Com'è fatto",
+        "Più corpi su due piani, collegati da un porticato."
+      ],
+      [
+        "Da rifare",
+        "Foto dal lato di via Grazia Deledda, per capire fin dove arriva il complesso."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Da quando l'edificio non è usato, e perché?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Dopo il Nitti ha avuto altri usi? Chi l'ha usato?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Ci sono progetti, finanziamenti o verifiche di sicurezza in corso?",
+        "stato": "da_inviare"
+      }
+    ],
+    "conosci": "Hai studiato o insegnato al Nitti in via Archimede? Ricordi quando ha chiuso, o hai un'idea su cosa potrebbe diventare? Raccontacelo: ci aiuta a ricostruire la storia dell'edificio."
+  }
 }

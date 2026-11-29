@@ -78,3 +78,23 @@ Posizioni di tutte le particelle con fabbricati dell'elenco 2024, dalla cartogra
 | `da-localizzare.csv` | Particelle dell'elenco non trovate nella cartografia: nessuna scheda, nessuna posizione stimata |
 
 La cartella `tamburi/` resta com'era (confine di lavoro, fogli, primo filtro): è la base del quartiere pilota.
+
+## Schede dopo il sopralluogo: tre tipi (29/11/2026, Antonio)
+
+Una scheda vista sul posto ha il campo `scheda`, compilato a mano dopo il sopralluogo; il sito la disegna nel nuovo modo (`disegnaSchedaVista` in `sito/src/app.js`). Le schede senza `scheda` restano con il disegno di prima.
+
+| Campo | Per | Contenuto |
+|---|---|---|
+| `scheda.tipo` | tutte | `chiuso` (scheda d'inchiesta), `in_uso` (scheda corta), `da_capire` |
+| `scheda.in_breve` | chiuso | tre righe: cos'era, com'è, cosa non sappiamo |
+| `scheda.chi_ce` | in uso | chi lo usa oggi (si può usare `<b>`) |
+| `scheda.sappiamo`, `scheda.non_sappiamo` | da capire | elenchi |
+| `scheda.torna` | da capire | `quando` (AAAA-MM-GG o vuoto = «da fissare»), `cosa`, `perche` |
+| `scheda.visto` | tutte | coppie `[voce, testo]`: «Aperto?», «Com'è messo», «Scritte», «Da rifare»… |
+| `scheda.catasto_strani` | da capire (e altre) | subalterni che non tornano con l'uso di oggi, evidenziati |
+| `scheda.domande` | tutte | `{testo, stato, data, risposta, url}`; `stato`: `da_inviare`, `inviata`, `risposta`, `senza_risposta` |
+| `scheda.conosci` | chiuso | testo dell'invito «Lo conosci?» (porta al modulo «Scrivici») |
+| `scheda.segnala` | tutte | frase in più in «Segnala un errore» |
+| `storia[].buco` | tutte | `true` = passaggio che non conosciamo ancora (tratteggiato) |
+
+Regole: la stima dei costi compare solo nelle schede `chiuso`; la storia compare nelle schede `chiuso` e nelle altre solo se ha qualcosa oltre al sopralluogo.

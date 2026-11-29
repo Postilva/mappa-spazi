@@ -12,7 +12,7 @@
       "categoria_descrizione": "Biblioteche, pinacoteche, musei, gallerie, accademie, che non hanno sede in edifici della categoria A/9"
     }
   ],
-  "nome": "",
+  "nome": "Biblioteca di quartiere «Marco Motolese»",
   "indirizzo": "",
   "lat": 40.4921391,
   "lon": 17.2248334,
@@ -101,5 +101,34 @@
     }
   ],
   "ultima_modifica": "2026-11-29",
-  "uso_verificato": "in_uso"
+  "uso_verificato": "in_uso",
+  "scheda": {
+    "tipo": "in_uso",
+    "chi_ce": "Una biblioteca di quartiere, costituita dall'<b>Associazione culturale «Marco Motolese»</b>. Sul cancello anche i cartelli <b>«Spazio giovani»</b> e <b>«Auser – Circolo Tamburi»</b>.",
+    "visto": [
+      [
+        "Aperto?",
+        "Sembra attiva. Era domenica e il cancello era chiuso."
+      ],
+      [
+        "Com'è messo",
+        "Bene: edificio basso con portico, viale e giardino curati."
+      ],
+      [
+        "Scritte",
+        "Targa: «Biblioteca \"Marco Motolese\" costituita dall'Associazione culturale \"Marco Motolese\"»."
+      ],
+      [
+        "Orari",
+        "Non leggibili dalla strada. Da guardare in un giorno feriale."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "A che titolo l'associazione usa l'edificio: concessione, comodato, affitto? Fino a quando?",
+        "stato": "da_inviare"
+      }
+    ],
+    "segnala": "Sei della biblioteca? Scrivici gli orari e li mettiamo qui."
+  }
 }

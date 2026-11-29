@@ -12,7 +12,7 @@
       "categoria_descrizione": "Negozi e botteghe"
     }
   ],
-  "nome": "",
+  "nome": "Chiosco-bar «Il Chiosco»",
   "indirizzo": "",
   "lat": 40.4875119,
   "lon": 17.227655,
@@ -89,5 +89,25 @@
     }
   ],
   "ultima_modifica": "2026-11-29",
-  "uso_verificato": "in_uso"
+  "uso_verificato": "in_uso",
+  "scheda": {
+    "tipo": "in_uso",
+    "chi_ce": "Il chiosco-bar <b>«Il Chiosco»</b>, aperto anche la domenica.",
+    "visto": [
+      [
+        "Aperto?",
+        "Sì, era domenica."
+      ],
+      [
+        "Com'è messo",
+        "Buono."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "A che titolo il bar usa il chiosco del Comune? Fino a quando?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }

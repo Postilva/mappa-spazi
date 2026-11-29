@@ -30,7 +30,7 @@
       "categoria_descrizione": "Uffici pubblici"
     }
   ],
-  "nome": "",
+  "nome": "Sede della Circoscrizione Tamburi-Lido Azzurro",
   "indirizzo": "",
   "lat": 40.4948025,
   "lon": 17.2287462,
@@ -73,7 +73,7 @@
   "storia": [
     {
       "data": "2026-11-29",
-      "testo": "Sede della Circoscrizione Tamburi-Lido Azzurro; al piano terra una farmacia. Da fuori non si capisce se tutti gli uffici siano usati: da riguardare in orario d'ufficio. Nell'area verde accanto, rifiuti a terra.",
+      "testo": "Sede della Circoscrizione Tamburi-Lido Azzurro; al piano terra una farmacia. Era domenica: uffici e farmacia chiusi. Da riguardare in orario d'ufficio.",
       "fonte": "sopralluogo Postilva del 29/11/2026, dall'esterno",
       "chiusura": false
     }
@@ -113,5 +113,55 @@
     }
   ],
   "ultima_modifica": "2026-11-29",
-  "uso_verificato": "in_uso"
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "È la sede della Circoscrizione Tamburi-Lido Azzurro.",
+      "Al piano terra c'è una farmacia.",
+      "L'edificio è del Comune."
+    ],
+    "non_sappiamo": [
+      "Se gli uffici ai piani sono tutti usati, o se ci sono locali vuoti.",
+      "Perché due delle quattro unità sono accatastate come scuola.",
+      "A che titolo la farmacia usa il negozio."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Torniamo in un giorno feriale, in orario d'ufficio",
+      "perche": "Per vedere quali uffici sono aperti e leggere le targhe all'ingresso. Era domenica: da fuori non si capiva."
+    },
+    "visto": [
+      [
+        "Aperto?",
+        "No: era domenica, uffici e farmacia chiusi."
+      ],
+      [
+        "Com'è fatto",
+        "Edificio su tre piani, con un portico al piano terra."
+      ],
+      [
+        "Intorno",
+        "Nell'area verde sul retro, rifiuti a terra."
+      ]
+    ],
+    "catasto_strani": [
+      "1",
+      "2"
+    ],
+    "domande": [
+      {
+        "testo": "Quali uffici ci sono oggi nell'edificio, e quanti locali sono inutilizzati?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Le due unità accatastate come scuola che uso hanno oggi?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "A che titolo la farmacia occupa il negozio al piano terra?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }

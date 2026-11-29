@@ -18,7 +18,7 @@
       "categoria_descrizione": "Stazioni per servizi di trasporto terrestri, marittimi ed aerei"
     }
   ],
-  "nome": "",
+  "nome": "Terminal bus Kyma «Porto mercantile»",
   "indirizzo": "",
   "lat": 40.4812901,
   "lon": 17.2242004,
@@ -95,5 +95,29 @@
     }
   ],
   "ultima_modifica": "2026-11-29",
-  "uso_verificato": "in_uso"
+  "uso_verificato": "in_uso",
+  "scheda": {
+    "tipo": "in_uso",
+    "chi_ce": "Il terminal bus «Porto mercantile» di <b>Kyma Mobilità</b>, con un bar e la sala d'attesa.",
+    "visto": [
+      [
+        "Aperto?",
+        "Sì, anche di domenica."
+      ],
+      [
+        "Com'è messo",
+        "In uso; sul marciapiede davanti, rifiuti e transenne a terra."
+      ],
+      [
+        "Scritte",
+        "«Kyma Mobilità – Terminal bus Porto mercantile»."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "A che titolo Kyma Mobilità e il bar usano i locali: concessione, affitto? Fino a quando?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }

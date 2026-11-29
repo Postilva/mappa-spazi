@@ -877,7 +877,155 @@
       '<text x="392" y="252" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="11" fill="' + C.ink3 + '">' + (a ? "≈ " + numIt(a) + " m² · " : "") + "N ↑</text></svg>";
   }
 
+  /* ---------- foto della scheda: copertina + miniature, galleria a schermo intero (Antonio, 29/11/2026) ---------- */
+  function srcFotoScheda(f) {
+    var src = typeof f === "string" ? f : (f.file || f.url || "");
+    if (window.MAPPA_DATI && src && !/^https?:/.test(src)) src = "https://patrimonio.postilva.it/" + src; // pagina unica: le foto stanno sul sito
+    return src;
+  }
+  function creditiFoto(f) {
+    return f.autore ? "Foto: " + (f.pagina ? link(f.pagina, f.autore) : esc(f.autore)) + (f.licenza ? ", " + esc(f.licenza) : "") +
+      (f.origine === "online" ? " · trovata online, non è del sopralluogo" : "") : "";
+  }
+  function htmlGalleria(p) {
+    var foto = p.foto || [];
+    if (!foto.length) return "";
+    galleriaFoto = foto.map(function (f) {
+      return { src: srcFotoScheda(f), descrizione: f.descrizione || "", data: dataIt(f.data || p.data_sopralluogo), crediti: creditiFoto(f) };
+    });
+    var MAX_MINI = 4, resto = foto.length - 1 - MAX_MINI;
+    var bottone = function (i, cls, extra) {
+      var g = galleriaFoto[i];
+      return '<button type="button" class="' + cls + '" data-foto="' + i + '" aria-label="Apri la foto ' + (i + 1) + " di " + foto.length +
+        (g.descrizione ? ": " + esc(g.descrizione) : "") + '"><img src="' + esc(g.src) + '" alt="" loading="' + (i ? "lazy" : "eager") + '">' + (extra || "") + "</button>";
+    };
+    var mini = "";
+    for (var k = 1; k < foto.length && k <= MAX_MINI; k++)
+      mini += bottone(k, "foto-mini", k === MAX_MINI && resto > 0 ? '<span class="foto-altre">+' + resto + "</span>" : "");
+    var tutte = foto.every(function (f) { return f.origine !== "online"; });
+    return '<div class="foto-gal">' + bottone(0, "foto-cop", '<span class="foto-conta">' + foto.length + " foto" +
+        (tutte && p.data_sopralluogo ? " · " + esc(dataIt(p.data_sopralluogo)) : "") + "</span>") +
+      (mini ? '<div class="foto-strip" style="--n:' + Math.min(foto.length - 1, MAX_MINI) + '">' + mini + "</div>" : "") +
+      '<p class="foto-nota">' + (tutte && p.data_sopralluogo ? "Foto del sopralluogo, dall'esterno. " : "") + "Tocca una foto per aprire la galleria.</p></div>";
+  }
+
+  /* ---------- scheda dopo il sopralluogo: tre tipi (Antonio, 29/11/2026) ----------
+     p.scheda.tipo = "chiuso" (scheda d'inchiesta), "in_uso" (scheda corta), "da_capire" (cosa sappiamo / cosa no, quando torniamo).
+     Campi in dati/README.md. Le schede senza p.scheda restano con il disegno di prima. */
+  var STATI_DOMANDA = { da_inviare: "da inviare", inviata: "inviata", risposta: "risposta arrivata", senza_risposta: "senza risposta" };
+  function disegnaSchedaVista(p, box) {
+    var sc = p.scheda, t = sc.tipo, on = p.online || null, h = [], u = uso(p);
+    var chiuso = t === "chiuso", capire = t === "da_capire";
+    var etich = chiuso ? etichetta(STATI, p.stato) : capire ? "Da capire" : "In uso";
+    var ind = etichettaIndietro();
+    h.push('<div class="g"><div class="w scheda-v">');
+    h.push('<div class="sv-nav"><a class="indietro" href="' + esc(ind.href) + '"' + (ind.storia ? " data-indietro" : "") + ">← " + esc(ind.testo) + "</a>" +
+      '<button type="button" class="indietro" data-mostra="' + esc(p.id) + '">Vedi sulla mappa</button></div>');
+    var via = (p.via_vicina || {}).nome;
+    h.push('<header class="sv-testa"><p class="meta-s"><b>' + esc(p.id) + "</b>" + (p.quartiere ? " · " + esc(p.quartiere) : zona(p) ? " · " + esc(zona(p)) : "") +
+      (via ? " · " + esc(via.charAt(0).toLowerCase() + via.slice(1)) : "") + "</p>");
+    h.push('<h1 tabindex="-1">' + esc(titolo(p)) + "</h1>");
+    h.push('<p class="sv-chip"><span class="chip-s" style="color:' + coloreUso(u) + '">' + simbolo(u, 14, !capire) + esc(etich) + "</span>" +
+      (p.data_sopralluogo ? '<span class="chip-s">visto sul posto il ' + esc(dataIt(p.data_sopralluogo)) + "</span>" : "") + "</p>");
+    if (chiuso) h.push('<p class="sv-pericolo"><strong>Non entrare.</strong> Edificio ' + esc(etich.toLowerCase()) + ": può essere pericoloso. Questa scheda serve a conoscerlo, non a visitarlo.</p>");
+    h.push("</header>");
+    h.push(htmlGalleria(p));
+
+    // in cima: in breve (chiuso) · chi c'è oggi (in uso) · cosa sappiamo / cosa no (da capire)
+    if (chiuso && sc.in_breve) h.push('<section class="sv-breve" aria-labelledby="h-breve"><h2 id="h-breve">In breve</h2><ul>' +
+      sc.in_breve.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></section>");
+    if (t === "in_uso" && sc.chi_ce) h.push('<section class="sv-oggi" aria-labelledby="h-oggi"><h2 id="h-oggi">Chi c\'è oggi</h2><p>' + sc.chi_ce + "</p></section>");
+    if (capire) {
+      h.push('<div class="sv-due"><section class="sv-sap" aria-labelledby="h-sap"><h2 id="h-sap">Cosa sappiamo</h2><ul>' + (sc.sappiamo || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></section>" +
+        '<section class="sv-nonsap" aria-labelledby="h-nonsap"><h2 id="h-nonsap">Cosa non sappiamo</h2><ul>' + (sc.non_sappiamo || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></section></div>");
+      if (sc.torna) h.push('<div class="sv-torna"><span class="sv-cal">' + (sc.torna.quando ? esc(dataIt(sc.torna.quando)) : "da<br>fissare") + "</span><p><strong>" + esc(sc.torna.cosa || "Torniamo") + "</strong>" +
+        (sc.torna.perche ? "<small>" + esc(sc.torna.perche) + "</small>" : "") + "</p></div>");
+    }
+
+    // cosa abbiamo visto
+    if (sc.visto && sc.visto.length) h.push(sezione("visto", "Cosa abbiamo visto",
+      '<p class="sv-sotto">Sopralluogo del ' + esc(dataIt(p.data_sopralluogo)) + ", dall'esterno, dalla strada.</p>" +
+      '<div class="sv-riq"><dl class="sv-visto">' + sc.visto.map(function (v) { return "<div><dt>" + esc(v[0]) + "</dt><dd>" + esc(v[1]) + "</dd></div>"; }).join("") + "</dl></div>"));
+
+    // catasto in vista (solo da capire): le unità, con in evidenza quelle che non tornano
+    var strani = sc.catasto_strani || [];
+    var righeCat = (p.locali || []).map(function (l) {
+      var x = strani.indexOf(String(l.subalterno)) >= 0;
+      return "<tr" + (x ? ' class="strano"' : "") + "><td>sub. " + esc(l.subalterno || "–") + "</td><td>" + esc(l.categoria.charAt(0) + "/" + String(+l.categoria.slice(1))) + " · " + esc(l.categoria_descrizione) + "</td></tr>";
+    }).join("");
+    if (capire && strani.length) h.push(sezione("catasto", "Cosa dice il catasto",
+      '<p class="sv-sotto">Le unità dell\'edificio nell\'elenco del Comune. In evidenza quello che non torna con l\'uso di oggi.</p><div class="sv-riq"><table class="sv-cat">' + righeCat + "</table></div>"));
+
+    // storia: per le schede chiuse sempre; per le altre solo se c'è più del sopralluogo
+    var st = (p.storia || []).filter(function (s) { return s && s.testo; });
+    var oltre = st.some(function (s) { return !/^sopralluogo/i.test(s.fonte || ""); });
+    if (st.length && (chiuso || oltre)) h.push(sezione("storia", "La sua storia",
+      '<p class="sv-sotto">Ogni passaggio con la sua fonte.' + (st.some(function (s) { return s.buco; }) ? " Tratteggiato quello che non sappiamo ancora." : "") + "</p>" +
+      '<ol class="sv-tempo">' + st.map(function (s) {
+        var ultimo = s === st[st.length - 1] && /^sopralluogo/i.test(s.fonte || "");
+        return '<li class="' + (s.buco ? "buco" : ultimo ? "oggi" : "") + '"><span class="q">' + esc(dataIt(s.data)) + '</span><span class="t">' + esc(s.testo) +
+          (s.fonte ? '<span class="fonte">Fonte: ' + esc(s.fonte) + "</span>" : "") + "</span></li>";
+      }).join("") + "</ol>"));
+
+    // domande al Comune
+    var dom = sc.domande || [];
+    if (dom.length) h.push(sezione("comune", chiuso || capire ? "Cosa chiediamo al Comune" : "Da sapere",
+      '<p class="sv-sotto">' + (chiuso || capire ? "" : "L'edificio è del Comune. Resta una domanda. ") + "Le domande vanno al Comune con una richiesta di accesso civico; quando arriva la risposta la scriviamo qui.</p>" +
+      '<ol class="sv-domande">' + dom.map(function (d) {
+        var st2 = d.stato || "da_inviare";
+        return '<li><span class="d">' + esc(d.testo) + '</span><span class="st ' + esc(st2) + '">' + esc(STATI_DOMANDA[st2] || st2) + (d.data ? " · " + esc(dataIt(d.data)) : "") + "</span>" +
+          (d.risposta ? '<span class="r">' + esc(d.risposta) + (d.url ? " " + link(d.url, "Il documento") : "") + "</span>" : "") + "</li>";
+      }).join("") + "</ol>"));
+
+    // lo conosci? (schede chiuse)
+    if (chiuso && sc.conosci) h.push(sezione("conosci", "Lo conosci?", '<div class="sv-conosci"><p>' + esc(sc.conosci) + '</p><a class="bottone" ' + linkScrivici(p.id) + ">Racconta</a>" +
+      '<p class="nota">Ci arriva il codice ' + esc(p.id) + ". I racconti servono a ricostruire la storia dell'edificio e non vengono pubblicati.</p></div>"));
+
+    // costi (solo schede chiuse)
+    if (chiuso) {
+      var sm = p.stima || {};
+      h.push(sezione("costi", "Quanto costerebbe riaprirlo", sm.min_eur != null && sm.max_eur != null ?
+        '<p class="forchetta">Tra ' + esc(numIt(sm.min_eur)) + " € e " + esc(numIt(sm.max_eur)) + ' €</p><p><strong>Stima parametrica di massima, non perizia.</strong> <a href="#metodo">Come si fanno le stime</a></p>' :
+        '<p class="sv-sotto">Non ancora: serve un tecnico. Sarà una stima di massima, non una perizia. <a href="#metodo">Come si fanno le stime</a></p>'));
+    }
+
+    // in fondo, chiusi
+    var fonti = p.fonti || (meta.fonti || [])[p.fonti_rif] || [];
+    var altro = [];
+    if (p.n_abitazioni) altro.push(p.n_abitazioni + (p.n_abitazioni === 1 ? " abitazione" : " abitazioni"));
+    if (p.n_pertinenze) altro.push(p.n_pertinenze + (p.n_pertinenze === 1 ? " pertinenza" : " pertinenze"));
+    var pi = pianta(p.id, null);
+    var noteOnline = on && on.note && on.note.length ? '<ul class="online-note">' + on.note.map(function (n) {
+      return "<li>" + esc(n.testo) + ' <span class="fonte">Fonte: ' + (n.url ? link(n.url, n.fonte) : esc(n.fonte || "")) + (n.data ? ", " + esc(dataIt(n.data)) : "") + "</span></li>";
+    }).join("") + "</ul>" : "";
+    h.push('<div class="sv-fondo"><h2>Per chi vuole i dettagli</h2>');
+    h.push('<details class="sv-det"><summary>Dati del catasto</summary><table class="sv-tab">' +
+      "<tr><td>Proprietà</td><td>Comune di Taranto (elenco beni immobili 2024)</td></tr>" +
+      "<tr><td>Foglio e particella</td><td>foglio " + esc(p.foglio) + ", particella " + esc(p.particella) + "</td></tr>" +
+      "<tr><td>Unità</td><td>" + (p.locali || []).map(function (l) { return "sub. " + esc(l.subalterno || "–") + ": " + esc(l.categoria) + " – " + esc(l.categoria_descrizione); }).join("<br>") +
+        (altro.length ? "<br>" + esc(altro.join(" e ")) + " (non mostrate)" : "") + "</td></tr>" +
+      (p.uso_originario ? "<tr><td>Uso originario</td><td>" + esc(p.uso_originario) + "</td></tr>" : "") +
+      (p.area_particella_m2 ? "<tr><td>Superficie della particella</td><td>circa " + esc(numIt(p.area_particella_m2)) + " m² (non è la superficie dei locali)</td></tr>" : "") +
+      "<tr><td>Posizione</td><td>" + esc(p.lat.toFixed(5)) + " N, " + esc(p.lon.toFixed(5)) + " E (baricentro della particella)</td></tr></table>" +
+      (pi ? '<div class="sv-pianta">' + pi + '</div><p class="nota">Contorno della particella (Agenzia delle Entrate, CC BY 4.0).</p>' : "") + "</details>");
+    if (on) h.push('<details class="sv-det" id="online"><summary>Prima del sopralluogo: cosa avevamo trovato online</summary>' +
+      (on.indicazione ? "<p>Indicazione di allora: " + esc((INDICAZIONI[on.indicazione] || on.indicazione).toLowerCase()) + (on.certezza ? " (certezza " + esc(on.certezza) + ")" : "") + ".</p>" : "") +
+      (noteOnline || "<p>" + vuoto("Online non avevamo trovato nulla.") + "</p>") +
+      '<p class="nota">Superato da quello che abbiamo visto: vale quello che è scritto in cima alla scheda.</p></details>');
+    if (p.verifica) h.push('<details class="sv-det"><summary>Verifica su fonte ufficiale</summary><p>' + esc(p.verifica.come) + (p.verifica.codici ? " (codice " + esc(p.verifica.codici) + ")" : "") +
+      ", " + esc(dataIt(p.verifica.data)) + ".</p></details>");
+    h.push('<details class="sv-det"><summary>Fonti</summary><ul class="fonti-lista">' + fonti.map(function (f) {
+      return "<li><strong>" + esc(f.titolo) + "</strong> – " + esc(f.ente) + (f.data ? ", " + esc(dataIt(f.data)) : "") + (f.licenza ? ", licenza " + esc(f.licenza) : "") +
+        (f.uso ? '. <span class="fonte">Uso: ' + esc(f.uso) + ".</span>" : "") + (f.url ? "<br>" + link(f.url, f.url) : "") + "</li>";
+    }).join("") + "<li><strong>Sopralluogo Postilva</strong> – " + esc(dataIt(p.data_sopralluogo)) + ", dall'esterno</li></ul></details>");
+    h.push('<details class="sv-det"><summary>Segnala un errore</summary>' + (sc.segnala ? "<p>" + esc(sc.segnala) + "</p>" : "") +
+      '<a class="bottone secondario" ' + linkScrivici(p.id) + '>Scrivici</a><p class="nota">Ci arriva il codice ' + esc(p.id) + " · ultima modifica " + esc(dataIt(p.ultima_modifica)) + ".</p></details>");
+    h.push("</div></div></div>");
+    box.innerHTML = h.join("");
+  }
+
   function disegnaScheda(p, box, es) {
+    if (p && !es && p.scheda && p.scheda.tipo) return disegnaSchedaVista(p, box);
     if (!p) {
       box.innerHTML = '<div class="g"><div class="w testo"><h1 tabindex="-1">Scheda non trovata</h1><p>Non c\'è un edificio con questo codice: controlla l\'indirizzo, oppure cercalo sulla <a href="#mappa">mappa</a>.</p></div></div>';
       return;
@@ -921,26 +1069,7 @@
         var cred = crediti(f);
         return "<figure>" + (f.svg || "") + "<figcaption>" + esc(f.descrizione ? f.descrizione + " · " : "") + esc(dataIt(f.data || p.data_sopralluogo)) + (cred ? "<br>" + cred : "") + "</figcaption></figure>";
       }).join("") + "</div>");
-    } else if (foto.length) {
-      // Galleria (Antonio, 29/11/2026): una foto grande, le altre in miniatura; un tocco apre la galleria a schermo intero
-      galleriaFoto = foto.map(function (f) {
-        return { src: srcFoto(f), descrizione: f.descrizione || "", data: dataIt(f.data || p.data_sopralluogo), crediti: crediti(f) };
-      });
-      var MAX_MINI = 4, resto = foto.length - 1 - MAX_MINI;
-      var bottone = function (i, cls, extra) {
-        var g = galleriaFoto[i];
-        return '<button type="button" class="' + cls + '" data-foto="' + i + '" aria-label="Apri la foto ' + (i + 1) + " di " + foto.length +
-          (g.descrizione ? ": " + esc(g.descrizione) : "") + '"><img src="' + esc(g.src) + '" alt="" loading="' + (i ? "lazy" : "eager") + '">' + (extra || "") + "</button>";
-      };
-      var mini = "";
-      for (var k = 1; k < foto.length && k <= MAX_MINI; k++)
-        mini += bottone(k, "foto-mini", k === MAX_MINI && resto > 0 ? '<span class="foto-altre">+' + resto + "</span>" : "");
-      var tutte = foto.every(function (f) { return f.origine !== "online"; });
-      h.push('<div class="foto-gal">' + bottone(0, "foto-cop", '<span class="foto-conta">' + foto.length + (foto.length === 1 ? " foto" : " foto") + "</span>") +
-        (mini ? '<div class="foto-strip" style="--n:' + Math.min(foto.length - 1, MAX_MINI) + '">' + mini + "</div>" : "") +
-        '<p class="foto-nota">' + (tutte && p.data_sopralluogo ? "Foto del sopralluogo del " + esc(dataIt(p.data_sopralluogo)) + ", dall'esterno. " : "") +
-        "Tocca una foto per aprire la galleria.</p></div>");
-    }
+    } else if (foto.length) h.push(htmlGalleria(p));
     var conIdee = es || (p.idee_riuso || []).length > 0, con3d = es || !!p.modello_3d;
 
     // 4b. Cercato online. Dopo il sopralluogo diventa un riquadro chiuso «Prima del sopralluogo» (Antonio, 29/11/2026):

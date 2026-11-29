@@ -24,7 +24,7 @@
       "categoria_descrizione": "Case di cure ed ospedali"
     }
   ],
-  "nome": "",
+  "nome": "Scuola «Gabelli» e Parco di Lulù",
   "indirizzo": "",
   "lat": 40.4909913,
   "lon": 17.2315608,
@@ -113,5 +113,29 @@
     }
   ],
   "ultima_modifica": "2026-11-29",
-  "uso_verificato": "in_uso"
+  "uso_verificato": "in_uso",
+  "scheda": {
+    "tipo": "in_uso",
+    "chi_ce": "La <b>scuola «Gabelli»</b>, in uso secondo l'anagrafe del Ministero dell'Istruzione. Accanto c'è il <b>«Parco di Lulù»</b>, area verde con casette e giochi (Comune di Taranto, fondi FAMI 2021-2027): da martedì a domenica 17:00–21:00, chiuso il lunedì.",
+    "visto": [
+      [
+        "Com'è messo",
+        "Parco tenuto bene."
+      ],
+      [
+        "Scritte",
+        "Cartello del Parco di Lulù con gli orari; cartello di un cantiere del Commissario per le bonifiche (ventilazione meccanica nelle scuole Vico, De Carolis, Deledda, Giusti e Gabelli)."
+      ],
+      [
+        "Da rifare",
+        "Le foto sono quasi tutte del parco: manca una foto della scuola."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Il Parco di Lulù è nella stessa particella della scuola? Chi lo gestisce?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }

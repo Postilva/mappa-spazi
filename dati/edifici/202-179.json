@@ -18,7 +18,7 @@
       "categoria_descrizione": "Abitazione di tipo economico"
     }
   ],
-  "nome": "",
+  "nome": "Chiesa evangelica «Nuova vita in Cristo»",
   "indirizzo": "",
   "lat": 40.4974621,
   "lon": 17.2323839,
@@ -101,5 +101,36 @@
     }
   ],
   "ultima_modifica": "2026-11-29",
-  "uso_verificato": "in_uso"
+  "uso_verificato": "in_uso",
+  "scheda": {
+    "tipo": "in_uso",
+    "chi_ce": "La <b>Chiesa cristiana evangelica «Nuova vita in Cristo»</b> (insegna sul cancello). Orari esposti: martedì, venerdì e domenica, 19:00–20:30.",
+    "visto": [
+      [
+        "Aperto?",
+        "In uso (orari esposti). Al passaggio era chiusa."
+      ],
+      [
+        "Com'è messo",
+        "Da sistemare: intonaci rovinati, cortile con crepe e vegetazione."
+      ],
+      [
+        "Com'è fatto",
+        "Edificio basso, con un cortile pavimentato davanti."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "A che titolo la chiesa usa l'edificio? Da quando?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Nel catasto l'edificio è una scuola: che uso aveva prima?",
+        "stato": "da_inviare"
+      }
+    ],
+    "catasto_strani": [
+      "1"
+    ]
+  }
 }
