@@ -143,6 +143,18 @@
   <div id="scheda"></div>
 </section>
 
+<!-- GALLERIA DELLE FOTO -->
+<dialog id="galleria" aria-label="Foto dell'edificio">
+  <div class="gal-testa"><span id="gal-conta" class="gal-conta"></span><button type="button" class="gal-x" id="gal-chiudi" aria-label="Chiudi la galleria">✕</button></div>
+  <div class="gal-palco">
+    <button type="button" class="gal-freccia gal-prec" id="gal-prec" aria-label="Foto precedente">‹</button>
+    <img id="gal-img" alt="" draggable="false">
+    <button type="button" class="gal-freccia gal-succ" id="gal-succ" aria-label="Foto successiva">›</button>
+  </div>
+  <p id="gal-did" class="gal-did"></p>
+  <div id="gal-mini" class="gal-mini"></div>
+</dialog>
+
 <!-- SCHEDA DI ESEMPIO -->
 <section class="vista scheda" data-vista="esempio" hidden>
   <div class="g"><div class="w"><div class="esempio-avviso" role="note"><strong>Scheda di esempio: l'edificio non esiste.</strong> Nome, indirizzo, date, costi, immagini e modello 3D sono inventati, per mostrare come sarà una scheda dopo il sopralluogo. Non sono dati.</div></div></div>

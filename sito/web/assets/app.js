@@ -907,15 +907,39 @@
 
     // Foto (solo se ci sono: quelle che mancano sono in «Cosa manca ancora»)
     var foto = p.foto || [];
-    if (foto.length) {
-      h.push('<div class="foto-griglia' + (es ? " foto-esempio" : "") + '">' + foto.map(function (f) {
-        var src = typeof f === "string" ? f : (f.file || f.url || "");
-        if (window.MAPPA_DATI && !/^https?:/.test(src)) src = "https://patrimonio.postilva.it/" + src; // pagina unica: le foto stanno sul sito
-        var img = f.svg ? f.svg : '<img src="' + esc(src) + '" alt="' + esc(f.descrizione || "Foto del sopralluogo") + '" loading="lazy">';
-        var cred = f.autore ? "<br>Foto: " + (f.pagina ? link(f.pagina, f.autore) : esc(f.autore)) + (f.licenza ? ", " + esc(f.licenza) : "") +
-          (f.origine === "online" ? " · trovata online, non è del sopralluogo" : "") : "";
-        return "<figure>" + img + "<figcaption>" + esc(f.descrizione ? f.descrizione + " · " : "") + esc(dataIt(f.data || p.data_sopralluogo)) + cred + "</figcaption></figure>";
+    function srcFoto(f) {
+      var src = typeof f === "string" ? f : (f.file || f.url || "");
+      if (window.MAPPA_DATI && src && !/^https?:/.test(src)) src = "https://patrimonio.postilva.it/" + src; // pagina unica: le foto stanno sul sito
+      return src;
+    }
+    function crediti(f) {
+      return f.autore ? "Foto: " + (f.pagina ? link(f.pagina, f.autore) : esc(f.autore)) + (f.licenza ? ", " + esc(f.licenza) : "") +
+        (f.origine === "online" ? " · trovata online, non è del sopralluogo" : "") : "";
+    }
+    if (foto.length && es) {
+      h.push('<div class="foto-griglia foto-esempio">' + foto.map(function (f) {
+        var cred = crediti(f);
+        return "<figure>" + (f.svg || "") + "<figcaption>" + esc(f.descrizione ? f.descrizione + " · " : "") + esc(dataIt(f.data || p.data_sopralluogo)) + (cred ? "<br>" + cred : "") + "</figcaption></figure>";
       }).join("") + "</div>");
+    } else if (foto.length) {
+      // Galleria (Antonio, 29/11/2026): una foto grande, le altre in miniatura; un tocco apre la galleria a schermo intero
+      galleriaFoto = foto.map(function (f) {
+        return { src: srcFoto(f), descrizione: f.descrizione || "", data: dataIt(f.data || p.data_sopralluogo), crediti: crediti(f) };
+      });
+      var MAX_MINI = 4, resto = foto.length - 1 - MAX_MINI;
+      var bottone = function (i, cls, extra) {
+        var g = galleriaFoto[i];
+        return '<button type="button" class="' + cls + '" data-foto="' + i + '" aria-label="Apri la foto ' + (i + 1) + " di " + foto.length +
+          (g.descrizione ? ": " + esc(g.descrizione) : "") + '"><img src="' + esc(g.src) + '" alt="" loading="' + (i ? "lazy" : "eager") + '">' + (extra || "") + "</button>";
+      };
+      var mini = "";
+      for (var k = 1; k < foto.length && k <= MAX_MINI; k++)
+        mini += bottone(k, "foto-mini", k === MAX_MINI && resto > 0 ? '<span class="foto-altre">+' + resto + "</span>" : "");
+      var tutte = foto.every(function (f) { return f.origine !== "online"; });
+      h.push('<div class="foto-gal">' + bottone(0, "foto-cop", '<span class="foto-conta">' + foto.length + (foto.length === 1 ? " foto" : " foto") + "</span>") +
+        (mini ? '<div class="foto-strip" style="--n:' + Math.min(foto.length - 1, MAX_MINI) + '">' + mini + "</div>" : "") +
+        '<p class="foto-nota">' + (tutte && p.data_sopralluogo ? "Foto del sopralluogo del " + esc(dataIt(p.data_sopralluogo)) + ", dall'esterno. " : "") +
+        "Tocca una foto per aprire la galleria.</p></div>");
     }
     var conIdee = es || (p.idee_riuso || []).length > 0, con3d = es || !!p.modello_3d;
 
@@ -1194,6 +1218,49 @@
   function ferma3d() { if (tre) tre.ferma(); }
   function riprendi3d() { if (tre) tre.riprendi(); }
 
+  /* ---------- galleria delle foto (dialog a schermo intero) ---------- */
+  var galleriaFoto = [], galAtt = 0, galX = null;
+  function galMostra(i) {
+    var n = galleriaFoto.length; if (!n) return;
+    galAtt = (i + n) % n;
+    var g = galleriaFoto[galAtt], dlg = $("#galleria");
+    var img = $("#gal-img"); img.src = g.src; img.alt = g.descrizione || "Foto " + (galAtt + 1);
+    $("#gal-conta").textContent = (galAtt + 1) + " / " + n;
+    $("#gal-did").innerHTML = (g.descrizione ? "<b>" + esc(g.descrizione) + "</b>" : "") + (g.data ? '<span class="nota"> · ' + esc(g.data) + "</span>" : "") +
+      (g.crediti ? '<br><span class="nota">' + g.crediti + "</span>" : "");
+    $("#gal-prec").hidden = $("#gal-succ").hidden = n < 2;
+    $("#gal-mini").innerHTML = n < 2 ? "" : galleriaFoto.map(function (f, k) {
+      return '<button type="button" data-gal="' + k + '"' + (k === galAtt ? ' aria-current="true"' : "") + ' aria-label="Foto ' + (k + 1) + '"><img src="' + esc(f.src) + '" alt=""></button>';
+    }).join("");
+    var c = $('#gal-mini [aria-current]'); if (c && c.scrollIntoView) c.scrollIntoView({ block: "nearest", inline: "center" });
+    // precarica la successiva
+    if (n > 1) { var pre = new Image(); pre.src = galleriaFoto[(galAtt + 1) % n].src; }
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
+  }
+  function galChiudi() { var d = $("#galleria"); if (d.close) d.close(); else d.removeAttribute("open"); }
+  function galEventi() {
+    var dlg = $("#galleria"); if (!dlg) return;
+    $("#gal-chiudi").addEventListener("click", galChiudi);
+    $("#gal-prec").addEventListener("click", function () { galMostra(galAtt - 1); });
+    $("#gal-succ").addEventListener("click", function () { galMostra(galAtt + 1); });
+    $("#gal-mini").addEventListener("click", function (e) { var b = e.target.closest("[data-gal]"); if (b) galMostra(+b.getAttribute("data-gal")); });
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { galMostra(galAtt + 1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { galMostra(galAtt - 1); e.preventDefault(); }
+    });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.classList.contains("gal-palco")) galChiudi(); });
+    var palco = $(".gal-palco", dlg);
+    palco.addEventListener("pointerdown", function (e) { galX = e.clientX; });
+    palco.addEventListener("pointerup", function (e) {
+      if (galX === null) return; var dx = e.clientX - galX; galX = null;
+      if (Math.abs(dx) > 40) galMostra(galAtt + (dx < 0 ? 1 : -1));
+    });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-foto]") : null;
+      if (b) { e.preventDefault(); galMostra(+b.getAttribute("data-foto")); }
+    });
+  }
+
   /* ---------- eventi delegati ---------- */
   document.addEventListener("click", function (ev) {
     var t = ev.target.closest ? ev.target.closest("[data-altri],[data-azzera],[data-filtri],[data-vai],[data-messaggio],[data-salta],[data-mostra],[data-3d],[data-vai-dopo],[data-tipo],[data-zona],[data-online],[data-indietro]") : null;
@@ -1298,6 +1365,7 @@
     var dlg = $("#fuori-dlg");
     $("#fuori-open").addEventListener("click", function () { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); });
     $("#fuori-close").addEventListener("click", function () { dlg.close(); });
+    galEventi();
     dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.closest("a")) dlg.close(); });
   }
   function avvia(dati) {

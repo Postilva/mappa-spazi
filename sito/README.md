@@ -90,3 +90,7 @@ Per aggiornare: `python3 scripts/build_sito.py`, commit e push su `main`: Vercel
 
 Non fatto: una pagina vera per ogni scheda (oggi sono indirizzi con `#`, che Google non indicizza).
 - **Scheda di esempio completata** (24/11, Antonio): etichetta dell'uso «visto sul posto», «Cercato online» con due indicazioni inventate, contorno inventato in «Sul catasto», spazio tra avviso e disegni, storia senza doppia numerazione, strada del modello 3D non più bianca, «Segnala un errore» con una frase adatta all'esempio.
+
+## Foto delle schede: galleria (29/11/2026, Antonio)
+
+Nella scheda la prima foto è grande (4:3) con il numero delle foto; le altre sono miniature sotto (al massimo quattro, l'ultima con «+N»). Un tocco apre la galleria a schermo intero (`<dialog id="galleria">` in `corpo.html`): frecce, tasti ←/→, scorrimento col dito, miniature in basso, Esc o ✕ per chiudere. Codice: `galMostra`, `galEventi` in `src/app.js`; stile in fondo a `src/app.css`. La scheda di esempio resta con la griglia dei disegni.
