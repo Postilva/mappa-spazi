@@ -550,4 +550,10 @@ body.panel-off .mapwrap .maplibregl-ctrl-bottom-right { margin-bottom: calc(72px
 @media (min-width: 900px) { .gal-prec { left: 24px; } .gal-succ { right: 24px; } .gal-freccia { width: 52px; height: 52px; } }
 @media (prefers-reduced-motion: reduce) { .foto-gal img { transition: none; } }
 
+/* «Prima del sopralluogo»: il vecchio «Cercato online», chiuso, nelle schede già viste sul posto (Antonio, 29/11/2026) */
+.prima-sop { margin: 18px 0; padding: 4px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.prima-sop summary { min-height: 44px; display: flex; align-items: center; margin: 0; font-size: .9rem; color: var(--ink-2); }
+.prima-sop[open] { padding-bottom: 12px; }
+.prima-sop p, .prima-sop li { font-size: .9rem; color: var(--ink-2); }
+
 :root { --foto-apertura: url(../img/apertura.jpg); }

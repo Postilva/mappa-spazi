@@ -66,6 +66,12 @@
   ],
   "storia": [
     {
+      "data": "prima del 2009",
+      "testo": "Sede dell'Istituto professionale di Stato per i servizi commerciali e turistici «F.S. Nitti», arrivato qui dalla sede di via D'Aquino; poi trasferito in viale Trentino e, dall'anno scolastico 2009/10, in via Umbria. Anni esatti da verificare.",
+      "fonte": "IPSSCT «F.S. Nitti», Piano dell'offerta formativa a.s. 2010/11, pag. 2 (studentitaranto.com/pof/nitti_pof_2010-2011.pdf)",
+      "chiusura": false
+    },
+    {
       "data": "2026-11-29",
       "testo": "Complesso scolastico chiuso e in abbandono: finestre rotte, rifiuti e vegetazione nel cortile. Sulla pensilina dell'ingresso la scritta «… di Stato per i servizi commerciali e turistici \"F.S. Nitti\"». Edificio molto grande, su due piani.",
       "fonte": "sopralluogo Postilva del 29/11/2026, dall'esterno",
@@ -104,8 +110,16 @@
       "url": "https://www.openstreetmap.org/copyright",
       "licenza": "ODbL",
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
+    },
+    {
+      "titolo": "Piano dell'offerta formativa a.s. 2010/11",
+      "ente": "IPSSCT «F.S. Nitti», Taranto",
+      "data": "2010",
+      "url": "https://www.studentitaranto.com/pof/nitti_pof_2010-2011.pdf",
+      "uso": "storia delle sedi dell'istituto (pag. 2)"
     }
   ],
   "ultima_modifica": "2026-11-29",
-  "uso_verificato": "chiuso"
+  "uso_verificato": "chiuso",
+  "uso_originario": "scuola: Istituto professionale di Stato per i servizi commerciali e turistici «F.S. Nitti» (vedi la storia)"
 }

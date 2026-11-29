@@ -943,16 +943,22 @@
     }
     var conIdee = es || (p.idee_riuso || []).length > 0, con3d = es || !!p.modello_3d;
 
-    // 4b. Cercato online
-    if (on || !es) h.push(sezione(x + "online", "Cercato online", on ?
+    // 4b. Cercato online. Dopo il sopralluogo diventa un riquadro chiuso «Prima del sopralluogo» (Antonio, 29/11/2026):
+    // le indicazioni online sono superate da quello che si è visto e restano solo come traccia, con le fonti.
+    var noteOnline = on && on.note && on.note.length ? '<ul class="online-note">' + on.note.map(function (n) {
+      return "<li>" + esc(n.testo) + ' <span class="fonte">Fonte: ' + (n.url ? link(n.url, n.fonte) : esc(n.fonte || "")) + (n.data ? ", " + esc(dataIt(n.data)) : "") + "</span></li>";
+    }).join("") + "</ul>" : "";
+    if (p.data_sopralluogo && !es) {
+      if (on) h.push('<details class="prima-sop" id="' + x + 'online"><summary>Prima del sopralluogo: cosa avevamo trovato online</summary>' +
+        (on.indicazione ? "<p>Indicazione di allora: " + esc((INDICAZIONI[on.indicazione] || on.indicazione).toLowerCase()) + (on.certezza ? " (certezza " + esc(on.certezza) + ")" : "") + ".</p>" : "") +
+        (noteOnline || "<p>" + vuoto("Online non avevamo trovato nulla.") + "</p>") +
+        '<p class="nota">Superato da quello che abbiamo visto il ' + esc(dataIt(p.data_sopralluogo)) + ": vale quello che è scritto in cima alla scheda.</p></details>");
+    } else if (on || !es) h.push(sezione(x + "online", "Cercato online", on ?
       (on.indicazione ? '<p class="indicazione"><strong>' + esc(INDICAZIONI[on.indicazione] || on.indicazione) + "</strong>" +
         (on.certezza ? ' <span class="nota">(certezza ' + esc(on.certezza) + ")</span>" : "") + "</p>" : "") +
       (on.nome_probabile && !p.nome ? "<p>Nome probabile: <strong>" + esc(on.nome_probabile) + "</strong></p>" : "") +
-      (on.note && on.note.length ? '<ul class="online-note">' + on.note.map(function (n) {
-        return "<li>" + esc(n.testo) + ' <span class="fonte">Fonte: ' + (n.url ? link(n.url, n.fonte) : esc(n.fonte || "")) + (n.data ? ", " + esc(dataIt(n.data)) : "") + "</span></li>";
-      }).join("") + "</ul>" : "<p>" + vuoto("Online non abbiamo trovato nulla su questo edificio.") + "</p>") +
-      '<p class="nota">' + (p.data_sopralluogo ? "Sono le indicazioni trovate online prima del sopralluogo: quello che abbiamo visto sul posto è in cima alla scheda." :
-        "Sono indicazioni trovate online prima del sopralluogo, non dati verificati: lo stato resta «da verificare» finché non andiamo a vedere.") + "</p>" :
+      (noteOnline || "<p>" + vuoto("Online non abbiamo trovato nulla su questo edificio.") + "</p>") +
+      '<p class="nota">Sono indicazioni trovate online prima del sopralluogo, non dati verificati: lo stato resta «da verificare» finché non andiamo a vedere.</p>' :
       "<p>" + vuoto("Non ancora cercato online.") + "</p>"));
 
     // 4. Dati
