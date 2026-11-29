@@ -18,7 +18,7 @@
       "categoria_descrizione": "Unità in corso di costruzione"
     }
   ],
-  "nome": "",
+  "nome": "Batteria Galeso",
   "indirizzo": "",
   "lat": 40.499772,
   "lon": 17.2459863,
@@ -35,11 +35,109 @@
     "verificata": false
   },
   "quartiere": "Tamburi",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "abbandonato",
+  "data_sopralluogo": "2026-11-29",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-204-914-1.jpg",
+      "descrizione": "L'edificio dal piazzale",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-204-914-2.jpg",
+      "descrizione": "Ingresso con la porta sbarrata",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-204-914-3.jpg",
+      "descrizione": "Porta sbarrata e targa del progetto FESR",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-204-914-4.jpg",
+      "descrizione": "Quadro elettrico aperto e svuotato",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-204-914-5.jpg",
+      "descrizione": "Facciata con i graffiti",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-204-914-6.jpg",
+      "descrizione": "Lato lungo: intonaco scrostato",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-204-914-7.jpg",
+      "descrizione": "Lapide del Garden Club, «Giornata del giardino»",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-204-914-8.jpg",
+      "descrizione": "Rifiuti abbandonati nei dintorni",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-204-914-9.jpg",
+      "descrizione": "Barca abbandonata e rifiuti sulla riva, nei dintorni",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-204-914-10.jpg",
+      "descrizione": "Il Mar Piccolo davanti, con le gru dell'Arsenale",
+      "data": "2026-11-29",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "anni ?",
+      "testo": "Postazione militare: batteria antiaerea sul Mar Piccolo. Al catasto l'unità principale è ancora una «caserma» (B/1). Non sappiamo quando è stata costruita né quando è stata dismessa.",
+      "fonte": "Comune di Taranto, elenco beni immobili 2024 (categoria); comunicato PLI su Corriere di Taranto, 26/09/2024 («batteria antiaerea, con bunker quasi intatti»)",
+      "buco": true
+    },
+    {
+      "data": "anni '90 – 2018",
+      "testo": "Sull'area si progetta il Parco letterario del fiume Galeso, «con il progetto di realizzare un Centro di Educazione Ambientale». Nel 2018 Legambiente denuncia che la foce è diventata una discarica «quando sarebbe dovuto essere un parco».",
+      "fonte": "TRM, «Taranto: Galeso, da Parco letterario a discarica. Interviene Legambiente», 22/02/2018"
+    },
+    {
+      "data": "2007-2013",
+      "testo": "L'edificio viene ristrutturato con un progetto cofinanziato dal Fondo europeo di sviluppo regionale (P.O. FESR Puglia 2007-2013). Non sappiamo con quanti soldi, per quale uso, né se sia mai stato aperto.",
+      "fonte": "targa sull'edificio, vista al sopralluogo Postilva del 29/11/2026, dall'esterno"
+    },
+    {
+      "data": "2024-09-26",
+      "testo": "Un comunicato politico scrive che «un centro di educazione ambientale, già finanziato con fondi europei, giace inutilizzato e dimenticato». Non dice dove: potrebbe essere questo edificio.",
+      "fonte": "comunicato del PLI pubblicato da Corriere di Taranto e Oltre il Fatto, 26/09/2024"
+    },
+    {
+      "data": "2026-03-26",
+      "testo": "Il Comune presenta il Parco naturalistico del fiume Galeso (Green Belt, fondo europeo JTF): circa 20 ettari alla foce, lavori da chiudere entro il 31/12/2030. Tra gli edifici previsti: un «Laboratorio di Educazione Ambientale 'Galeso' e Centro servizi visitatori». Non sappiamo se sarà questo edificio.",
+      "fonte": "Regione Puglia, Percorso partecipativo Mar Piccolo, Schede di intervento (INT-01), 26/03/2026"
+    },
+    {
+      "data": "2026-10",
+      "testo": "Gara per progettare il parco: «Realizzazione del Parco Naturalistico del Fiume Galeso», CIG BD3325DB18, CUP E52H26000680006.",
+      "fonte": "ITAppalti, 28/10/2026"
+    },
+    {
+      "data": "2026-11-29",
+      "testo": "Chiuso e vandalizzato.",
+      "fonte": "sopralluogo Postilva del 29/11/2026, dall'esterno"
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -72,7 +170,82 @@
       "url": "https://www.openstreetmap.org/copyright",
       "licenza": "ODbL",
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
+    },
+    {
+      "titolo": "Percorso partecipativo Mar Piccolo – Schede di intervento (INT-01 Parco naturalistico del fiume Galeso)",
+      "ente": "Regione Puglia, Dipartimento Jonico UniBa, NAPS LAB",
+      "data": "2026-03-26",
+      "url": "https://partecipazione.regione.puglia.it/uploads/decidim/attachment/file/6384/Schede_Intervento.pdf",
+      "uso": "progetto del parco: superficie, fondi, edifici previsti, tempi"
+    },
+    {
+      "titolo": "Comune di Taranto, bando Parco naturalistico del fiume Galeso",
+      "ente": "ITAppalti",
+      "data": "2026-10-28",
+      "url": "https://www.itappalti.com/2026/10/28/comune-di-taranto-bando-parco-naturalistico-del-fiume-galeso/",
+      "uso": "gara di progettazione, CIG e CUP"
+    },
+    {
+      "titolo": "Fiume Galeso, da risorsa a discarica (comunicato del PLI)",
+      "ente": "Corriere di Taranto",
+      "data": "2024-09-26",
+      "url": "https://www.corriereditaranto.it/2024/09/26/fiume-galeso-da-risorsa-a-discarica/",
+      "uso": "batteria antiaerea; centro di educazione ambientale inutilizzato"
+    },
+    {
+      "titolo": "Taranto: Galeso, da Parco letterario a discarica. Interviene Legambiente",
+      "ente": "TRM",
+      "data": "2018-02-22",
+      "url": "https://www.trmtv.it/scienza-e-salute/ambiente/2018_02_22/164663.html",
+      "uso": "Parco letterario e Centro di educazione ambientale progettati"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-11-29",
+  "uso_verificato": "chiuso",
+  "uso_originario": "postazione militare (batteria antiaerea); al catasto «caserma» (B/1)",
+  "scheda": {
+    "tipo": "chiuso",
+    "in_breve": [
+      "Alla foce del Galeso, sul Mar Piccolo: un'ex postazione militare dove c'è un edificio ristrutturato con fondi europei (FESR Puglia 2007-2013).",
+      "Oggi è chiuso e vandalizzato: porte sbarrate, impianti elettrici svuotati, graffiti. È del Comune di Taranto.",
+      "Il nuovo Parco del Galeso prevede qui vicino un centro di educazione ambientale: non sappiamo se sarà questo edificio. Lo chiediamo al Comune."
+    ],
+    "visto": [
+      [
+        "Aperto?",
+        "No: porte sbarrate con assi di legno inchiodate a croce."
+      ],
+      [
+        "Com'è messo",
+        "Ristrutturato (intonaco, persiane, tetto in coppi, marciapiede), ma oggi vandalizzato: quadri elettrici aperti e svuotati, cavi strappati, intonaco scrostato, graffiti."
+      ],
+      [
+        "Scritte",
+        "Targa: «Progetto cofinanziato con il Fondo europeo di sviluppo regionale – P.O. FESR Regione Puglia 2007-2013 – Investiamo nel vostro futuro» (loghi di Unione europea, Ministero dello Sviluppo economico, Regione Puglia). Nell'area, una lapide: «Il Garden Club alla città – 18 aprile 2010 – Giornata del giardino», con il verso di Orazio sul Galeso (Odi II, 6). L'anno sulla lapide è poco leggibile."
+      ],
+      [
+        "Intorno",
+        "Rifiuti abbandonati e una barca in disfacimento sulla riva; davanti, il Mar Piccolo con le gru dell'Arsenale."
+      ],
+      [
+        "Da rifare",
+        "Nelle foto non ci sono i bunker di cui parlano gli articoli: da cercare alla prossima visita, sempre dall'esterno."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Che progetto FESR 2007-2013 è stato fatto sull'edificio, con quanti soldi e per quale uso? È mai stato aperto?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "L'edificio è il «Laboratorio di educazione ambientale 'Galeso'» previsto nel nuovo Parco del Galeso? È dentro il perimetro del progetto?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Chi custodisce l'edificio oggi? Furti e danni sono stati denunciati?",
+        "stato": "da_inviare"
+      }
+    ],
+    "conosci": "Ti ricordi la batteria del Galeso o il centro di educazione ambientale? Sai se è mai stato aperto, o chi lo ha usato? Raccontacelo."
+  }
 }
