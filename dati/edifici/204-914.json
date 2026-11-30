@@ -200,7 +200,7 @@
       "uso": "Parco letterario e Centro di educazione ambientale progettati"
     }
   ],
-  "ultima_modifica": "2026-11-29",
+  "ultima_modifica": "2026-11-30",
   "uso_verificato": "chiuso",
   "uso_originario": "postazione militare (batteria antiaerea); al catasto «caserma» (B/1)",
   "scheda": {
@@ -235,15 +235,18 @@
     "domande": [
       {
         "testo": "Che progetto FESR 2007-2013 è stato fatto sull'edificio, con quanti soldi e per quale uso? È mai stato aperto?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-11-30"
       },
       {
         "testo": "L'edificio è il «Laboratorio di educazione ambientale 'Galeso'» previsto nel nuovo Parco del Galeso? È dentro il perimetro del progetto?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-11-30"
       },
       {
         "testo": "Chi custodisce l'edificio oggi? Furti e danni sono stati denunciati?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-11-30"
       }
     ],
     "conosci": "Ti ricordi la batteria del Galeso o il centro di educazione ambientale? Sai se è mai stato aperto, o chi lo ha usato? Raccontacelo."

@@ -970,7 +970,7 @@
     // domande al Comune
     var dom = sc.domande || [];
     if (dom.length) h.push(sezione("comune", chiuso || capire ? "Cosa chiediamo al Comune" : "Da sapere",
-      '<p class="sv-sotto">' + (chiuso || capire ? "" : "L'edificio è del Comune. Resta una domanda. ") + "Le domande vanno al Comune con una richiesta di accesso civico; quando arriva la risposta la scriviamo qui.</p>" +
+      '<p class="sv-sotto">' + (chiuso || capire ? "" : "L'edificio è del Comune. " + (dom.length === 1 ? "Resta una domanda. " : "Restano " + dom.length + " domande. ")) + (dom.some(function (d) { return d.stato === "inviata"; }) ? (dom.length === 1 ? "L'abbiamo mandata" : "Le abbiamo mandate") + " al Comune con una richiesta di accesso civico: ha 30 giorni per rispondere. Quando arriva la risposta la scriviamo qui.</p>" : "Le domande vanno al Comune con una richiesta di accesso civico; quando arriva la risposta la scriviamo qui.</p>") +
       '<ol class="sv-domande">' + dom.map(function (d) {
         var st2 = d.stato || "da_inviare";
         return '<li><span class="d">' + esc(d.testo) + '</span><span class="st ' + esc(st2) + '">' + esc(STATI_DOMANDA[st2] || st2) + (d.data ? " · " + esc(dataIt(d.data)) : "") + "</span>" +

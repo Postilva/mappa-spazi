@@ -135,7 +135,7 @@
       "uso": "storia delle sedi dell'istituto (pag. 2)"
     }
   ],
-  "ultima_modifica": "2026-11-29",
+  "ultima_modifica": "2026-11-30",
   "uso_verificato": "chiuso",
   "uso_originario": "scuola: Istituto professionale di Stato per i servizi commerciali e turistici «F.S. Nitti» (vedi la storia)",
   "scheda": {
@@ -170,15 +170,18 @@
     "domande": [
       {
         "testo": "Da quando l'edificio non è usato, e perché?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-11-30"
       },
       {
         "testo": "Dopo il Nitti ha avuto altri usi? Chi l'ha usato?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-11-30"
       },
       {
         "testo": "Ci sono progetti, finanziamenti o verifiche di sicurezza in corso?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-11-30"
       }
     ],
     "conosci": "Hai studiato o insegnato al Nitti in via Archimede? Ricordi quando ha chiuso, o hai un'idea su cosa potrebbe diventare? Raccontacelo: ci aiuta a ricostruire la storia dell'edificio."

@@ -112,7 +112,7 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-29",
+  "ultima_modifica": "2026-11-30",
   "uso_verificato": "da_capire",
   "scheda": {
     "tipo": "da_capire",
@@ -152,15 +152,18 @@
     "domande": [
       {
         "testo": "Quali uffici ci sono oggi nell'edificio, e quanti locali sono inutilizzati?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-11-30"
       },
       {
         "testo": "Le due unità accatastate come scuola che uso hanno oggi?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-11-30"
       },
       {
         "testo": "A che titolo la farmacia occupa il negozio al piano terra?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-11-30"
       }
     ]
   }

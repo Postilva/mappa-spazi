@@ -87,7 +87,7 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-29",
+  "ultima_modifica": "2026-11-30",
   "uso_verificato": "chiuso",
   "scheda": {
     "tipo": "chiuso",
@@ -113,11 +113,13 @@
     "domande": [
       {
         "testo": "Da quando è chiuso, e perché è stato murato?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-11-30"
       },
       {
         "testo": "Ci sono progetti per riusarlo o assegnarlo?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-11-30"
       }
     ],
     "conosci": "Ricordi cosa c'era qui, prima che fosse murato? Raccontacelo."

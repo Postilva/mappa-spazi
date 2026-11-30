@@ -94,7 +94,7 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-29",
+  "ultima_modifica": "2026-11-30",
   "uso_verificato": "in_uso",
   "scheda": {
     "tipo": "in_uso",
@@ -116,7 +116,8 @@
     "domande": [
       {
         "testo": "A che titolo Kyma Mobilità e il bar usano i locali: concessione, affitto? Fino a quando?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-11-30"
       }
     ]
   }
