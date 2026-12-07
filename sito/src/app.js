@@ -480,7 +480,8 @@
           fitBoundsOptions: { padding: margini() },
           maxBounds: [[b[0] - 0.25, b[1] - 0.12], [b[2] + 0.25, b[3] + 0.12]], // largo: su schermi larghi tutti gli immobili devono entrare
           minZoom: 10, maxZoom: 19, dragRotate: false, pitchWithRotate: false, touchPitch: false,
-          cooperativeGestures: !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches), attributionControl: false, fadeDuration: 0,
+          // mappa a tutto schermo: si sposta con un dito anche dal telefono (Antonio, 7/12/2026); niente «usa due dita»
+          cooperativeGestures: false, attributionControl: false, fadeDuration: 0,
           locale: {
             "CooperativeGesturesHandler.WindowsHelpText": "Usa Ctrl + rotella per ingrandire la mappa",
             "CooperativeGesturesHandler.MacHelpText": "Usa ⌘ + rotella per ingrandire la mappa",
@@ -909,57 +910,109 @@
       '<p class="foto-nota">' + (tutte && p.data_sopralluogo ? "Foto del sopralluogo, dall'esterno. " : "") + "Tocca una foto per aprire la galleria.</p></div>";
   }
 
-  /* ---------- scheda dopo il sopralluogo: tre tipi (Antonio, 29/11/2026) ----------
-     p.scheda.tipo = "chiuso" (scheda d'inchiesta), "in_uso" (scheda corta), "da_capire" (cosa sappiamo / cosa no, quando torniamo).
-     Campi in dati/README.md. Le schede senza p.scheda restano con il disegno di prima. */
+  /* ---------- scheda: una sola struttura per tutte (Antonio, 29/11 e 7/12/2026) ----------
+     Tipo (t):
+       "chiuso"    scheda d'inchiesta (visto sul posto: chiuso, abbandonato, rudere)
+       "in_uso"    scheda corta (visto sul posto e in uso)
+       "da_capire" cosa sappiamo / cosa no, quando torniamo
+       "fonte"     in uso secondo una fonte ufficiale (es. anagrafe delle scuole), senza sopralluogo
+       "da_vedere" non ancora visto: quello che sappiamo dal catasto e online, cosa manca, «Lo conosci?»
+     I primi tre vengono da p.scheda.tipo (campi in dati/README.md); se manca, dall'uso verificato. Stessi blocchi, stesso ordine,
+     stesso stile per tutti: testata, foto, riquadro in cima, sezioni, «Per chi vuole i dettagli». Anche la scheda di esempio (es). */
   var STATI_DOMANDA = { da_inviare: "da inviare", inviata: "inviata", risposta: "risposta arrivata", senza_risposta: "senza risposta" };
-  function disegnaSchedaVista(p, box) {
-    var sc = p.scheda, t = sc.tipo, on = p.online || null, h = [], u = uso(p);
-    var chiuso = t === "chiuso", capire = t === "da_capire";
-    var etich = chiuso ? etichetta(STATI, p.stato) : capire ? "Da capire" : "In uso";
+  function tipoScheda(p) {
+    if (p.scheda && p.scheda.tipo) return p.scheda.tipo;
+    if (p.data_sopralluogo) { var v = p.uso_verificato || p.stato; return v === "in_uso" ? "in_uso" : v === "chiuso" || v === "abbandonato" || v === "rudere" ? "chiuso" : "da_capire"; }
+    if (p.verifica) return "fonte";
+    return "da_vedere";
+  }
+  function lista(r) { return "<ul>" + r.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; }
+  function disegnaScheda(p, box, es) {
+    if (!p) {
+      box.innerHTML = '<div class="g"><div class="w testo"><h1 tabindex="-1">Scheda non trovata</h1><p>Non c\'è un edificio con questo codice: controlla l\'indirizzo, oppure cercalo sulla <a href="#mappa">mappa</a>.</p></div></div>';
+      return;
+    }
+    var sc = p.scheda || {}, t = tipoScheda(p), on = p.online || null, h = [], u = uso(p), x = es ? "e-" : ""; // x: prefisso degli id nella scheda di esempio
+    var chiuso = t === "chiuso", capire = t === "da_capire", fonte = t === "fonte", daVedere = t === "da_vedere", visto = !!p.data_sopralluogo;
+    var etich = chiuso ? etichetta(STATI, p.stato === "da_verificare" ? "chiuso" : p.stato) : capire ? "Da capire" : t === "in_uso" || fonte ? "In uso" : "Non ancora visto";
     var ind = etichettaIndietro();
     h.push('<div class="g"><div class="w scheda-v">');
     h.push('<div class="sv-nav"><a class="indietro" href="' + esc(ind.href) + '"' + (ind.storia ? " data-indietro" : "") + ">← " + esc(ind.testo) + "</a>" +
-      '<button type="button" class="indietro" data-mostra="' + esc(p.id) + '">Vedi sulla mappa</button></div>');
-    var via = (p.via_vicina || {}).nome;
+      (es ? "" : '<button type="button" class="indietro" data-mostra="' + esc(p.id) + '">Vedi sulla mappa</button>') + "</div>");
+    var v0 = via(p);
     h.push('<header class="sv-testa"><p class="meta-s"><b>' + esc(p.id) + "</b>" + (p.quartiere ? " · " + esc(p.quartiere) : zona(p) ? " · " + esc(zona(p)) : "") +
-      (via ? " · " + esc(via.charAt(0).toLowerCase() + via.slice(1)) : "") + "</p>");
+      (v0 ? " · " + esc(v0.charAt(0).toLowerCase() + v0.slice(1)) : "") + "</p>");
     h.push('<h1 tabindex="-1">' + esc(titolo(p)) + "</h1>");
-    h.push('<p class="sv-chip"><span class="chip-s" style="color:' + coloreUso(u) + '">' + simbolo(u, 14, !capire) + esc(etich) + "</span>" +
-      (p.data_sopralluogo ? '<span class="chip-s">visto sul posto il ' + esc(dataIt(p.data_sopralluogo)) + "</span>" : "") + "</p>");
-    if (chiuso) h.push('<p class="sv-pericolo"><strong>Non entrare.</strong> Edificio ' + esc(etich.toLowerCase()) + ": può essere pericoloso. Questa scheda serve a conoscerlo, non a visitarlo.</p>");
+    var chip = '<span class="chip-s" style="color:' + (daVedere ? C.ink2 : coloreUso(u)) + '">' + simbolo(u, 14, !daVedere && !capire, daVedere ? C.ink3 : null) + esc(etich) + "</span>";
+    if (visto) chip += '<span class="chip-s">visto sul posto il ' + esc(dataIt(p.data_sopralluogo)) + "</span>";
+    else if (fonte) chip += '<span class="chip-s">verificato su fonte ufficiale il ' + esc(dataIt(p.verifica.data)) + "</span>";
+    else if (u !== "non_noto") chip += '<span class="chip-s" style="color:' + coloreUso(u) + '">' + simbolo(u, 14, false) + "secondo le fonti: " + esc(nomeUso(u).toLowerCase()) + "</span>";
+    h.push('<p class="sv-chip">' + chip + "</p>");
+    var rischio = chiuso || (daVedere && (u === "chiuso" || u === "rudere"));
+    if (rischio) h.push('<p class="sv-pericolo"><strong>Non entrare.</strong> ' + (chiuso ? "Edificio " + esc(etich.toLowerCase()) : "Secondo le fonti è " + esc(u === "rudere" ? "un rudere" : "chiuso")) +
+      ": può essere pericoloso. Questa scheda serve a conoscerlo, non a visitarlo.</p>");
     h.push("</header>");
-    h.push(htmlGalleria(p));
 
-    // in cima: in breve (chiuso) · chi c'è oggi (in uso) · cosa sappiamo / cosa no (da capire)
-    if (chiuso && sc.in_breve) h.push('<section class="sv-breve" aria-labelledby="h-breve"><h2 id="h-breve">In breve</h2><ul>' +
+    // foto: galleria (nella scheda di esempio sono disegni)
+    var foto = p.foto || [];
+    if (es && foto.length) h.push('<div class="foto-griglia foto-esempio">' + foto.map(function (f) {
+      return "<figure>" + (f.svg || "") + "<figcaption>" + esc(f.descrizione ? f.descrizione + " · " : "") + esc(dataIt(f.data || p.data_sopralluogo)) + "</figcaption></figure>";
+    }).join("") + "</div>");
+    else h.push(htmlGalleria(p));
+
+    // in cima: in breve (chiuso) · chi c'è oggi (in uso, fonte) · cosa sappiamo / cosa no (da capire, da vedere)
+    if (chiuso && sc.in_breve) h.push('<section class="sv-breve" aria-labelledby="h-' + x + 'breve"><h2 id="h-' + x + 'breve">In breve</h2><ul>' +
       sc.in_breve.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></section>");
     if (t === "in_uso" && sc.chi_ce) h.push('<section class="sv-oggi" aria-labelledby="h-oggi"><h2 id="h-oggi">Chi c\'è oggi</h2><p>' + sc.chi_ce + "</p></section>");
-    if (capire) {
-      h.push('<div class="sv-due"><section class="sv-sap" aria-labelledby="h-sap"><h2 id="h-sap">Cosa sappiamo</h2><ul>' + (sc.sappiamo || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></section>" +
-        '<section class="sv-nonsap" aria-labelledby="h-nonsap"><h2 id="h-nonsap">Cosa non sappiamo</h2><ul>' + (sc.non_sappiamo || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></section></div>");
-      if (sc.torna) h.push('<div class="sv-torna"><span class="sv-cal">' + (sc.torna.quando ? esc(dataIt(sc.torna.quando)) : "da<br>fissare") + "</span><p><strong>" + esc(sc.torna.cosa || "Torniamo") + "</strong>" +
-        (sc.torna.perche ? "<small>" + esc(sc.torna.perche) + "</small>" : "") + "</p></div>");
+    if (fonte) h.push('<section class="sv-oggi" aria-labelledby="h-oggi"><h2 id="h-oggi">Chi c\'è oggi</h2><p>' + (sc.chi_ce ||
+      "In uso secondo " + esc(p.verifica.come) + (p.verifica.codici ? " (codice " + esc(p.verifica.codici) + ")" : "") + (p.verifica.conferma ? "; confermato su " + esc(p.verifica.conferma) : "") + ".") +
+      '</p><p class="sv-sotto" style="margin:8px 0 0">Verificato il ' + esc(dataIt(p.verifica.data)) + " senza sopralluogo: per un edificio in uso basta la fonte ufficiale.</p></section>");
+    var sap = sc.sappiamo, nonSap = sc.non_sappiamo;
+    if (daVedere) {
+      sap = ["È del Comune di Taranto: è nell'elenco dei beni immobili 2024.", "Sul catasto: " + descrLocali(p) + "."];
+      if (v0) sap.push("È vicino a " + v0 + (zona(p) ? ", zona " + zona(p) : "") + " (da OpenStreetMap, non è l'indirizzo).");
+      if (p.uso_originario) sap.push("Uso originario: " + p.uso_originario + ".");
+      if (on && on.indicazione && on.indicazione !== "nessuna_info") sap.push("Online: " + (INDICAZIONI[on.indicazione] || on.indicazione).toLowerCase() + (on.certezza ? " (certezza " + on.certezza + ")" : "") + ". Le fonti sono qui sotto.");
+      nonSap = ["Se oggi è aperto e chi lo usa.", "Com'è messo, visto dalla strada."];
+      if (!p.nome && !(on && on.nome_probabile)) nonSap.push("Come si chiama.");
+      if (!(p.storia || []).length) nonSap.push("La sua storia: quando è stato costruito, cosa c'era, se e quando ha chiuso.");
+      if (!on) nonSap.push("Cosa dicono atti e notizie: non l'abbiamo ancora cercato online.");
+    }
+    if (capire || daVedere) {
+      h.push('<div class="sv-due"><section class="sv-sap" aria-labelledby="h-sap"><h2 id="h-sap">Cosa sappiamo</h2><ul>' + (sap || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></section>" +
+        '<section class="sv-nonsap" aria-labelledby="h-nonsap"><h2 id="h-nonsap">Cosa non sappiamo</h2><ul>' + (nonSap || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></section></div>");
+      var torna = sc.torna || (daVedere ? { quando: "", cosa: "Andiamo a vederlo", perche: "Dall'esterno, dalla strada: solo dopo il sopralluogo la scheda dice com'è davvero." } : null);
+      if (torna) h.push('<div class="sv-torna"><span class="sv-cal">' + (torna.quando ? esc(dataIt(torna.quando)) : "da<br>fissare") + "</span><p><strong>" + esc(torna.cosa || "Torniamo") + "</strong>" +
+        (torna.perche ? "<small>" + esc(torna.perche) + "</small>" : "") + "</p></div>");
     }
 
     // cosa abbiamo visto
-    if (sc.visto && sc.visto.length) h.push(sezione("visto", "Cosa abbiamo visto",
+    if (sc.visto && sc.visto.length) h.push(sezione(x + "visto", "Cosa abbiamo visto",
       '<p class="sv-sotto">Sopralluogo del ' + esc(dataIt(p.data_sopralluogo)) + ", dall'esterno, dalla strada.</p>" +
       '<div class="sv-riq"><dl class="sv-visto">' + sc.visto.map(function (v) { return "<div><dt>" + esc(v[0]) + "</dt><dd>" + esc(v[1]) + "</dd></div>"; }).join("") + "</dl></div>"));
 
-    // catasto in vista (solo da capire): le unità, con in evidenza quelle che non tornano
+    // cercato online: in vista finché non si va sul posto; dopo, va in fondo tra i dettagli
+    var noteOnline = on && on.note && on.note.length ? '<ul class="online-note">' + on.note.map(function (n) {
+      return "<li>" + esc(n.testo) + ' <span class="fonte">Fonte: ' + (n.url ? link(n.url, n.fonte) : esc(n.fonte || "")) + (n.data ? ", " + esc(dataIt(n.data)) : "") + "</span></li>";
+    }).join("") + "</ul>" : "";
+    if (daVedere && on) h.push(sezione(x + "online", "Cosa abbiamo trovato online",
+      '<p class="sv-sotto">Indicazioni da atti, siti e notizie, prima del sopralluogo: non sono verifiche.</p>' +
+      (on.nome_probabile && !p.nome ? "<p>Nome probabile: <strong>" + esc(on.nome_probabile) + "</strong></p>" : "") +
+      '<div class="sv-riq">' + (noteOnline || "<p>" + vuoto("Online non abbiamo trovato nulla su questo edificio.") + "</p>") + "</div>"));
+
+    // catasto in vista (da capire): le unità, con in evidenza quelle che non tornano
     var strani = sc.catasto_strani || [];
     var righeCat = (p.locali || []).map(function (l) {
-      var x = strani.indexOf(String(l.subalterno)) >= 0;
-      return "<tr" + (x ? ' class="strano"' : "") + "><td>sub. " + esc(l.subalterno || "–") + "</td><td>" + esc(l.categoria.charAt(0) + "/" + String(+l.categoria.slice(1))) + " · " + esc(l.categoria_descrizione) + "</td></tr>";
+      var y = strani.indexOf(String(l.subalterno)) >= 0;
+      return "<tr" + (y ? ' class="strano"' : "") + "><td>sub. " + esc(l.subalterno || "–") + "</td><td>" + esc(l.categoria.charAt(0) + "/" + String(+l.categoria.slice(1))) + " · " + esc(l.categoria_descrizione) + "</td></tr>";
     }).join("");
-    if (capire && strani.length) h.push(sezione("catasto", "Cosa dice il catasto",
+    if (capire && strani.length) h.push(sezione(x + "catasto", "Cosa dice il catasto",
       '<p class="sv-sotto">Le unità dell\'edificio nell\'elenco del Comune. In evidenza quello che non torna con l\'uso di oggi.</p><div class="sv-riq"><table class="sv-cat">' + righeCat + "</table></div>"));
 
     // storia: per le schede chiuse sempre; per le altre solo se c'è più del sopralluogo
     var st = (p.storia || []).filter(function (s) { return s && s.testo; });
     var oltre = st.some(function (s) { return !/^sopralluogo/i.test(s.fonte || ""); });
-    if (st.length && (chiuso || oltre)) h.push(sezione("storia", "La sua storia",
+    if (st.length && (chiuso || oltre)) h.push(sezione(x + "storia", "La sua storia",
       '<p class="sv-sotto">Ogni passaggio con la sua fonte.' + (st.some(function (s) { return s.buco; }) ? " Tratteggiato quello che non sappiamo ancora." : "") + "</p>" +
       '<ol class="sv-tempo">' + st.map(function (s) {
         var ultimo = s === st[st.length - 1] && /^sopralluogo/i.test(s.fonte || "");
@@ -969,7 +1022,7 @@
 
     // domande al Comune
     var dom = sc.domande || [];
-    if (dom.length) h.push(sezione("comune", chiuso || capire ? "Cosa chiediamo al Comune" : "Da sapere",
+    if (dom.length) h.push(sezione(x + "comune", chiuso || capire ? "Cosa chiediamo al Comune" : "Da sapere",
       '<p class="sv-sotto">' + (chiuso || capire ? "" : "L'edificio è del Comune. " + (dom.length === 1 ? "Resta una domanda. " : "Restano " + dom.length + " domande. ")) + (dom.some(function (d) { return d.stato === "inviata"; }) ? (dom.length === 1 ? "L'abbiamo mandata" : "Le abbiamo mandate") + " al Comune con una richiesta di accesso civico: ha 30 giorni per rispondere. Quando arriva la risposta la scriviamo qui.</p>" : "Le domande vanno al Comune con una richiesta di accesso civico; quando arriva la risposta la scriviamo qui.</p>") +
       '<ol class="sv-domande">' + dom.map(function (d) {
         var st2 = d.stato || "da_inviare";
@@ -977,219 +1030,67 @@
           (d.risposta ? '<span class="r">' + esc(d.risposta) + (d.url ? " " + link(d.url, "Il documento") : "") + "</span>" : "") + "</li>";
       }).join("") + "</ol>"));
 
-    // lo conosci? (schede chiuse)
-    if (chiuso && sc.conosci) h.push(sezione("conosci", "Lo conosci?", '<div class="sv-conosci"><p>' + esc(sc.conosci) + '</p><a class="bottone" ' + linkScrivici(p.id) + ">Racconta</a>" +
-      '<p class="nota">Ci arriva il codice ' + esc(p.id) + ". I racconti servono a ricostruire la storia dell'edificio e non vengono pubblicati.</p></div>"));
+    // lo conosci? (chiuse e non ancora viste)
+    var conosci = sc.conosci || (daVedere ? "Ci sei passato davanti? Sai se è aperto, chi lo usa o com'era una volta? Raccontacelo: ci aiuta a preparare il sopralluogo." : "");
+    if ((chiuso || daVedere) && conosci) h.push(sezione(x + "conosci", "Lo conosci?", '<div class="sv-conosci"><p>' + esc(conosci) + "</p>" +
+      (es ? '<p class="nota">Nelle schede vere qui c\'è il pulsante «Racconta»: ci arriva il codice della scheda, non serve altro.</p>' :
+        '<a class="bottone" ' + linkScrivici(p.id) + ">Racconta</a>" + '<p class="nota">Ci arriva il codice ' + esc(p.id) + ". I racconti servono a ricostruire la storia dell'edificio e non vengono pubblicati.</p>") + "</div>"));
 
     // costi (solo schede chiuse)
     if (chiuso) {
       var sm = p.stima || {};
-      h.push(sezione("costi", "Quanto costerebbe riaprirlo", sm.min_eur != null && sm.max_eur != null ?
-        '<p class="forchetta">Tra ' + esc(numIt(sm.min_eur)) + " € e " + esc(numIt(sm.max_eur)) + ' €</p><p><strong>Stima parametrica di massima, non perizia.</strong> <a href="#metodo">Come si fanno le stime</a></p>' :
+      h.push(sezione(x + "costi", "Quanto costerebbe riaprirlo", sm.min_eur != null && sm.max_eur != null ?
+        '<p class="forchetta">Tra ' + esc(numIt(sm.min_eur)) + " € e " + esc(numIt(sm.max_eur)) + " €</p>" +
+        (sm.voci ? '<div class="sv-riq"><table class="sv-tab">' + sm.voci.map(function (v) { return "<tr><td>" + esc(v[0]) + "</td><td>" + esc(v[1]) + "</td></tr>"; }).join("") + "</table></div>" : "") +
+        (sm.prezzario ? '<p class="sv-sotto" style="margin-top:8px">Prezzario: ' + esc(sm.prezzario) + (sm.livello ? " · livello " + esc(String(sm.livello)) + " su 3" : "") + "</p>" : "") +
+        '<p><strong>Stima parametrica di massima, non perizia.</strong> <a href="#metodo">Come si fanno le stime</a></p>' :
         '<p class="sv-sotto">Non ancora: serve un tecnico. Sarà una stima di massima, non una perizia. <a href="#metodo">Come si fanno le stime</a></p>'));
     }
+
+    // idee di riuso e modello 3D: solo quando ci sono (e nell'esempio)
+    var idee = p.idee_riuso || [];
+    if (idee.length) h.push(sezione(x + "idee", "Idee di riuso dal quartiere",
+      '<p class="sv-sotto">Pubblicate dopo una verifica.</p>' + lista(idee.map(function (i) { return esc(typeof i === "string" ? i : i.testo); })) +
+      (es ? "" : '<a class="bottone secondario" ' + linkScrivici(p.id) + ">Proponi un'idea</a>")));
+    if (es) h.push(sezione(x + "3d", "Modello 3D",
+      '<div class="tre-d"><div class="tre-d-scelta" role="group" aria-label="Versione del modello">' +
+      '<button type="button" class="bottone" id="tre-d-oggi" data-3d="oggi" aria-pressed="true">Com\'è oggi</button>' +
+      '<button type="button" class="bottone secondario" id="tre-d-riuso" data-3d="riuso" aria-pressed="false">Come potrebbe essere</button></div>' +
+      '<div class="tre-d-box" id="tre-d-box"><p class="tre-d-attesa">Caricamento del modello…</p><span class="tre-d-etichetta" id="tre-d-etichetta" hidden>Ipotesi di riuso</span></div>' +
+      '<p class="nota">Trascina per girare il modello. È un volume schematico disegnato per questo esempio: nelle schede vere il modello nascerà dai rilievi del sopralluogo. «Come potrebbe essere» è sempre un\'ipotesi, non un progetto.</p></div>'));
+    else if (p.modello_3d) h.push(sezione(x + "3d", "Modello 3D", "<p>" + link(p.modello_3d, "Apri il modello 3D") + "</p><p class=\"sv-sotto\">La parte «come potrebbe essere» è un'ipotesi, non un progetto.</p>"));
 
     // in fondo, chiusi
     var fonti = p.fonti || (meta.fonti || [])[p.fonti_rif] || [];
     var altro = [];
     if (p.n_abitazioni) altro.push(p.n_abitazioni + (p.n_abitazioni === 1 ? " abitazione" : " abitazioni"));
     if (p.n_pertinenze) altro.push(p.n_pertinenze + (p.n_pertinenze === 1 ? " pertinenza" : " pertinenze"));
-    var pi = pianta(p.id, null);
-    var noteOnline = on && on.note && on.note.length ? '<ul class="online-note">' + on.note.map(function (n) {
-      return "<li>" + esc(n.testo) + ' <span class="fonte">Fonte: ' + (n.url ? link(n.url, n.fonte) : esc(n.fonte || "")) + (n.data ? ", " + esc(dataIt(n.data)) : "") + "</span></li>";
-    }).join("") + "</ul>" : "";
+    var pi = pianta(p.id, es ? p : null);
     h.push('<div class="sv-fondo"><h2>Per chi vuole i dettagli</h2>');
     h.push('<details class="sv-det"><summary>Dati del catasto</summary><table class="sv-tab">' +
       "<tr><td>Proprietà</td><td>Comune di Taranto (elenco beni immobili 2024)</td></tr>" +
       "<tr><td>Foglio e particella</td><td>foglio " + esc(p.foglio) + ", particella " + esc(p.particella) + "</td></tr>" +
-      "<tr><td>Unità</td><td>" + (p.locali || []).map(function (l) { return "sub. " + esc(l.subalterno || "–") + ": " + esc(l.categoria) + " – " + esc(l.categoria_descrizione); }).join("<br>") +
+      "<tr><td>Unità</td><td>" + (p.locali || []).map(function (l) { return "sub. " + esc(l.subalterno || "–") + ": " + esc(l.categoria) + " – " + esc(l.categoria_descrizione) + (l.id ? ' <span class="fonte">(ID Comune ' + esc(l.id) + ")</span>" : ""); }).join("<br>") +
         (altro.length ? "<br>" + esc(altro.join(" e ")) + " (non mostrate)" : "") + "</td></tr>" +
       (p.uso_originario ? "<tr><td>Uso originario</td><td>" + esc(p.uso_originario) + "</td></tr>" : "") +
+      (p.superficie_m2 ? "<tr><td>Superficie dei locali</td><td>circa " + esc(numIt(p.superficie_m2)) + " m² (misurata al sopralluogo)</td></tr>" : "") +
       (p.area_particella_m2 ? "<tr><td>Superficie della particella</td><td>circa " + esc(numIt(p.area_particella_m2)) + " m² (non è la superficie dei locali)</td></tr>" : "") +
-      "<tr><td>Posizione</td><td>" + esc(p.lat.toFixed(5)) + " N, " + esc(p.lon.toFixed(5)) + " E (baricentro della particella)</td></tr></table>" +
-      (pi ? '<div class="sv-pianta">' + pi + '</div><p class="nota">Contorno della particella (Agenzia delle Entrate, CC BY 4.0).</p>' : "") + "</details>");
-    if (on) h.push('<details class="sv-det" id="online"><summary>Prima del sopralluogo: cosa avevamo trovato online</summary>' +
+      "<tr><td>Posizione</td><td>" + esc(p.lat.toFixed(5)) + " N, " + esc(p.lon.toFixed(5)) + " E (baricentro della particella" + (visto ? ")" : ", da confermare al sopralluogo)") + "</td></tr></table>" +
+      (pi ? '<div class="sv-pianta">' + pi + '</div><p class="nota">' + (es ? "Contorno inventato per l'esempio." : "Contorno della particella (Agenzia delle Entrate, CC BY 4.0).") + "</p>" : "") + "</details>");
+    if (on && !daVedere) h.push('<details class="sv-det" id="' + x + 'online"><summary>' + (visto ? "Prima del sopralluogo: cosa avevamo trovato online" : "Cosa avevamo trovato online") + "</summary>" +
       (on.indicazione ? "<p>Indicazione di allora: " + esc((INDICAZIONI[on.indicazione] || on.indicazione).toLowerCase()) + (on.certezza ? " (certezza " + esc(on.certezza) + ")" : "") + ".</p>" : "") +
       (noteOnline || "<p>" + vuoto("Online non avevamo trovato nulla.") + "</p>") +
-      '<p class="nota">Superato da quello che abbiamo visto: vale quello che è scritto in cima alla scheda.</p></details>');
-    if (p.verifica) h.push('<details class="sv-det"><summary>Verifica su fonte ufficiale</summary><p>' + esc(p.verifica.come) + (p.verifica.codici ? " (codice " + esc(p.verifica.codici) + ")" : "") +
+      '<p class="nota">Superato da ' + (visto ? "quello che abbiamo visto" : "la fonte ufficiale") + ": vale quello che è scritto in cima alla scheda.</p></details>");
+    if (p.verifica && !fonte) h.push('<details class="sv-det"><summary>Verifica su fonte ufficiale</summary><p>' + esc(p.verifica.come) + (p.verifica.codici ? " (codice " + esc(p.verifica.codici) + ")" : "") +
       ", " + esc(dataIt(p.verifica.data)) + ".</p></details>");
     h.push('<details class="sv-det"><summary>Fonti</summary><ul class="fonti-lista">' + fonti.map(function (f) {
       return "<li><strong>" + esc(f.titolo) + "</strong> – " + esc(f.ente) + (f.data ? ", " + esc(dataIt(f.data)) : "") + (f.licenza ? ", licenza " + esc(f.licenza) : "") +
         (f.uso ? '. <span class="fonte">Uso: ' + esc(f.uso) + ".</span>" : "") + (f.url ? "<br>" + link(f.url, f.url) : "") + "</li>";
-    }).join("") + "<li><strong>Sopralluogo Postilva</strong> – " + esc(dataIt(p.data_sopralluogo)) + ", dall'esterno</li></ul></details>");
+    }).join("") + (visto && !es ? "<li><strong>Sopralluogo Postilva</strong> – " + esc(dataIt(p.data_sopralluogo)) + ", dall'esterno</li>" : "") + "</ul></details>");
     h.push('<details class="sv-det"><summary>Segnala un errore</summary>' + (sc.segnala ? "<p>" + esc(sc.segnala) + "</p>" : "") +
-      '<a class="bottone secondario" ' + linkScrivici(p.id) + '>Scrivici</a><p class="nota">Ci arriva il codice ' + esc(p.id) + " · ultima modifica " + esc(dataIt(p.ultima_modifica)) + ".</p></details>");
+      (es ? '<p class="nota">Nelle schede vere qui c\'è il pulsante «Scrivici»: ci arriva il codice della scheda.</p>' :
+        '<a class="bottone secondario" ' + linkScrivici(p.id) + '>Scrivici</a><p class="nota">Ci arriva il codice ' + esc(p.id) + (p.ultima_modifica ? " · ultima modifica " + esc(dataIt(p.ultima_modifica)) : "") + ".</p>") + "</details>");
     h.push("</div></div></div>");
-    box.innerHTML = h.join("");
-  }
-
-  function disegnaScheda(p, box, es) {
-    if (p && !es && p.scheda && p.scheda.tipo) return disegnaSchedaVista(p, box);
-    if (!p) {
-      box.innerHTML = '<div class="g"><div class="w testo"><h1 tabindex="-1">Scheda non trovata</h1><p>Non c\'è un edificio con questo codice: controlla l\'indirizzo, oppure cercalo sulla <a href="#mappa">mappa</a>.</p></div></div>';
-      return;
-    }
-    var h = [], x = es ? "e-" : ""; // prefisso degli id nella scheda di esempio
-    var pericolo = p.stato === "chiuso" || p.stato === "abbandonato" || p.stato === "rudere";
-    var on = p.online || null;
-
-    h.push('<div class="g"><div class="w scheda-g"><div>');
-    var ind = etichettaIndietro();
-    h.push('<a class="indietro" href="' + esc(ind.href) + '"' + (ind.storia ? " data-indietro" : "") + ">← " + esc(ind.testo) + "</a>" + (es ? "" : '<button type="button" class="indietro" data-mostra="' + esc(p.id) + '">Vedi sulla mappa</button>'));
-    h.push('<p class="meta-s"><b>' + esc(p.id) + "</b> · foglio " + esc(p.foglio) + ", particella " + esc(p.particella) +
-      (p.quartiere ? " · " + esc(p.quartiere) : zona(p) ? " · zona " + esc(zona(p)) : "") + "</p>");
-    h.push('<h1 tabindex="-1">' + esc(titolo(p)) + "</h1>");
-    h.push('<p class="uso-scheda">' + etichettaUso(p) + "</p>");
-    var sintesi;
-    if (p.data_sopralluogo) sintesi = "Visto sul posto il " + esc(dataIt(p.data_sopralluogo)) + ": " + esc(etichetta(STATI, p.stato).toLowerCase()) + ".";
-    else if (p.verifica)
-      sintesi = "Verificato: " + esc(nomeUso(uso(p)).toLowerCase()) + ". Fonte: " + esc(p.verifica.come) + (p.verifica.codici ? " (codice " + esc(p.verifica.codici) + ")" : "") +
-        (p.verifica.conferma ? "; confermato su " + esc(p.verifica.conferma) : "") + " il " + esc(dataIt(p.verifica.data)) + ". Non serve il sopralluogo.";
-    else if (on && on.indicazione && on.indicazione !== "nessuna_info")
-      sintesi = "Non ancora visto sul posto. Secondo le fonti online: " + esc((INDICAZIONI[on.indicazione] || "").toLowerCase()) + (on.certezza ? " (certezza " + esc(on.certezza) + ")" : "") + ".";
-    else sintesi = "Non ancora visto sul posto. Sappiamo che è del Comune e dove si trova sul catasto; non sappiamo se è in uso.";
-    h.push('<div class="richiamo"><p>' + sintesi + "</p>" + (!verificato(p) && on ? '<span class="nota">Le indicazioni online non sono verifiche: le fonti sono qui sotto.</span>' : "") + "</div>");
-    if (pericolo) h.push('<div class="pericolo" role="note"><p><strong>Attenzione:</strong> edificio ' + esc(etichetta(STATI, p.stato).toLowerCase()) +
-      ". Può essere pericoloso: non entrare e non avvicinarti. Questa scheda serve a conoscere il bene, non a visitarlo.</p></div>");
-
-    // Foto (solo se ci sono: quelle che mancano sono in «Cosa manca ancora»)
-    var foto = p.foto || [];
-    function srcFoto(f) {
-      var src = typeof f === "string" ? f : (f.file || f.url || "");
-      if (window.MAPPA_DATI && src && !/^https?:/.test(src)) src = "https://patrimonio.postilva.it/" + src; // pagina unica: le foto stanno sul sito
-      return src;
-    }
-    function crediti(f) {
-      return f.autore ? "Foto: " + (f.pagina ? link(f.pagina, f.autore) : esc(f.autore)) + (f.licenza ? ", " + esc(f.licenza) : "") +
-        (f.origine === "online" ? " · trovata online, non è del sopralluogo" : "") : "";
-    }
-    if (foto.length && es) {
-      h.push('<div class="foto-griglia foto-esempio">' + foto.map(function (f) {
-        var cred = crediti(f);
-        return "<figure>" + (f.svg || "") + "<figcaption>" + esc(f.descrizione ? f.descrizione + " · " : "") + esc(dataIt(f.data || p.data_sopralluogo)) + (cred ? "<br>" + cred : "") + "</figcaption></figure>";
-      }).join("") + "</div>");
-    } else if (foto.length) h.push(htmlGalleria(p));
-    var conIdee = es || (p.idee_riuso || []).length > 0, con3d = es || !!p.modello_3d;
-
-    // 4b. Cercato online. Dopo il sopralluogo diventa un riquadro chiuso «Prima del sopralluogo» (Antonio, 29/11/2026):
-    // le indicazioni online sono superate da quello che si è visto e restano solo come traccia, con le fonti.
-    var noteOnline = on && on.note && on.note.length ? '<ul class="online-note">' + on.note.map(function (n) {
-      return "<li>" + esc(n.testo) + ' <span class="fonte">Fonte: ' + (n.url ? link(n.url, n.fonte) : esc(n.fonte || "")) + (n.data ? ", " + esc(dataIt(n.data)) : "") + "</span></li>";
-    }).join("") + "</ul>" : "";
-    if (p.data_sopralluogo && !es) {
-      if (on) h.push('<details class="prima-sop" id="' + x + 'online"><summary>Prima del sopralluogo: cosa avevamo trovato online</summary>' +
-        (on.indicazione ? "<p>Indicazione di allora: " + esc((INDICAZIONI[on.indicazione] || on.indicazione).toLowerCase()) + (on.certezza ? " (certezza " + esc(on.certezza) + ")" : "") + ".</p>" : "") +
-        (noteOnline || "<p>" + vuoto("Online non avevamo trovato nulla.") + "</p>") +
-        '<p class="nota">Superato da quello che abbiamo visto il ' + esc(dataIt(p.data_sopralluogo)) + ": vale quello che è scritto in cima alla scheda.</p></details>");
-    } else if (on || !es) h.push(sezione(x + "online", "Cercato online", on ?
-      (on.indicazione ? '<p class="indicazione"><strong>' + esc(INDICAZIONI[on.indicazione] || on.indicazione) + "</strong>" +
-        (on.certezza ? ' <span class="nota">(certezza ' + esc(on.certezza) + ")</span>" : "") + "</p>" : "") +
-      (on.nome_probabile && !p.nome ? "<p>Nome probabile: <strong>" + esc(on.nome_probabile) + "</strong></p>" : "") +
-      (noteOnline || "<p>" + vuoto("Online non abbiamo trovato nulla su questo edificio.") + "</p>") +
-      '<p class="nota">Sono indicazioni trovate online prima del sopralluogo, non dati verificati: lo stato resta «da verificare» finché non andiamo a vedere.</p>' :
-      "<p>" + vuoto("Non ancora cercato online.") + "</p>"));
-
-    // 4. Dati
-    var u = p.locali || [];
-    var tab = '<details><summary>' + (u.length === 1 ? "Il locale" : "I " + u.length + " locali") + ' nell\'elenco 2024</summary><div class="tabella-box"><table><thead><tr><th scope="col">Sub.</th><th scope="col">Categoria</th><th scope="col">ID Comune</th></tr></thead><tbody>' +
-      u.map(function (l) { return "<tr><td>" + esc(l.subalterno || "–") + "</td><td>" + esc(l.categoria) + " – " + esc(l.categoria_descrizione) + "</td><td>" + esc(l.id) + "</td></tr>"; }).join("") +
-      "</tbody></table></div></details>";
-    var altro = [];
-    if (p.n_abitazioni) altro.push(p.n_abitazioni + (p.n_abitazioni === 1 ? " abitazione" : " abitazioni"));
-    if (p.n_pertinenze) altro.push(p.n_pertinenze + (p.n_pertinenze === 1 ? " pertinenza" : " pertinenze") + " (cantine, autorimesse, aree)");
-    h.push(sezione(x + "dati", "Che posto è",
-      '<dl class="dati">' +
-      riga("Proprietà", "Comune di Taranto: il bene compare nell'elenco dei beni immobili comunali 2024") +
-      riga("Locali non residenziali", esc(descrLocali(p))) +
-      (altro.length ? riga("Nella stessa particella", esc(altro.join(" e ")) + ' <span class="nota">(non mostrate in questo sito)</span>') : "") +
-      riga("Foglio e particella", "foglio " + esc(p.foglio) + ", particella " + esc(p.particella)) +
-      riga("Superficie", p.superficie_m2 ? "circa " + esc(numIt(p.superficie_m2)) + " m² <span class=\"nota\">(misurata al sopralluogo)</span>" :
-        (p.area_particella_m2 ? "particella di circa " + esc(numIt(p.area_particella_m2)) + " m² <span class=\"nota\">(area sulla mappa catastale, calcolata da Postilva: non è la superficie dei locali)</span>" : vuoto())) +
-      riga("Uso originario", p.uso_originario ? esc(p.uso_originario) : vuoto("da completare con la ricerca d'archivio")) +
-      riga("Ultimo sopralluogo", p.data_sopralluogo ? esc(dataIt(p.data_sopralluogo)) + (p.autori && p.autori.length ? ", a cura di " + esc(p.autori.join(", ")) : "") : vuoto("nessuno finora")) +
-      riga("Posizione", "baricentro della particella catastale: " + esc(p.lat.toFixed(5)) + " N, " + esc(p.lon.toFixed(5)) + " E" + (p.data_sopralluogo ? "" : ' <span class="nota">(da confermare al sopralluogo)</span>')) +
-      "</dl>" + tab +
-      '<p class="fonte">Fonte: Comune di Taranto, elenco beni immobili 2024 (identificativi e categorie); Agenzia delle Entrate, cartografia catastale, CC BY 4.0 (posizione e area). Dettagli nella sezione Fonti.</p>'));
-
-    // 5. Storia
-    var st = (p.storia || []).filter(function (s) { return s && s.testo; });
-    if (st.length) h.push(sezione(x + "storia", "La sua storia",
-      '<ol class="linea-tempo">' + st.map(function (s) {
-        return '<li' + (s.chiusura ? ' class="chiusura"' : "") + "><strong>" + esc(dataIt(s.data)) + "</strong> – " + esc(s.testo) + (s.fonte ? ' <span class="fonte">Fonte: ' + esc(s.fonte) + "</span>" : "") + "</li>";
-      }).join("") + "</ol>"));
-
-    // 6. Costi
-    // Niente stima dei costi per gli edifici in uso: non c'è niente da riaprire (Antonio, 29/11/2026)
-    var inUso = !es && uso(p) === "in_uso";
-    var sm = inUso ? {} : (p.stima || {});
-    var conStima = sm.min_eur != null && sm.max_eur != null;
-    var costi = conStima ?
-      '<p class="forchetta">Tra ' + esc(numIt(sm.min_eur)) + " € e " + esc(numIt(sm.max_eur)) + " €</p>" +
-      "<p>Livello di stima <strong>" + esc(String(sm.livello || "–")) + " su 3</strong>" + (sm.livello_descr ? " (" + esc(sm.livello_descr) + ")" : "") + "</p>" +
-      (sm.voci ? '<div class="tabella-box"><table><thead><tr><th scope="col">Voce</th><th scope="col">Stima</th></tr></thead><tbody>' + sm.voci.map(function (v) {
-        return "<tr><td>" + esc(v[0]) + "</td><td>" + esc(v[1]) + "</td></tr>"; }).join("") + "</tbody></table></div>" : "") +
-      "<p>Prezzario usato: " + (sm.prezzario ? esc(sm.prezzario) : vuoto("da indicare")) + "</p>" :
-      "<p>" + vuoto("Stima non ancora disponibile: da completare dopo il sopralluogo e la valutazione di un tecnico.") + "</p>";
-    if (conStima) h.push(sezione(x + "costi", "Quanto costa riaprirlo", costi +
-      "<p><strong>Stima parametrica di massima, non perizia.</strong> <a href=\"#metodo\">Come si fanno le stime</a></p>", "costi"));
-    var manca = [];
-    if (!verificato(p)) manca.push(["Il sopralluogo", "andiamo a vedere dall'esterno com'è e se è usato: solo allora la scheda è «verificata»."]);
-    var fotoNostre = foto.filter(function (f) { return f.origine !== "online"; });
-    if (!fotoNostre.length && !p.verifica) manca.push([foto.length ? "Le foto del sopralluogo" : "Le foto", "facciata, ingresso e intorno, solo dall'esterno e senza persone né targhe."]);
-    if (!st.length) manca.push(["La storia", "dalla ricerca d'archivio e dall'accesso agli atti: ogni passaggio con la sua fonte."]);
-    if (!conStima && !inUso) manca.push(["La stima dei costi per riaprirlo", 'dopo il sopralluogo, con un tecnico: una stima di massima, non una perizia. <a href="#metodo">Come si fanno le stime</a>']);
-    if (manca.length) h.push(sezione(x + "manca", "Cosa manca ancora", '<ul class="manca">' + manca.map(function (m) {
-      return "<li><i></i><div><b>" + esc(m[0]) + "</b><span>" + m[1] + "</span></div></li>"; }).join("") + "</ul>" +
-      (es ? "" : '<p class="nota">Lo conosci? <a ' + linkScrivici(p.id) + ">Raccontaci questo edificio</a>.</p>")));
-
-    // 7. Idee di riuso
-    var idee = p.idee_riuso || [];
-    if (conIdee) h.push(sezione(x + "idee", "Idee di riuso dal quartiere",
-      (idee.length ? "<ul>" + idee.map(function (i) { return "<li>" + esc(typeof i === "string" ? i : i.testo) + "</li>"; }).join("") + "</ul>" :
-        "<p>" + vuoto("Nessuna idea raccolta finora: le idee arriveranno da incontri e segnalazioni, pubblicate dopo verifica.") + "</p>") +
-      (es ? "" : '<a class="bottone secondario" ' + linkScrivici(p.id) + ">Proponi un'idea per questo edificio</a>") +
-      '<p class="nota">Le idee raccolte saranno pubblicate qui solo dopo una verifica.</p>'));
-
-    // 8. Modello 3D
-    if (con3d) h.push(sezione(x + "3d", "Modello 3D", es ?
-      '<div class="tre-d"><div class="tre-d-scelta" role="group" aria-label="Versione del modello">' +
-      '<button type="button" class="bottone" id="tre-d-oggi" data-3d="oggi" aria-pressed="true">Com\'è oggi</button>' +
-      '<button type="button" class="bottone secondario" id="tre-d-riuso" data-3d="riuso" aria-pressed="false">Come potrebbe essere</button></div>' +
-      '<div class="tre-d-box" id="tre-d-box"><p class="tre-d-attesa">Caricamento del modello…</p><span class="tre-d-etichetta" id="tre-d-etichetta" hidden>Ipotesi di riuso</span></div>' +
-      '<p class="nota">Trascina per girare il modello. È un volume schematico disegnato per questo esempio: nelle schede vere il modello nascerà dai rilievi del sopralluogo. «Come potrebbe essere» è sempre un\'ipotesi, non un progetto.</p></div>' :
-      (p.modello_3d ? "<p>" + link(p.modello_3d, "Apri il modello 3D") + "</p><p><strong>Ipotesi di riuso</strong>: la parte «come potrebbe essere» è un'ipotesi, non un progetto.</p>" :
-        "<p>" + vuoto("Nessun modello 3D per ora.") + ' <a href="#esempio">Guarda com\'è nella scheda di esempio</a>.</p>')));
-
-    // 9. Fonti
-    var fonti = p.fonti || (meta.fonti || [])[p.fonti_rif] || [];
-    h.push(sezione(x + "fonti", "Fonti", '<ul class="fonti-lista">' + fonti.map(function (f) {
-      return "<li><strong>" + esc(f.titolo) + "</strong> – " + esc(f.ente) + (f.data ? ", " + esc(dataIt(f.data)) : "") +
-        (f.licenza ? ", licenza " + esc(f.licenza) : "") + (f.uso ? '. <span class="fonte">Uso: ' + esc(f.uso) + ".</span>" : "") +
-        (f.url ? "<br>" + link(f.url, f.url) : "") + "</li>";
-    }).join("") + "</ul>"));
-
-    // 10. Segnala un errore
-    h.push(sezione(x + "segnala", "Segnala un errore",
-      "<p>ID della scheda: <strong>" + esc(p.id) + "</strong> · ultima modifica: <strong>" + esc(dataIt(p.ultima_modifica)) + "</strong></p>" +
-      (es ? '<p class="nota">Nelle schede vere qui c\'è il pulsante per segnalare un errore o raccontarci l\'edificio: ci arriva il codice della scheda, non serve altro.</p>' :
-        '<a class="bottone secondario" ' + linkScrivici(p.id) + ">Segnala un errore o raccontaci questo edificio</a>" +
-        '<p class="nota">Ci arriva il codice ' + esc(p.id) + ': non serve altro. Le segnalazioni servono a correggere la scheda e non vengono pubblicate.</p>')));
-
-    h.push("</div><aside>");
-    var pi = pianta(p.id, es ? p : null);
-    if (pi) h.push('<section class="sez pianta"><h2>Sul catasto</h2>' + pi + '<p class="nota">' + (es ? "Contorno inventato per l'esempio. Nelle schede vere è quello della particella sul catasto." : "Contorno della particella (Agenzia delle Entrate, CC BY 4.0). Il quadratino è il punto usato sulla mappa.") + "</p></section>");
-    var passi = [[true, "Nell'elenco del Comune", "elenco beni immobili 2024"], [true, "Trovato sul catasto", "posizione e contorno"],
-      [!!on, "Cercato online", on ? ((on.note || []).length === 1 ? "1 indicazione con fonte" : (on.note || []).length + " indicazioni con fonte") : "atti, scuole, notizie"],
-      p.verifica && !p.data_sopralluogo ? [true, "Verificato su fonte ufficiale", dataIt(p.verifica.data)] :
-      [!!p.data_sopralluogo, "Visto sul posto", p.data_sopralluogo ? dataIt(p.data_sopralluogo) : "stato, dall'esterno"],
-      [foto.filter(function (f) { return f.origine !== "online"; }).length > 0, "Foto del sopralluogo", "senza persone né targhe"], [(p.storia || []).length > 0, "Storia", "archivio e accesso agli atti"],
-      [p.stima && p.stima.min_eur != null, "Stima dei costi", "con un tecnico"]];
-    if (inUso) passi.pop();
-    h.push('<section class="sez"><h2>A che punto è</h2><ul class="tracc">' + passi.map(function (s) {
-      return "<li" + (s[0] ? ' class="si"' : "") + "><i>" + (s[0] ? "✓" : "") + "</i><div><b>" + esc(s[1]) + "</b><span>" + esc(s[2]) + "</span></div></li>";
-    }).join("") + "</ul></section>");
-    h.push("</aside></div></div>");
     box.innerHTML = h.join("");
   }
 
@@ -1242,6 +1143,14 @@
         ["Infissi e serrande", "50.000 – 80.000 €"], ["Finiture, bagni, accessibilità", "120.000 – 180.000 €"]] },
     idee_riuso: ["Botteghe artigiane con un laboratorio condiviso al centro (incontro di quartiere, esempio)",
       "Mercato dei produttori due giorni a settimana e spazio eventi negli altri (segnalazione, esempio)"],
+    scheda: { tipo: "chiuso",
+      in_breve: ["Era il mercato coperto del quartiere, con 14 banchi, dal 1963 al 2009.", "Oggi è chiuso: serrande abbassate, intonaco lesionato sul retro.",
+        "Non sappiamo perché i lavori del 2009 non sono mai partiti."],
+      visto: [["Aperto?", "No: serrande abbassate e lucchetti sui due ingressi."], ["Com'è messo", "Facciata integra; sul retro lesioni nell'intonaco e una grondaia staccata."],
+        ["Da rifare", "Copertura, impianti, infissi (vedi la stima qui sotto)."]],
+      domande: [{ testo: "Perché i lavori di adeguamento del 2009 non sono mai partiti?", stato: "inviata", data: "2027-01-18" },
+        { testo: "Il mercato è nel piano delle alienazioni o delle valorizzazioni?", stato: "risposta", data: "2027-02-10", risposta: "No: il Comune risponde che non è in nessuno dei due piani (esempio)." }],
+      conosci: "Ci hai fatto la spesa? Ricordi quando ha chiuso e perché? Raccontacelo: ci aiuta a ricostruire la storia del mercato." },
     fonti: [{ titolo: "Tutte le fonti di questa scheda sono inventate", ente: "scheda di esempio", uso: "mostrare come saranno citate: titolo, ente, data, link" }],
     ultima_modifica: "2027-01-20"
   };
@@ -1468,6 +1377,15 @@
       setTimeout(function () { if (mappa) mappa.resize(); piazzaPv(); }, 220);
     });
     if (stretto()) setPanel(false);
+    // telefono: il pannello si chiude anche tirandolo giù dalla testata (lontano da pulsanti, campi e filtri), come l'anteprima (Antonio, 7/12/2026)
+    var pan = $("#panel"), py0 = null, pdy = 0;
+    pan.addEventListener("pointerdown", function (e) {
+      if (!stretto() || e.pointerType === "mouse" || !e.target.closest(".ph") || e.target.closest("button, input, a, .chips, .seg")) return;
+      py0 = e.clientY; pdy = 0; pan.style.transition = "none";
+    });
+    pan.addEventListener("pointermove", function (e) { if (py0 === null) return; pdy = Math.max(0, e.clientY - py0); pan.style.transform = pdy ? "translateY(" + pdy + "px)" : ""; });
+    var lasciaPan = function () { if (py0 === null) return; py0 = null; pan.style.transition = ""; pan.style.transform = ""; if (pdy > 70) setPanel(false); };
+    pan.addEventListener("pointerup", lasciaPan); pan.addEventListener("pointercancel", lasciaPan);
     $$(".seg button").forEach(function (b) { b.addEventListener("click", function () { setModo(b.getAttribute("data-c")); salvaStato(); }); });
     var c = $("#cerca");
     c.addEventListener("input", function () { testo = c.value.trim(); applicaFiltri(); });

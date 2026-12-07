@@ -94,3 +94,8 @@ Non fatto: una pagina vera per ogni scheda (oggi sono indirizzi con `#`, che Goo
 ## Foto delle schede: galleria (29/11/2026, Antonio)
 
 Nella scheda la prima foto è grande (4:3) con il numero delle foto; le altre sono miniature sotto (al massimo quattro, l'ultima con «+N»). Un tocco apre la galleria a schermo intero (`<dialog id="galleria">` in `corpo.html`): frecce, tasti ←/→, scorrimento col dito, miniature in basso, Esc o ✕ per chiudere. Codice: `galMostra`, `galEventi` in `src/app.js`; stile in fondo a `src/app.css`. La scheda di esempio resta con la griglia dei disegni.
+
+## Modifiche del 7/12/2026 (mappa da telefono, schede tutte uguali)
+
+- **Mappa da telefono:** tolto il «gesto cooperativo» (`cooperativeGestures`), che obbligava a usare due dita per spostare la mappa: la mappa è a tutto schermo, ora si sposta con un dito e si ingrandisce col pizzico. Il pannello «Elenco e filtri» si chiude anche tirandolo giù dalla testata, come l'anteprima del punto.
+- **Una sola struttura per tutte le schede:** `disegnaScheda` in `src/app.js` disegna ogni scheda come quelle dopo il sopralluogo (testata, foto, riquadro in cima, sezioni, «Per chi vuole i dettagli»). Tipi: `chiuso`, `in_uso`, `da_capire` (da `scheda.tipo`), `fonte` (verificato su fonte ufficiale) e `da_vedere` (non ancora visto). Anche la scheda di esempio usa la stessa struttura (con in più idee di riuso e modello 3D). Il disegno vecchio è stato tolto. Provato a 390 px: 197 schede su 197 nel nuovo disegno, nessun errore, nessuno scroll orizzontale.

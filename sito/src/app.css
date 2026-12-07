@@ -509,6 +509,8 @@ body.panel-off .mapwrap .maplibregl-ctrl-bottom-right { margin-bottom: calc(72px
   .panel .ph { gap: 8px; padding: 10px 12px 8px; }
   .panel .ph h1 { font-size: 1.1rem; }
   .panel .ph .intro { display: none; }
+  .panel .ph { touch-action: none; } /* si tira giù per chiudere (app.js, avviaPannello) */
+  .panel .ph .chips { touch-action: pan-x; }
   .panel .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
   .panel .chips::-webkit-scrollbar { display: none; }
   .panel .chips button { flex: none; white-space: nowrap; min-height: 36px; }

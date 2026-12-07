@@ -81,7 +81,7 @@ La cartella `tamburi/` resta com'era (confine di lavoro, fogli, primo filtro): �
 
 ## Schede dopo il sopralluogo: tre tipi (29/11/2026, Antonio)
 
-Una scheda vista sul posto ha il campo `scheda`, compilato a mano dopo il sopralluogo; il sito la disegna nel nuovo modo (`disegnaSchedaVista` in `sito/src/app.js`). Le schede senza `scheda` restano con il disegno di prima.
+Una scheda vista sul posto ha il campo `scheda`, compilato a mano dopo il sopralluogo; il sito la disegna nel nuovo modo (`disegnaScheda` in `sito/src/app.js`). **Dal 7/12/2026 tutte le schede hanno la stessa struttura** (Antonio): senza `scheda`, il tipo si ricava da solo (`tipoScheda`): visto sul posto → dall'uso verificato; verificato su fonte ufficiale → «fonte» (chi c'è oggi, dalla verifica); altrimenti «da vedere» (cosa sappiamo dal catasto e online, cosa non sappiamo, «Andiamo a vederlo», «Lo conosci?»). Il disegno vecchio è stato tolto.
 
 | Campo | Per | Contenuto |
 |---|---|---|
