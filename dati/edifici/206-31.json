@@ -12,7 +12,7 @@
       "categoria_descrizione": "Fabbricati costruiti o adattati per speciali esigenze di una attività commerciale e non suscettibili di destinazione diversa senza radicali trasformazioni"
     }
   ],
-  "nome": "",
+  "nome": "Palazzo di piazza Sandro Pertini 4",
   "indirizzo": "",
   "lat": 40.5181126,
   "lon": 17.2785138,
@@ -28,14 +28,51 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
+  "quartiere": "Paolo VI",
   "superficie_m2": null,
   "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-12-05",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-206-31-1.jpg",
+      "descrizione": "Il palazzo a vetri dalla piazza",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-206-31-2.jpg",
+      "descrizione": "Targa della Città dei Mestieri",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-206-31-3.jpg",
+      "descrizione": "Targa di Kyma Ambiente",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-206-31-4.jpg",
+      "descrizione": "Targa del Comune, Direzione Edilità Urbanistica",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "2026",
+      "testo": "Il Comune lo mette in vendita per 3.898.800 €.",
+      "fonte": "Comune di Taranto, Piano delle alienazioni 2026-2028, anno 2026 n. 31"
+    },
+    {
+      "data": "2026-12-05",
+      "testo": "Al piano terra le targhe del Comune (Direzione Edilità Urbanistica), di Kyma Ambiente (direzione e uffici, 9° e 10° piano) e della Città dei Mestieri; saracinesche abbassate (sabato pomeriggio).",
+      "fonte": "sopralluogo Postilva del 5/12/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -70,5 +107,47 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-07",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "Il Comune lo vende: «fabbricato, piano interrato, terra, ammezzato e piani da 1 a 10», 3.898.800 €.",
+      "Ci sono le targhe del Comune (Direzione Edilità Urbanistica), di Kyma Ambiente (società del Comune, uffici al 9° e 10° piano) e della Città dei Mestieri."
+    ],
+    "non_sappiamo": [
+      "Quanti piani sono usati oggi, e da chi.",
+      "Dove andranno gli uffici se il palazzo viene venduto.",
+      "Perché il Comune lo vende."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Passare in un giorno feriale, in orario d'ufficio: quali uffici sono aperti.",
+      "perche": "Sabato pomeriggio era tutto chiuso."
+    },
+    "visto": [
+      [
+        "Aperto?",
+        "Sabato pomeriggio no: saracinesche abbassate al piano terra."
+      ],
+      [
+        "Scritte",
+        "Targhe: «Comune di Taranto – Direzione Edilità Urbanistica»; «Kyma Ambiente – Direzione e uffici – 9° e 10° piano»; «Città dei Mestieri e delle Professioni di Taranto e Provincia»."
+      ],
+      [
+        "Com'è fatto",
+        "Palazzo di dieci piani con facciata a vetri, dentro il complesso delle «case a specchio»."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Quali uffici pubblici usano oggi il palazzo di piazza Sandro Pertini 4, e quanti piani sono vuoti?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Perché il Comune lo vende (piano delle alienazioni 2026 n. 31), e dove andranno gli uffici?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }

@@ -12,7 +12,7 @@
       "categoria_descrizione": "Fabbricato in attesa di dichiarazione"
     }
   ],
-  "nome": "",
+  "nome": "Fabbricato «in attesa di dichiarazione», viale della Repubblica",
   "indirizzo": "",
   "lat": 40.5169197,
   "lon": 17.2643526,
@@ -28,14 +28,21 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
+  "quartiere": "Paolo VI",
   "superficie_m2": null,
   "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-12-06",
   "autori": [],
   "foto": [],
-  "storia": [],
+  "storia": [
+    {
+      "data": "2026-12-06",
+      "testo": "Sembra far parte dello stesso impianto sportivo della particella 144-864.",
+      "fonte": "sopralluogo Postilva del 6/12/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -70,5 +77,29 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-07",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "Al catasto è un fabbricato «in attesa di dichiarazione»: non ha ancora un uso.",
+      "Sul posto sembra far parte dell'impianto sportivo accanto (144-864)."
+    ],
+    "non_sappiamo": [
+      "Quale edificio è, esattamente.",
+      "Se è l'edificio a due piani transennato accanto ai campi."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Foto dell'edificio, dopo aver controllato la particella sulla mappa catastale.",
+      "perche": "Al sopralluogo non abbiamo fatto foto."
+    },
+    "visto": [
+      [
+        "Aperto?",
+        "Non si capisce."
+      ]
+    ],
+    "domande": []
+  }
 }

@@ -12,7 +12,7 @@
       "categoria_descrizione": "Fabbricato in attesa di dichiarazione"
     }
   ],
-  "nome": "",
+  "nome": "Fabbricato «in attesa di dichiarazione», viale IV Novembre",
   "indirizzo": "",
   "lat": 40.5177993,
   "lon": 17.2678423,
@@ -28,14 +28,34 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
+  "quartiere": "Paolo VI",
   "superficie_m2": null,
   "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-12-06",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-206-636-1.jpg",
+      "descrizione": "La palazzina dall'incrocio",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-206-636-2.jpg",
+      "descrizione": "Il lato con le porte al piano terra",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "2026-12-06",
+      "testo": "Una palazzina di abitazioni, abitata. Al piano terra alcune porte di servizio.",
+      "fonte": "sopralluogo Postilva del 6/12/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -70,5 +90,33 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-07",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "Al catasto è un fabbricato «in attesa di dichiarazione»: non ha ancora un uso.",
+      "Sul posto c'è una palazzina di tre piani, abitata."
+    ],
+    "non_sappiamo": [
+      "Se la particella è proprio questa palazzina, o un locale vicino.",
+      "Cosa c'è dietro le porte del piano terra."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Ricontrollare la particella sulla mappa catastale prima di tornare.",
+      "perche": "Forse il punto sulla mappa è sbagliato."
+    },
+    "visto": [
+      [
+        "Aperto?",
+        "È abitata (panni stesi, condizionatori)."
+      ],
+      [
+        "Nota",
+        "Probabilmente non è un locale da censire: lo verifichiamo in catasto."
+      ]
+    ],
+    "domande": []
+  }
 }

@@ -12,7 +12,7 @@
       "categoria_descrizione": "Magazzini e locali di deposito"
     }
   ],
-  "nome": "",
+  "nome": "Ex deposito dei servizi rifiuti, viale Cannata",
   "indirizzo": "",
   "lat": 40.5196403,
   "lon": 17.2716098,
@@ -28,14 +28,52 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
+  "quartiere": "Paolo VI",
   "superficie_m2": null,
   "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "rudere",
+  "data_sopralluogo": "2026-12-05",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-145-934-1.jpg",
+      "descrizione": "L'edificio con il tetto crollato",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-145-934-2.jpg",
+      "descrizione": "Il lato con il telo strappato",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-145-934-3.jpg",
+      "descrizione": "L'edificio dal parcheggio",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-145-934-4.jpg",
+      "descrizione": "Il corpo intonacato accanto",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "anni ?",
+      "testo": "Magazzino del vecchio servizio rifiuti di Taranto (AMIU, oggi Kyma Ambiente). Non sappiamo quando è stato chiuso.",
+      "fonte": "scritta AMIU vista su Street View (Antonio, 2/12/2026); sopralluogo del 5/12/2026",
+      "buco": true
+    },
+    {
+      "data": "2026-12-05",
+      "testo": "Abbandonato: tetto crollato, teli strappati, rifiuti intorno.",
+      "fonte": "sopralluogo Postilva del 5/12/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -70,5 +108,39 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-07",
+  "uso_verificato": "chiuso",
+  "scheda": {
+    "tipo": "chiuso",
+    "in_breve": [
+      "Un magazzino del Comune usato dal vecchio servizio di raccolta dei rifiuti di Taranto (su Street View si legge la scritta AMIU).",
+      "Oggi è abbandonato: il tetto è crollato e coperto da teli strappati, intorno ci sono rifiuti.",
+      "Non sappiamo da quando è vuoto né se ci sono progetti: lo chiediamo al Comune."
+    ],
+    "visto": [
+      [
+        "Aperto?",
+        "No. Nessuna attività."
+      ],
+      [
+        "Com'è messo",
+        "Molto degradato: tetto crollato, teli neri strappati, muri scrostati, rifiuti ed erbacce intorno."
+      ],
+      [
+        "Intorno",
+        "Un parcheggio usato; accanto, un corpo basso intonacato, in condizioni migliori."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Il magazzino di viale Cannata (foglio 145, particella 934) è ancora in uso a Kyma Ambiente? Da quando è in queste condizioni?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Il tetto crollato è stato controllato per l'amianto? È prevista la messa in sicurezza o la demolizione?",
+        "stato": "da_inviare"
+      }
+    ],
+    "conosci": "Sai quando ha chiuso il deposito dei rifiuti di viale Cannata? Raccontacelo."
+  }
 }

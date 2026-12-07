@@ -24,7 +24,7 @@
       "categoria_descrizione": "Negozi e botteghe"
     }
   ],
-  "nome": "",
+  "nome": "Negozi del Comune in piazza Brodolini (mercato di via La Torre)",
   "indirizzo": "",
   "lat": 40.520838,
   "lon": 17.2729581,
@@ -40,14 +40,40 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
+  "quartiere": "Paolo VI",
   "superficie_m2": null,
   "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-12-05",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-145-214-1.jpg",
+      "descrizione": "I locali al piano terra",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-145-214-2.jpg",
+      "descrizione": "Un locale con la saracinesca abbassata",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-145-214-3.jpg",
+      "descrizione": "Il vialetto verso i locali",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "2026-12-05",
+      "testo": "Locali in parte aperti e in parte chiusi, tra cui due centri estetici.",
+      "fonte": "sopralluogo Postilva del 5/12/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -80,7 +106,55 @@
       "url": "https://www.openstreetmap.org/copyright",
       "licenza": "ODbL",
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
+    },
+    {
+      "titolo": "Mercato coperto abbandonato a Paolo VI: giallo sui fondi e sulla proprietà",
+      "ente": "Quotidiano di Puglia",
+      "data": "2023",
+      "url": "https://www.quotidianodipuglia.it/taranto/mercato_coperto_abbandonato_paolo_vi_giallo_fondi_proprieta_cosa_e_successo-7495422.html",
+      "uso": "proprietà del mercato incerta"
+    },
+    {
+      "titolo": "Continuità Assistenziale: nuovi spazi per la Guardia Medica a Taranto",
+      "ente": "ASL Taranto",
+      "data": "2023-01",
+      "url": "https://www.sanita.puglia.it/web/asl-taranto/-/continuita-assistenziale-nuovi-spazi-per-la-guardia-medica-a-taranto",
+      "uso": "guardia medica in piazza Brodolini"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-07",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "Il Comune qui ha tre negozi (C/1).",
+      "Alcuni locali sono aperti, tra cui due centri estetici; altri sono chiusi.",
+      "Nella stessa piazza c'è la guardia medica dell'ASL (Edificio K, via La Torre 200)."
+    ],
+    "non_sappiamo": [
+      "Quali sono i tre negozi del Comune.",
+      "Di chi è il mercato coperto di via La Torre: nel 2023 la Direzione Patrimonio diceva che non è del Comune."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Trovare il mercato coperto e contare i locali chiusi.",
+      "perche": "Dall'esterno non si capisce quali locali siano del Comune."
+    },
+    "visto": [
+      [
+        "Aperto?",
+        "In parte: due centri estetici aperti, altri locali chiusi."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Quali sono i tre negozi del Comune in piazza Brodolini (foglio 145, particella 214)? Sono liberi o concessi?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Di chi è il mercato coperto di via La Torre, e cosa se ne vuole fare?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }

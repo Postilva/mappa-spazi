@@ -12,7 +12,7 @@
       "categoria_descrizione": "Teatri, cinematografi, sale per concerti e spettacoli e simili"
     }
   ],
-  "nome": "",
+  "nome": "Ex sala per spettacoli di via Sommovigo",
   "indirizzo": "",
   "lat": 40.5216259,
   "lon": 17.274467,
@@ -28,14 +28,34 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
+  "quartiere": "Paolo VI",
   "superficie_m2": null,
   "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-12-05",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-145-359-1.jpg",
+      "descrizione": "Il portico con i negozi",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-145-359-2.jpg",
+      "descrizione": "Il passaggio coperto",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "2026-12-05",
+      "testo": "Nessun teatro: sotto il portico ci sono negozi (macellerie, parrucchieri, pizzerie). Gli abitanti dicono che il teatro c'era una trentina d'anni fa.",
+      "fonte": "sopralluogo Postilva del 5/12/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -70,5 +90,40 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-07",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "Al catasto è ancora un teatro o cinema (D/3), del Comune.",
+      "Oggi qui ci sono negozi: macellerie, parrucchieri, pizzerie.",
+      "Secondo chi abita qui, il teatro c'era una trentina d'anni fa."
+    ],
+    "non_sappiamo": [
+      "Dov'era la sala, e cosa c'è oggi al suo posto.",
+      "Se il catasto non è stato aggiornato o se la sala esiste ancora, chiusa."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Chiedere ai negozianti dov'era la sala; cercare un ingresso chiuso.",
+      "perche": "Dall'esterno non si capisce quali locali siano aperti."
+    },
+    "visto": [
+      [
+        "Aperto?",
+        "I negozi sì; un teatro non si vede."
+      ],
+      [
+        "Chi c'era",
+        "Abbiamo parlato con alcuni abitanti: ricordano un teatro chiuso da circa trent'anni."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Che cosa risulta oggi al Comune per la «sala per spettacoli» di via Sommovigo (foglio 145, particella 359)? È chiusa, o è stata trasformata?",
+        "stato": "da_inviare"
+      }
+    ],
+    "segnala": "Ti ricordi il teatro di via Sommovigo? Scrivicelo."
+  }
 }

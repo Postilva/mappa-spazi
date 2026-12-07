@@ -30,7 +30,7 @@
       "categoria_descrizione": "Laboratori per arti e mestieri"
     }
   ],
-  "nome": "",
+  "nome": "Ex area di servizio di viale Cannata",
   "indirizzo": "",
   "lat": 40.519106,
   "lon": 17.2663077,
@@ -46,14 +46,46 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
+  "quartiere": "Paolo VI",
   "superficie_m2": null,
   "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "chiuso",
+  "data_sopralluogo": "2026-12-06",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-144-516-1.jpg",
+      "descrizione": "Le pompe sotto la pensilina",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-516-2.jpg",
+      "descrizione": "Pensilina e locali",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-516-3.jpg",
+      "descrizione": "Locali con le saracinesche abbassate",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-516-4.jpg",
+      "descrizione": "Il passaggio dei bagni",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "2026-12-06",
+      "testo": "Area di servizio chiusa: pompe chiuse con il nastro, locali con le saracinesche abbassate.",
+      "fonte": "sopralluogo Postilva del 6/12/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -88,5 +120,39 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-07",
+  "uso_verificato": "chiuso",
+  "scheda": {
+    "tipo": "chiuso",
+    "in_breve": [
+      "Un'area di servizio con pompe, bar, negozio, officina e autolavaggio. Il Comune qui ha un negozio, un locale «per esigenze pubbliche» e due laboratori.",
+      "Oggi è tutto chiuso: pompe fuori servizio, saracinesche abbassate. Le strutture sono ancora in buono stato.",
+      "Non sappiamo da quando è chiusa, né chi aveva la concessione: lo chiediamo al Comune."
+    ],
+    "visto": [
+      [
+        "Aperto?",
+        "No: pompe chiuse con il nastro bianco e rosso, saracinesche abbassate."
+      ],
+      [
+        "Com'è messo",
+        "Strutture intere: pensilina, pompe, locali, bagni. Sporcizia e qualche rifiuto nel passaggio dei bagni."
+      ],
+      [
+        "Scritte",
+        "Insegne del marchio del carburante; «Lavaggio, gommista, meccanico H24»; un bar e un negozio."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "L'area di servizio di viale Cannata (foglio 144, particella 516) è su beni del Comune? Chi aveva la concessione, e da quando è chiusa?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Il Comune ha in programma una nuova concessione o un altro uso?",
+        "stato": "da_inviare"
+      }
+    ],
+    "conosci": "Ti ricordi quando ha chiuso il distributore di viale Cannata? Raccontacelo."
+  }
 }

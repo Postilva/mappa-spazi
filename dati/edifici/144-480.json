@@ -12,7 +12,7 @@
       "categoria_descrizione": "Scuole, laboratori scientifici"
     }
   ],
-  "nome": "",
+  "nome": "Edificio scolastico di viale della Repubblica",
   "indirizzo": "",
   "lat": 40.5166248,
   "lon": 17.2638886,
@@ -28,14 +28,34 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
+  "quartiere": "Paolo VI",
   "superficie_m2": null,
   "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "chiuso",
+  "data_sopralluogo": "2026-12-06",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-144-480-1.jpg",
+      "descrizione": "L'edificio dal cancello",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-480-2.jpg",
+      "descrizione": "Il cancello legato con una corda",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "2026-12-06",
+      "testo": "Edificio basso, chiuso, ma tenuto in ordine (piante all'ingresso). Non c'era nessuno.",
+      "fonte": "sopralluogo Postilva del 6/12/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -70,5 +90,39 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-07",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "Al catasto è una scuola (B/5), del Comune.",
+      "È un edificio basso, chiuso, ma tenuto in ordine: piante sui gradini, cortile pulito.",
+      "Il cancello è legato con una corda."
+    ],
+    "non_sappiamo": [
+      "Chi lo usa: al sopralluogo ci è sembrato una parrocchia, ma nelle foto non si vedono insegne.",
+      "Che scuola era."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Leggere i cartelli vicino all'ingresso; chiedere a chi passa.",
+      "perche": "Domenica pomeriggio non c'era nessuno."
+    },
+    "visto": [
+      [
+        "Aperto?",
+        "No, cancello chiuso. Ma non è abbandonato."
+      ],
+      [
+        "Com'è messo",
+        "Discreto: intonaco grigio, tapparelle abbassate, cortile con pini e aghi ammucchiati."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "L'edificio scolastico di viale della Repubblica (foglio 144, particella 480) è concesso a qualcuno? A chi e a che titolo?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }

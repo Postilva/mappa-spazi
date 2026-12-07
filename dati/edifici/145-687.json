@@ -18,7 +18,7 @@
       "categoria_descrizione": "Costruzioni e fabbricati per speciali esigenze pubbliche"
     }
   ],
-  "nome": "",
+  "nome": "Giardini «Mazzarello» e locali di viale Cannata",
   "indirizzo": "",
   "lat": 40.5197613,
   "lon": 17.2751674,
@@ -34,14 +34,28 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
+  "quartiere": "Paolo VI",
   "superficie_m2": null,
   "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "chiuso",
+  "data_sopralluogo": "2026-12-05",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-145-687-1.jpg",
+      "descrizione": "Il giardino recintato, da viale Cannata",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "2026-12-05",
+      "testo": "Il giardino recintato sembra chiuso; c'è una postazione di autolavaggio. Il negozio e il locale del Comune non li abbiamo riconosciuti.",
+      "fonte": "sopralluogo Postilva del 5/12/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -76,5 +90,43 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-07",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "Il Comune qui ha un negozio e un locale «per esigenze pubbliche».",
+      "Il giardino è recintato e sembra chiuso; c'è una postazione di autolavaggio."
+    ],
+    "non_sappiamo": [
+      "Quale dei locali è quello del Comune.",
+      "Se l'autolavaggio è nel locale del Comune, e a che titolo.",
+      "Perché il giardino è chiuso."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Cercare il negozio e il locale del Comune; foto dell'ingresso del giardino.",
+      "perche": "Al primo passaggio, in auto, non li abbiamo riconosciuti."
+    },
+    "visto": [
+      [
+        "Aperto?",
+        "Il giardino no: recinzione chiusa, prato incolto."
+      ],
+      [
+        "Intorno",
+        "Una postazione di autolavaggio."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Il negozio e il locale «per esigenze pubbliche» di viale Cannata (foglio 145, particella 687) sono concessi a qualcuno? A che titolo?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Il giardino «Mazzarello» è aperto al pubblico? Chi lo cura?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }

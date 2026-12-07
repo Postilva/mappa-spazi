@@ -18,7 +18,7 @@
       "categoria_descrizione": "Abitazione di tipo economico"
     }
   ],
-  "nome": "",
+  "nome": "Asilo nido comunale «Pastore»",
   "indirizzo": "",
   "lat": 40.5229194,
   "lon": 17.2710122,
@@ -34,14 +34,38 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
+  "quartiere": "Paolo VI",
   "superficie_m2": null,
   "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-12-05",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-145-208-1.jpg",
+      "descrizione": "Il nido da via Pastore",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "2025-10-04",
+      "testo": "La Giunta istituisce il decimo nido comunale, a Paolo VI (25 posti); apertura annunciata entro fine 2025.",
+      "fonte": "TarantoToday, 04/10/2025"
+    },
+    {
+      "data": "2026-03-01",
+      "testo": "Per problemi di bilancio il nido viene affidato «per ora» a privati in concessione.",
+      "fonte": "Corriere di Taranto, 01/03/2026"
+    },
+    {
+      "data": "2026-12-05",
+      "testo": "Aperto, tenuto bene, ristrutturato da poco.",
+      "fonte": "sopralluogo Postilva del 5/12/2026, dall'esterno",
+      "chiusura": false
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -74,7 +98,42 @@
       "url": "https://www.openstreetmap.org/copyright",
       "licenza": "ODbL",
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
+    },
+    {
+      "titolo": "A Paolo VI il decimo asilo nido di Taranto, apertura entro fine anno",
+      "ente": "TarantoToday",
+      "data": "2025-10-04",
+      "url": "https://www.tarantotoday.it/attualita/taranto-nuovo-asilo-nido-comunale-apertura-entro-fine-anno-04-10-2025.html",
+      "uso": "istituzione del nido"
+    },
+    {
+      "titolo": "Asili nido di Paolo VI e Talsano ai privati (per ora)",
+      "ente": "Corriere di Taranto",
+      "data": "2026-03-01",
+      "url": "https://www.corriereditaranto.it/2026/03/01/asili-nido-di-paolo-vi-e-talsano-ai-privati-per-ora/",
+      "uso": "gestione affidata a privati"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-07",
+  "uso_verificato": "in_uso",
+  "scheda": {
+    "tipo": "in_uso",
+    "chi_ce": "Un <b>asilo nido</b>, ristrutturato da poco. Secondo il Corriere di Taranto (1/3/2026) il Comune lo ha affidato «per ora» a privati in concessione: il nome del gestore non l'abbiamo visto.",
+    "visto": [
+      [
+        "Aperto?",
+        "Sì."
+      ],
+      [
+        "Com'è messo",
+        "Bene: facciata colorata, terrazzo con la ringhiera nuova."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Chi gestisce il nido «Pastore», con quale contratto e fino a quando?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }

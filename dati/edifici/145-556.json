@@ -2226,7 +2226,7 @@
       "categoria_descrizione": "Negozi e botteghe"
     }
   ],
-  "nome": "",
+  "nome": "Locali del Comune nelle case popolari di viale Nenni",
   "indirizzo": "",
   "lat": 40.5351954,
   "lon": 17.2815531,
@@ -2242,14 +2242,40 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
+  "quartiere": "Paolo VI",
   "superficie_m2": null,
   "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-12-05",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-145-556-1.jpg",
+      "descrizione": "Il complesso e i negozi al piano terra",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-145-556-2.jpg",
+      "descrizione": "I negozi lungo il piazzale",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-145-556-3.jpg",
+      "descrizione": "Il piazzale davanti ai negozi",
+      "data": "2026-12-05",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "2026-12-05",
+      "testo": "Grande complesso di case popolari con negozi al piano terra: alcuni aperti (c'è una farmacia), altri con la saracinesca abbassata.",
+      "fonte": "sopralluogo Postilva del 5/12/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -2284,5 +2310,39 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-07",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "È un grande complesso di case popolari (370 unità al catasto).",
+      "Al piano terra ci sono negozi: alcuni aperti, come una farmacia, altri chiusi.",
+      "Il Comune qui ha tre magazzini o depositi (C/2)."
+    ],
+    "non_sappiamo": [
+      "Quali locali del piano terra sono quelli del Comune.",
+      "Se sono vuoti o concessi a qualcuno."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Contare i locali chiusi e leggere le insegne, in un giorno feriale.",
+      "perche": "Sabato pomeriggio molti negozi erano chiusi."
+    },
+    "visto": [
+      [
+        "Aperto?",
+        "In parte: alcuni negozi aperti, altri con la saracinesca abbassata."
+      ],
+      [
+        "Com'è messo",
+        "Piazzale con l'asfalto rovinato; facciate consumate."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Quali sono i tre locali del Comune nel complesso di viale Nenni (foglio 145, particella 556)? Sono liberi o concessi?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }
