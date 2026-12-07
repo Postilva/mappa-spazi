@@ -12,7 +12,7 @@
       "categoria_descrizione": "Recinti chiusi per speciali esigenze pubbliche"
     }
   ],
-  "nome": "",
+  "nome": "Ex mercato coperto di viale della Repubblica",
   "indirizzo": "",
   "lat": 40.5142729,
   "lon": 17.2616086,
@@ -28,14 +28,85 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
+  "quartiere": "Paolo VI",
   "superficie_m2": null,
-  "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "uso_originario": "mercato coperto di quartiere; oggi, sulla targa, «centro polifunzionale» rifatto con il PNRR",
+  "stato": "chiuso",
+  "data_sopralluogo": "2026-12-06",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-144-476-1.jpg",
+      "descrizione": "Il complesso rifatto, dal piazzale",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-476-2.jpg",
+      "descrizione": "La facciata e il portico d'ingresso",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-476-3.jpg",
+      "descrizione": "Un campo da padel, visto dalla recinzione",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-476-4.jpg",
+      "descrizione": "La targa del PNRR all'ingresso",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-476-5.jpg",
+      "descrizione": "L'interno, vuoto, visto dalla vetrata",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-476-6.jpg",
+      "descrizione": "Il cartello del cantiere",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "anni ?",
+      "testo": "Mercato coperto del quartiere. Non sappiamo quando ha chiuso: nel 2021 è già descritto come dismesso e inagibile.",
+      "fonte": "Quotidiano di Puglia, 10/10/2021",
+      "buco": true
+    },
+    {
+      "data": "2021-02-09",
+      "testo": "Il Comune pubblica un avviso esplorativo per trovare chi possa riusare l'ex mercato coperto e l'ex scuola «Ungaretti», nel programma per la qualità dell'abitare (PINQuA).",
+      "fonte": "Comune di Taranto, avviso n. 5 del 09/02/2021 (CSV Taranto, 12/02/2021)"
+    },
+    {
+      "data": "2024-12-11",
+      "testo": "Il progetto «RInaTA Paolo VI» descrive cosa diventerà: asilo nido, spazi per le associazioni, un'arena.",
+      "fonte": "La Gazzetta del Mezzogiorno, 11/12/2024"
+    },
+    {
+      "data": "anni ?",
+      "testo": "Lavori di «recupero e allestimento» con il PNRR (Missione 5, Componente 2, Investimento 2.3, PINQuA), CUP E53D21000510001. Il cartello del cantiere è rovinato: non si leggono per intero né l'importo né la data di inizio.",
+      "fonte": "targa e cartello di cantiere, sopralluogo Postilva del 6/12/2026, dall'esterno",
+      "buco": true
+    },
+    {
+      "data": "dopo ?",
+      "testo": "Lavori finiti? Collaudo fatto? Chi lo gestirà e quando apre? Lo chiediamo al Comune.",
+      "buco": true
+    },
+    {
+      "data": "2026-12-06",
+      "testo": "Edificio e campi sportivi nuovi, ma tutto chiuso. Dentro, dalla vetrata, i locali sono vuoti.",
+      "fonte": "sopralluogo Postilva del 6/12/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -68,7 +139,74 @@
       "url": "https://www.openstreetmap.org/copyright",
       "licenza": "ODbL",
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
+    },
+    {
+      "titolo": "Casa dello studente nell'isola e area verde a Paolo VI: i progetti per Taranto",
+      "ente": "Quotidiano di Puglia",
+      "data": "2021-10-10",
+      "url": "https://www.quotidianodipuglia.it/taranto/progetti_pnrr_taranto_fondi_isola_e_paolo_vi-6246929.html",
+      "uso": "ex mercato coperto ed ex scuola «Ungaretti» dismessi e inagibili; scuola inagibile dal 2014"
+    },
+    {
+      "titolo": "Rigenerazione urbana a Paolo VI – Avviso esplorativo",
+      "ente": "CSV Taranto",
+      "data": "2021-02-12",
+      "url": "https://www.csvtaranto.org/rigenerazione-urbana-a-paolo-vi-avviso-esplorativo/",
+      "uso": "avviso del Comune per il riuso dell'ex mercato e dell'ex Ungaretti (PINQuA)"
+    },
+    {
+      "titolo": "Taranto: orti, asilo ed ex mercato, così rinascerà il quartiere Paolo VI",
+      "ente": "La Gazzetta del Mezzogiorno",
+      "data": "2024-12-11",
+      "url": "https://www.lagazzettadelmezzogiorno.it/news/taranto/1604925/taranto-orti-asilo-ed-ex-mercato-cosi-rinascera-il-quartiere-paolo-vi.html",
+      "uso": "progetto «RInaTA Paolo VI»"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-07",
+  "uso_verificato": "chiuso",
+  "scheda": {
+    "tipo": "chiuso",
+    "in_breve": [
+      "Era il mercato coperto di Paolo VI. Con i fondi del PNRR il Comune lo ha rifatto come «centro polifunzionale»: area mercato, asilo nido, spazi per cultura, sport e aggregazione.",
+      "Oggi l'edificio e i campi da padel e da tennis sembrano finiti e nuovi, ma è tutto chiuso. È del Comune di Taranto.",
+      "Non sappiamo se i lavori sono collaudati, chi lo gestirà né quando apre: lo chiediamo al Comune."
+    ],
+    "visto": [
+      [
+        "Aperto?",
+        "No: cancelli chiusi, nessuna attività (domenica pomeriggio)."
+      ],
+      [
+        "Com'è messo",
+        "Nuovo: facciate dipinte a triangoli blu, grigi e bianchi, portico, piazzale in autobloccanti, campi da padel e da tennis con i fari. Intorno il terreno è ancora sterrato, con resti di cantiere."
+      ],
+      [
+        "Dentro",
+        "Dalla vetrata: grandi locali vuoti, impianti a vista, nessun arredo."
+      ],
+      [
+        "Scritte",
+        "Targa: «PNRR – Missione 5 Componente 2 Investimento 2.3 – Programma innovativo nazionale per la qualità dell'abitare – CUP E53D21000510001 – Attuatore: Comune di Taranto – Recupero e allestimento dell'ex mercato coperto sito in viale della Repubblica al quartiere Paolo VI». Obiettivo: «un nuovo centro polifunzionale destinato ad ospitare servizi pubblici e di interesse collettivo, comprendenti un'area mercatale, un asilo nido, spazi per attività culturali, sociali, ricreative, sportive e di aggregazione». Sul cartello del cantiere: «PINQuA 118 – Rina TA – Rigenerare e naturalizzare la periferia – Paolo VI»."
+      ],
+      [
+        "Da rifare",
+        "Rileggere da vicino il cartello del cantiere: importo e data di inizio lavori sono rovinati."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "I lavori dell'ex mercato coperto (CUP E53D21000510001) sono finiti e collaudati? Quanto sono costati?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Chi gestirà il centro (asilo nido, mercato, campi sportivi), con quale procedura, e quando apre?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Entro quando il PNRR chiede che l'opera sia in funzione?",
+        "stato": "da_inviare"
+      }
+    ],
+    "conosci": "Andavi al mercato coperto di viale della Repubblica? Sai quando ha chiuso, o chi dovrebbe gestire il centro nuovo? Raccontacelo."
+  }
 }

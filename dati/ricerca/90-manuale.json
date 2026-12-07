@@ -151,22 +151,29 @@
   "note": []
  },
  "144-475": {
-  "nome_probabile": "Ex scuola di viale della Repubblica (probabilmente l'ex scuola media «Ungaretti»)",
-  "indicazione": "probabile_abbandono",
-  "certezza": "alta",
+  "nome_probabile": "Ex scuola di viale della Repubblica (Paolo VI)",
+  "indicazione": "chiuso",
+  "certezza": "media",
   "note": [
    {
-    "testo": "Il Comune la chiama «ex scuola» nel piano delle alienazioni; le notizie descrivono l'ex scuola Ungaretti di viale della Repubblica chiusa dal 2014, saccheggiata e usata come discarica. Che sia proprio questa particella è una deduzione da confermare.",
-    "fonte": "Postilva, confronto tra fonti",
+    "testo": "Il 23/11 l'avevamo indicata come probabile ex scuola «Ungaretti»; il sopralluogo del 6/12/2026 ha trovato la targa dell'Ungaretti sulla particella 144-474. Questa è un edificio basso, più piccolo (647 m² più un'abitazione di 94 m² nel piano delle alienazioni).",
+    "fonte": "sopralluogo Postilva del 6/12/2026; Piano delle alienazioni 2028 n. 6",
     "url": "",
-    "data": "2026-11-23"
+    "data": "2026-12-07"
    }
   ]
  },
  "144-474": {
-  "nome_probabile": "Ex scuola di via IV Novembre e viale della Liberazione (Paolo VI)",
-  "indicazione": "chiuso",
+  "nome_probabile": "Ex scuola media «Ungaretti» (via IV Novembre e viale della Liberazione)",
+  "indicazione": "probabile_abbandono",
   "certezza": "alta",
-  "note": []
+  "note": [
+   {
+    "testo": "Al sopralluogo del 6/12/2026 sulla facciata c'è la targa «Istituto comprensivo L. Pirandello – Scuola media Ungaretti»: l'ex Ungaretti è questa particella, non la 144-475 come avevamo dedotto il 23/11. Le notizie la descrivono chiusa dal 2014, saccheggiata e usata come discarica.",
+    "fonte": "sopralluogo Postilva del 6/12/2026, dall'esterno",
+    "url": "",
+    "data": "2026-12-07"
+   }
+  ]
  }
 }

@@ -18,7 +18,7 @@
       "categoria_descrizione": "Abitazione di tipo popolare"
     }
   ],
-  "nome": "",
+  "nome": "Ex scuola di viale della Repubblica",
   "indirizzo": "",
   "lat": 40.5149995,
   "lon": 17.2625605,
@@ -34,14 +34,44 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
+  "quartiere": "Paolo VI",
   "superficie_m2": null,
-  "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "uso_originario": "scuola (al catasto B/5, più un'abitazione A/4): non sappiamo quale",
+  "stato": "chiuso",
+  "data_sopralluogo": "2026-12-06",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-144-475-1.jpg",
+      "descrizione": "L'edificio dal parcheggio",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-475-2.jpg",
+      "descrizione": "La facciata dietro la recinzione",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "anni ?",
+      "testo": "Edificio scolastico basso, su un piano. Al catasto c'è anche un'abitazione (94 m²), forse del custode. Non sappiamo che scuola fosse né quando ha chiuso.",
+      "buco": true
+    },
+    {
+      "data": "2026",
+      "testo": "Il Comune mette in vendita l'«ex scuola» (647 m² più l'abitazione di 94 m²) per 384.394 €, nel piano delle alienazioni per il 2028.",
+      "fonte": "Comune di Taranto, Piano delle alienazioni 2026-2028, anno 2028 n. 6"
+    },
+    {
+      "data": "2026-12-06",
+      "testo": "Non è una scuola in attività. Dietro la recinzione ci sono segni di vita: panni stesi, oggetti nel cortile, un gatto alla finestra.",
+      "fonte": "sopralluogo Postilva del 6/12/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -76,5 +106,49 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-07",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "È del Comune, che la chiama «ex scuola» e la mette in vendita per 384.394 €.",
+      "Non è una scuola in attività.",
+      "Al catasto ha anche un'abitazione di 94 m²."
+    ],
+    "non_sappiamo": [
+      "Che scuola era e quando ha chiuso.",
+      "Chi usa l'edificio oggi, e a che titolo: può essere l'abitazione del custode, con un contratto regolare.",
+      "Perché è in vendita insieme all'abitazione."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Guardare l'ingresso in un giorno feriale; cercare targhe o un nome sulla facciata.",
+      "perche": "Domenica non c'era nessuno a cui chiedere."
+    },
+    "visto": [
+      [
+        "Aperto?",
+        "Non come scuola. Dietro la recinzione ci sono segni di vita (panni stesi, oggetti nel cortile)."
+      ],
+      [
+        "Com'è messo",
+        "Edificio basso e grigio, intonaco consumato, cortile con vegetazione e oggetti accatastati; recinzione e cancello in ferro."
+      ],
+      [
+        "Nota",
+        "Il 23/11 avevamo pensato che fosse l'ex scuola «Ungaretti». Al sopralluogo la targa dell'Ungaretti è sull'edificio grande della particella 144-474."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Che scuola era l'edificio di viale della Repubblica (foglio 144, particella 475) e da quando non lo è più?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "L'edificio, o l'abitazione che ne fa parte, è concesso a qualcuno? A che titolo?",
+        "stato": "da_inviare"
+      }
+    ],
+    "segnala": "Se sai che scuola era, scrivicelo."
+  }
 }

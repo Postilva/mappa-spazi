@@ -18,7 +18,7 @@
       "categoria_descrizione": "Abitazione di tipo popolare"
     }
   ],
-  "nome": "",
+  "nome": "Ex scuola media «Ungaretti»",
   "indirizzo": "",
   "lat": 40.5161714,
   "lon": 17.2666018,
@@ -34,14 +34,89 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
+  "quartiere": "Paolo VI",
   "superficie_m2": null,
-  "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "uso_originario": "scuola: scuola media «Ungaretti» dell'Istituto comprensivo «L. Pirandello» (targa sulla facciata)",
+  "stato": "abbandonato",
+  "data_sopralluogo": "2026-12-06",
   "autori": [],
-  "foto": [],
-  "storia": [],
+  "foto": [
+    {
+      "file": "img/sop-144-474-1.jpg",
+      "descrizione": "La scuola dal piazzale",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-474-2.jpg",
+      "descrizione": "Rifiuti davanti alla scuola",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-474-3.jpg",
+      "descrizione": "Il porticato d'ingresso, aperto e svuotato",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-474-4.jpg",
+      "descrizione": "La targa «Scuola media Ungaretti»",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-474-5.jpg",
+      "descrizione": "Targa dei progetti del Fondo sociale europeo, 2002",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-144-474-6.jpg",
+      "descrizione": "Targa dei progetti del Fondo sociale europeo, 2003",
+      "data": "2026-12-06",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "anni ?",
+      "testo": "Scuola media «Ungaretti», parte dell'Istituto comprensivo «L. Pirandello» (materna, elementare, media e centro per l'educazione degli adulti). Non sappiamo quando è stata costruita.",
+      "fonte": "targa sulla facciata, sopralluogo Postilva del 6/12/2026, dall'esterno",
+      "buco": true
+    },
+    {
+      "data": "2002–2003",
+      "testo": "La scuola fa progetti cofinanziati dal Fondo sociale europeo (PON «La scuola per lo sviluppo» 2000-2006): progetti per la didattica, non lavori sull'edificio.",
+      "fonte": "due targhe sulla facciata, sopralluogo Postilva del 6/12/2026, dall'esterno"
+    },
+    {
+      "data": "2014",
+      "testo": "La scuola diventa inagibile.",
+      "fonte": "Quotidiano di Puglia, 10/10/2021"
+    },
+    {
+      "data": "2021-02-09",
+      "testo": "Il Comune cerca, con un avviso esplorativo, chi possa riusare l'ex «Ungaretti» e l'ex mercato coperto. Il mercato verrà rifatto con il PNRR; della scuola non sappiamo.",
+      "fonte": "Comune di Taranto, avviso n. 5 del 09/02/2021 (CSV Taranto, 12/02/2021)"
+    },
+    {
+      "data": "2025-01-11",
+      "testo": "Un cittadino segnala che la vecchia scuola è ridotta «come una discarica».",
+      "fonte": "Antenna Sud, 11/01/2025"
+    },
+    {
+      "data": "2026",
+      "testo": "Il Comune mette in vendita l'«ex scuola» (3.086 m² più un'abitazione di 79 m²) per 1.772.134 €, nel piano delle alienazioni per il 2028.",
+      "fonte": "Comune di Taranto, Piano delle alienazioni 2026-2028, anno 2028 n. 5"
+    },
+    {
+      "data": "2026-12-06",
+      "testo": "Abbandonata: porticato aperto e svuotato, rifiuti e calcinacci ammucchiati davanti, vegetazione.",
+      "fonte": "sopralluogo Postilva del 6/12/2026, dall'esterno",
+      "chiusura": true
+    }
+  ],
   "stima": {
     "livello": null,
     "min_eur": null,
@@ -74,7 +149,70 @@
       "url": "https://www.openstreetmap.org/copyright",
       "licenza": "ODbL",
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
+    },
+    {
+      "titolo": "Casa dello studente nell'isola e area verde a Paolo VI: i progetti per Taranto",
+      "ente": "Quotidiano di Puglia",
+      "data": "2021-10-10",
+      "url": "https://www.quotidianodipuglia.it/taranto/progetti_pnrr_taranto_fondi_isola_e_paolo_vi-6246929.html",
+      "uso": "ex mercato coperto ed ex scuola «Ungaretti» dismessi e inagibili; scuola inagibile dal 2014"
+    },
+    {
+      "titolo": "Rigenerazione urbana a Paolo VI – Avviso esplorativo",
+      "ente": "CSV Taranto",
+      "data": "2021-02-12",
+      "url": "https://www.csvtaranto.org/rigenerazione-urbana-a-paolo-vi-avviso-esplorativo/",
+      "uso": "avviso del Comune per il riuso dell'ex mercato e dell'ex Ungaretti (PINQuA)"
+    },
+    {
+      "titolo": "Taranto, Q.re Paolo VI: l'ex scuola Ungaretti come una discarica",
+      "ente": "Antenna Sud",
+      "data": "2025-01-11",
+      "url": "https://www.antennasud.com/taranto-q-re-paolo-vi-lex-scuola-ungaretti-come-una-discarica/",
+      "uso": "segnalazione di un cittadino"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-07",
+  "uso_verificato": "chiuso",
+  "scheda": {
+    "tipo": "chiuso",
+    "in_breve": [
+      "Era la scuola media «Ungaretti» dell'Istituto comprensivo «Pirandello». È inagibile dal 2014.",
+      "Oggi è abbandonata: porticato aperto, aule svuotate, cumuli di rifiuti e calcinacci nel piazzale. È del Comune, che la mette in vendita per 1,77 milioni di euro.",
+      "Non sappiamo perché è stata lasciata così, né cosa potrà diventare dopo la vendita: lo chiediamo al Comune."
+    ],
+    "visto": [
+      [
+        "Aperto?",
+        "No, nessuna attività. Ma non è chiusa: il porticato del piano terra è aperto e le aule sono svuotate."
+      ],
+      [
+        "Com'è messo",
+        "Molto degradato: graffiti, infissi mancanti, piante a ridosso dei muri. Nel piazzale, cumuli di piastrelle rotte, legno, bottiglie e cavi: sembrano rifiuti di cantiere scaricati qui."
+      ],
+      [
+        "Scritte",
+        "Targa: «Istituto comprensivo “L. Pirandello” – Scuola materna, elementare, media – Distretto scolastico 052 – Taranto – Scuola media “Ungaretti”». Due targhe del Fondo sociale europeo: «Programma operativo nazionale n. 1999 IT 05 1 PO 013 – 2000-2006 “La scuola per lo sviluppo”», annualità 2002 (misura 7, azione 7.3) e 2003 (misura 6, azione 6.1)."
+      ],
+      [
+        "Com'è fatto",
+        "Due piani su pilastri, con porticato al piano terra; un corpo più basso sul retro."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Perché l'ex scuola «Ungaretti» è aperta e senza custodia? Chi deve togliere i rifiuti scaricati nel piazzale?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Perché il Comune la vende invece di recuperarla, come l'ex mercato coperto qui vicino? Con quali vincoli d'uso?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "L'edificio è stato controllato per l'amianto e per la sicurezza strutturale?",
+        "stato": "da_inviare"
+      }
+    ],
+    "conosci": "Hai studiato o insegnato all'Ungaretti? Ricordi perché ha chiuso, o hai un'idea su cosa potrebbe diventare? Raccontacelo."
+  }
 }
