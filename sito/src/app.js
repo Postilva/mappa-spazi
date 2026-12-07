@@ -58,6 +58,8 @@
     ["non_noto", "Uso non noto", "#6b6b74", "solo l'elenco del Comune e il catasto"]
   ];
   function verificato(p) { return !!(p.data_sopralluogo || p.verifica); }
+  /* pieno = in uso (da qualunque fonte) o già verificato; gli altri sono «spenti»: da verificare con il sopralluogo (Antonio, 7/12/2026) */
+  function pieno(p) { return uso(p) === "in_uso" || verificato(p); }
   function uso(p) {
     if (p.uso_verificato) return p.uso_verificato;
     if (p.verifica && p.verifica.uso) return p.verifica.uso;
@@ -88,13 +90,13 @@
   function simbolo(u, px, visto, colore) {
     var s = px || 18, c = colore || coloreUso(u), o = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 20 20" aria-hidden="true" focusable="false">';
     o += visto ? '<rect x="2" y="2" width="16" height="16" rx="3" fill="' + c + '"/>'
-      : '<rect x="2.5" y="2.5" width="15" height="15" rx="3" fill="' + C.bg + '" stroke="' + c + '" stroke-width="2.8"/>';
+      : '<rect x="2.5" y="2.5" width="15" height="15" rx="3" fill="' + C.bg + '" stroke="' + c + '" stroke-width="2.8" stroke-opacity=".45"/>'; // spento
     return o + "</svg>";
   }
   function etichettaUso(p) {
     var u = uso(p), visto = !!p.data_sopralluogo;
-    return '<span class="stato" style="color:' + coloreUso(u) + '">' + simbolo(u, 16, verificato(p)) + esc(nomeUso(u)) +
-      '<span class="fonte-uso">' + (verificato(p) ? " · verificato" : u === "non_noto" ? "" : " · da fonti") + "</span></span>";
+    return '<span class="stato" style="color:' + coloreUso(u) + '">' + simbolo(u, 16, pieno(p)) + esc(nomeUso(u)) +
+      '<span class="fonte-uso">' + (pieno(p) ? "" : " · da verificare") + "</span></span>";
   }
 
   /* ---------- testi delle schede ---------- */
@@ -378,7 +380,7 @@
   function icona(u, visto) { // u = chiave «u-…» o «t-…»
     var t = tela(22), g = t.g, c = coloreChiave(u);
     if (visto) { quadro(g, 2.5, 2.5, 17, 3); g.fillStyle = c; g.fill(); g.lineWidth = 1.5; g.strokeStyle = C.bg; g.stroke(); }
-    else { quadro(g, 3.5, 3.5, 15, 3); g.fillStyle = C.bg; g.fill(); g.lineWidth = 3.2; g.strokeStyle = c; g.stroke(); }
+    else { quadro(g, 3.5, 3.5, 15, 3); g.fillStyle = C.bg; g.fill(); g.lineWidth = 3.2; g.strokeStyle = c; g.globalAlpha = .45; g.stroke(); g.globalAlpha = 1; } // spento
     return g.getImageData(0, 0, t.S * t.k, t.S * t.k);
   }
   function iconaGruppo(S, u) { // bordo nel colore dell'uso più frequente nel gruppo
@@ -415,7 +417,7 @@
   }
   function puntiFiltrati() {
     return { type: "FeatureCollection", features: edifici.filter(function (f) { return visibile(f.properties); }).map(function (f) {
-      return { type: "Feature", geometry: f.geometry, properties: { id: f.properties.id, u: uso(f.properties), t: tipoPrevalente(f.properties), k: chiave(f.properties), v: verificato(f.properties) ? 1 : 0 } };
+      return { type: "Feature", geometry: f.geometry, properties: { id: f.properties.id, u: uso(f.properties), t: tipoPrevalente(f.properties), k: chiave(f.properties), v: pieno(f.properties) ? 1 : 0 } };
     }) };
   }
   function limitiCitta() { // il 76% centrale dei punti: la vista parte sulla città, non sui punti isolati
@@ -566,7 +568,7 @@
     var on = p.online && p.online.indicazione && p.online.indicazione !== "nessuna_info";
     return '<div class="band" style="background:' + col + ";color:" + (chiaroSuScuro(col) ? "#ffffff" : "#111111") + '">' +
       '<span class="grip" aria-hidden="true"></span><button type="button" class="x" aria-label="Chiudi">✕</button>' +
-      '<span class="k">' + (tipo ? "Tipo di locale" : verificato(p) ? "Uso verificato" : "Uso secondo le fonti") + "</span>" +
+      '<span class="k">' + (tipo ? "Tipo di locale" : pieno(p) ? "Uso" : "Secondo le fonti · da verificare") + "</span>" +
       '<span class="big">' + esc(tipo ? etichetta(TIPI, k.slice(2)) : nomeUso(uso(p))) + "</span></div>" +
       '<div class="body"><span class="grp"><b>' + esc(p.id) + "</b>" + (zona(p) ? "zona " + esc(zona(p)) : "") + "</span>" +
       '<span class="nm">' + esc(titolo(p)) + "</span>" +
@@ -682,15 +684,15 @@
     if (modo === "tipo") {
       var ct = {};
       edifici.forEach(function (f) { var t = tipoPrevalente(f.properties); ct[t] = (ct[t] || 0) + 1; });
-      voci = TIPI.filter(function (t) { return ct[t[0]]; }).map(function (t) { return [simbolo("", 15, false, coloreTipo(t[0])), t[1], ct[t[0]]]; });
+      voci = TIPI.filter(function (t) { return ct[t[0]]; }).map(function (t) { return [simbolo("", 15, true, coloreTipo(t[0])), t[1], ct[t[0]]]; });
       $("#lg-t").textContent = "Tipo di locale (il più presente)";
     } else {
-      voci = USI.map(function (u) { return [simbolo(u[0], 15, false), u[1], contaUso(u[0])]; });
+      voci = USI.map(function (u) { return [simbolo(u[0], 15, true), u[1], contaUso(u[0])]; });
       $("#lg-t").textContent = "Uso conosciuto";
     }
     $("#lg-voci").innerHTML = voci.map(function (v) { return "<li>" + v[0] + "<span>" + esc(v[1]) + '</span><span class="n">' + v[2] + "</span></li>"; }).join("");
-    $("#lg-x").innerHTML = '<p class="lg-x">' + simbolo("non_noto", 15, false, C.ink2) + "<span>solo bordo: secondo le fonti</span></p>" +
-      '<p class="lg-x">' + simbolo("non_noto", 15, true, C.ink2) + "<span>pieno: verificato</span></p>";
+    $("#lg-x").innerHTML = '<p class="lg-x">' + simbolo("non_noto", 15, true, C.ink2) + "<span>pieno: in uso o già verificato</span></p>" +
+      '<p class="lg-x">' + simbolo("non_noto", 15, false, C.ink2) + "<span>spento: da verificare con il sopralluogo</span></p>";
   }
   function applicaFiltri() {
     var vis = edifici.filter(function (f) { return visibile(f.properties); });
@@ -734,12 +736,14 @@
 
   function contaUso(u) { return edifici.filter(function (f) { return uso(f.properties) === u; }).length; }
   function disegnaLegenda() {
-    if ($("#legenda") && !$("#lg-voci")) $("#legenda").innerHTML = USI.map(function (u) { return "<div>" + simbolo(u[0], 15, false) + "<span>" + esc(u[1]) + " · " + contaUso(u[0]) + "</span></div>"; }).join("") +
-      '<p class="nota">Bordo: uso secondo le fonti, da verificare. Pieno: verificato.</p>';
+    if ($("#legenda") && !$("#lg-voci")) $("#legenda").innerHTML = USI.map(function (u) { return "<div>" + simbolo(u[0], 15, true) + "<span>" + esc(u[1]) + " · " + contaUso(u[0]) + "</span></div>"; }).join("") +
+      '<p class="nota">Pieno: in uso o già verificato. Spento: da verificare con il sopralluogo.</p>';
     $("#legenda-metodo").innerHTML = USI.map(function (u) {
-      return "<li>" + simbolo(u[0], 20, false) + "<span><b>" + esc(u[1]) + "</b> (" + contaUso(u[0]) + "): " + esc(u[3]) + "</span></li>";
-    }).join("") + "<li>" + simbolo("in_uso", 20, true) + "<span>Quadratino pieno: uso <b>verificato</b> (" +
-      edifici.filter(function (f) { return verificato(f.properties); }).length + " edifici). Verifichiamo andando sul posto oppure, quando c'è, con una fonte ufficiale affidabile (per esempio l'anagrafe delle scuole del Ministero): lì non serve andare.</span></li>";
+      return "<li>" + simbolo(u[0], 20, true) + "<span><b>" + esc(u[1]) + "</b> (" + contaUso(u[0]) + "): " + esc(u[3]) + "</span></li>";
+    }).join("") + "<li>" + simbolo("non_noto", 20, true, C.ink2) + "<span>Quadratino <b>pieno</b>: edifici in uso o già verificati (" +
+      edifici.filter(function (f) { return pieno(f.properties); }).length + "). Verifichiamo andando sul posto oppure, quando c'è, con una fonte ufficiale affidabile.</span></li>" +
+      "<li>" + simbolo("non_noto", 20, false, C.ink2) + "<span>Quadratino <b>spento</b>: edifici ancora da verificare con il sopralluogo (" +
+      edifici.filter(function (f) { return !pieno(f.properties); }).length + ").</span></li>";
   }
   /* ---------- notizie in primo piano (dati/notizie.json): fascia a scorrimento ---------- */
   function riempi(t) { // {chiave} = meta.numeri, {uso:chiave} = edifici con quell'uso
@@ -923,7 +927,7 @@
   function tipoScheda(p) {
     if (p.scheda && p.scheda.tipo) return p.scheda.tipo;
     if (p.data_sopralluogo) { var v = p.uso_verificato || p.stato; return v === "in_uso" ? "in_uso" : v === "chiuso" || v === "abbandonato" || v === "rudere" ? "chiuso" : "da_capire"; }
-    if (p.verifica) return "fonte";
+    if (p.verifica || uso(p) === "in_uso") return "fonte"; // in uso: stessa scheda, qualunque sia la fonte
     return "da_vedere";
   }
   function lista(r) { return "<ul>" + r.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; }
@@ -946,7 +950,7 @@
     h.push('<h1 tabindex="-1">' + esc(titolo(p)) + "</h1>");
     var chip = '<span class="chip-s" style="color:' + (daVedere ? C.ink2 : coloreUso(u)) + '">' + simbolo(u, 14, !daVedere && !capire, daVedere ? C.ink3 : null) + esc(etich) + "</span>";
     if (dataVer && !daVedere) chip += '<span class="chip-s">verificato il ' + esc(dataIt(dataVer)) + "</span>";
-    else if (u !== "non_noto") chip += '<span class="chip-s" style="color:' + coloreUso(u) + '">' + simbolo(u, 14, false) + "secondo le fonti: " + esc(nomeUso(u).toLowerCase()) + "</span>";
+    else if (daVedere && u !== "non_noto") chip += '<span class="chip-s" style="color:' + coloreUso(u) + '">' + simbolo(u, 14, false) + "secondo le fonti: " + esc(nomeUso(u).toLowerCase()) + "</span>";
     h.push('<p class="sv-chip">' + chip + "</p>");
     var rischio = chiuso || (daVedere && (u === "chiuso" || u === "rudere"));
     if (rischio) h.push('<p class="sv-pericolo"><strong>Non entrare.</strong> ' + (chiuso ? "Edificio " + esc(etich.toLowerCase()) : "Secondo le fonti è " + esc(u === "rudere" ? "un rudere" : "chiuso")) +
@@ -965,7 +969,8 @@
       sc.in_breve.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></section>");
     if (t === "in_uso" && sc.chi_ce) h.push('<section class="sv-oggi" aria-labelledby="h-oggi"><h2 id="h-oggi">Chi c\'è oggi</h2><p>' + sc.chi_ce + "</p></section>");
     if (fonte) h.push('<section class="sv-oggi" aria-labelledby="h-oggi"><h2 id="h-oggi">Chi c\'è oggi</h2><p>' + (sc.chi_ce ||
-      "In uso. Fonte: " + esc(p.verifica.come) + (p.verifica.codici ? " (codice " + esc(p.verifica.codici) + ")" : "") + (p.verifica.conferma ? "; confermato su " + esc(p.verifica.conferma) : "") + ".") +
+      (p.verifica ? "In uso. Fonte: " + esc(p.verifica.come) + (p.verifica.codici ? " (codice " + esc(p.verifica.codici) + ")" : "") + (p.verifica.conferma ? "; confermato su " + esc(p.verifica.conferma) : "") + "." :
+        "In uso" + (on && on.nome_probabile && !p.nome ? ": " + esc(on.nome_probabile) : "") + ". Le fonti sono qui sotto.")) +
       "</p></section>");
     var sap = sc.sappiamo, nonSap = sc.non_sappiamo;
     if (daVedere) {
@@ -993,8 +998,9 @@
     var noteOnline = on && on.note && on.note.length ? '<ul class="online-note">' + on.note.map(function (n) {
       return "<li>" + esc(n.testo) + ' <span class="fonte">Fonte: ' + (n.url ? link(n.url, n.fonte) : esc(n.fonte || "")) + (n.data ? ", " + esc(dataIt(n.data)) : "") + "</span></li>";
     }).join("") + "</ul>" : "";
-    if (daVedere && on) h.push(sezione(x + "online", "Cosa abbiamo trovato online",
-      '<p class="sv-sotto">Indicazioni da atti, siti e notizie, prima del sopralluogo: non sono verifiche.</p>' +
+    var onVista = daVedere || (fonte && !p.verifica);
+    if (onVista && on) h.push(sezione(x + "online", "Cosa abbiamo trovato online",
+      '<p class="sv-sotto">' + (daVedere ? "Indicazioni da atti, siti e notizie, prima del sopralluogo: non sono verifiche." : "Da atti, siti e notizie, ognuna con la sua fonte.") + "</p>" +
       (on.nome_probabile && !p.nome ? "<p>Nome probabile: <strong>" + esc(on.nome_probabile) + "</strong></p>" : "") +
       '<div class="sv-riq">' + (noteOnline || "<p>" + vuoto("Online non abbiamo trovato nulla su questo edificio.") + "</p>") + "</div>"));
 
@@ -1075,7 +1081,7 @@
       (p.area_particella_m2 ? "<tr><td>Superficie della particella</td><td>circa " + esc(numIt(p.area_particella_m2)) + " m² (non è la superficie dei locali)</td></tr>" : "") +
       "<tr><td>Posizione</td><td>" + esc(p.lat.toFixed(5)) + " N, " + esc(p.lon.toFixed(5)) + " E (baricentro della particella" + (visto ? ")" : ", da confermare al sopralluogo)") + "</td></tr></table>" +
       (pi ? '<div class="sv-pianta">' + pi + '</div><p class="nota">' + (es ? "Contorno inventato per l'esempio." : "Contorno della particella (Agenzia delle Entrate, CC BY 4.0).") + "</p>" : "") + "</details>");
-    if (on && !daVedere) h.push('<details class="sv-det" id="' + x + 'online"><summary>' + "Prima della verifica: cosa avevamo trovato online" + "</summary>" +
+    if (on && !onVista) h.push('<details class="sv-det" id="' + x + 'online"><summary>' + "Prima della verifica: cosa avevamo trovato online" + "</summary>" +
       (on.indicazione ? "<p>Indicazione di allora: " + esc((INDICAZIONI[on.indicazione] || on.indicazione).toLowerCase()) + (on.certezza ? " (certezza " + esc(on.certezza) + ")" : "") + ".</p>" : "") +
       (noteOnline || "<p>" + vuoto("Online non avevamo trovato nulla.") + "</p>") +
       '<p class="nota">Superato dalla verifica: vale quello che è scritto in cima alla scheda.</p></details>');
