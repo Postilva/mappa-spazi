@@ -89,7 +89,7 @@ Una scheda vista sul posto ha il campo `scheda`, compilato a mano dopo il sopral
 | `scheda.in_breve` | chiuso | tre righe: cos'era, com'è, cosa non sappiamo |
 | `scheda.chi_ce` | in uso | chi lo usa oggi (si può usare `<b>`) |
 | `scheda.sappiamo`, `scheda.non_sappiamo` | da capire | elenchi |
-| `scheda.torna` | da capire | `quando` (AAAA-MM-GG o vuoto = «da fissare»), `cosa`, `perche` |
+| `scheda.torna` | da capire | `quando` (AAAA-MM-GG o vuoto = «da fissare»), `cosa`, `perche`. **Solo appunto interno: non va sul sito** (Antonio, 7/12/2026) |
 | `scheda.visto` | tutte | coppie `[voce, testo]`: «Aperto?», «Com'è messo», «Scritte», «Da rifare»… |
 | `scheda.catasto_strani` | da capire (e altre) | subalterni che non tornano con l'uso di oggi, evidenziati |
 | `scheda.domande` | tutte | `{testo, stato, data, risposta, url}`; `stato`: `da_inviare`, `inviata`, `risposta`, `senza_risposta` |

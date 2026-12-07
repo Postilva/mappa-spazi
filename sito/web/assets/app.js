@@ -981,9 +981,7 @@
     if (capire || daVedere) {
       h.push('<div class="sv-due"><section class="sv-sap" aria-labelledby="h-sap"><h2 id="h-sap">Cosa sappiamo</h2><ul>' + (sap || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></section>" +
         '<section class="sv-nonsap" aria-labelledby="h-nonsap"><h2 id="h-nonsap">Cosa non sappiamo</h2><ul>' + (nonSap || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></section></div>");
-      var torna = sc.torna || (daVedere ? { quando: "", cosa: "Andiamo a vederlo", perche: "Dall'esterno, dalla strada: solo dopo il sopralluogo la scheda dice com'è davvero." } : null);
-      if (torna) h.push('<div class="sv-torna"><span class="sv-cal">' + (torna.quando ? esc(dataIt(torna.quando)) : "da<br>fissare") + "</span><p><strong>" + esc(torna.cosa || "Torniamo") + "</strong>" +
-        (torna.perche ? "<small>" + esc(torna.perche) + "</small>" : "") + "</p></div>");
+      // «Quando torniamo» (scheda.torna) resta solo nei nostri appunti, non sul sito (Antonio, 7/12/2026)
     }
 
     // cosa abbiamo visto
