@@ -246,7 +246,9 @@ def web_sito(corpo, css, js, meta, testa):
     import hashlib
     versione = hashlib.sha1((css + js).encode("utf-8")).hexdigest()[:10]  # cambia a ogni modifica: il browser riscarica
     url = {"edifici": "dati/edifici.geojson?v=" + versione, "base": "dati/base.geojson?v=" + versione, "meta": meta, "osm": "dati/osm/"}
+    # conto anonimo delle visite con Vercel Web Analytics, senza cookie (Antonio, 15/12/2026); solo nella versione per il dominio
     pagina = ('<!doctype html>\n<html lang="it">\n<head>\n<meta charset="utf-8">\n'
+              '<script defer src="/_vercel/insights/script.js"></script>\n'
               '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + testa +
               '<link rel="stylesheet" href="assets/vendor/maplibre-gl.css">\n<link rel="stylesheet" href="assets/app.css?v=' + versione + '">\n'
               '<script src="assets/vendor/maplibre-gl.js"></script>\n</head>\n<body>\n' + corpo + '\n'
