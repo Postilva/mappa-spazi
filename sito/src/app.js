@@ -980,8 +980,34 @@
     return sezione(x + "porte", "Porta per porta",
       '<p class="sv-sotto">Le ' + P.length + " porte di via Cava nel piano degli affitti del Comune, in ordine di strada. In oro le " + nb +
       " scelte per il bando (delibera di Giunta 79/2026); tocca una porta per la foto. Foto dalla strada, 13 e 19/12/2026.</p>" +
-      filtri + '<ul class="porte-griglia" data-vista-porte="tutte">' + P.map(cella).join("") + "</ul>" +
+      filtri + htmlSchemaVia(P) + '<ul class="porte-griglia" data-vista-porte="tutte">' + P.map(cella).join("") + "</ul>" +
       (note ? '<details class="pt-note"><summary>Cosa abbiamo visto ai civici del bando e al laboratorio</summary><ul>' + note + "</ul></details>" : ""), "sv-porte");
+  }
+
+  // schema della via (19/12/2026): non una mappa, una striscia con i dispari sopra e i pari sotto, in ordine di civico
+  function htmlSchemaVia(P) {
+    var num = function (q) { var m = q.civ.match(/\d+/g); return m ? +m[0] : null; };
+    var lato = function (dispari) {
+      return P.filter(function (q) { var n = num(q); return n != null && (n % 2 === 1) === dispari; })
+        .sort(function (a, b) { return num(a) - num(b); });
+    };
+    var porta = function (q) {
+      var e = ESITI_PORTA[q.esito] || ["Da vedere", null], col = e[1] ? coloreUso(e[1]) : C.ink3;
+      var m = q.civ.match(/\d+/g), et = m[0] + (m.length > 1 ? "+" : "");
+      var cls = "vs-p" + (q.bando ? " in-bando" : "") + (q.laboratorio ? " in-lab" : "");
+      var tit = "Via Cava " + q.civ + " · " + e[0].toLowerCase() + (q.bando ? " · uno dei 12 del bando" : "") + (q.laboratorio ? " · laboratorio del legno" : "");
+      var f = (q.foto || [])[0];
+      return f != null ? '<button type="button" class="' + cls + '" data-foto="' + f + '" title="' + esc(tit) + '" aria-label="' + esc(tit) + '"><i style="background:' + col + '"></i><span>' + esc(et) + "</span></button>" :
+        '<span class="' + cls + '" title="' + esc(tit) + '"><i style="background:' + col + '"></i><span>' + esc(et) + "</span></span>";
+    };
+    var d = lato(true), p = lato(false), senza = P.filter(function (q) { return num(q) == null; });
+    return '<div class="via-schema" data-vista-porte="tutte"><div class="vs-dentro" style="--n:' + Math.max(d.length, p.length) + '">' +
+      '<div class="vs-riga">' + d.map(porta).join("") + "</div>" +
+      '<div class="vs-strada"><span>VIA CAVA</span><span class="vs-dir">numeri crescenti →</span></div>' +
+      '<div class="vs-riga">' + p.map(porta).join("") + "</div></div></div>" +
+      '<p class="vs-legenda"><span><i style="background:' + coloreUso("chiuso") + '"></i>chiusa o murata</span><span><i style="background:' + coloreUso("in_uso") + '"></i>aperta</span>' +
+      '<span><i style="background:' + C.ink3 + '"></i>da vedere</span><span><b class="vs-anello"></b>bando</span><span><b class="vs-anello lab"></b>laboratorio</span>' +
+      '<span class="vs-nota">Sopra i dispari, sotto i pari; «+» = porta con più numeri. Schema, non in scala' + (senza.length ? "; " + senza.length + " senza numero è solo nell'elenco" : "") + ".</span></p>";
   }
 
   /* ---------- scheda: una sola struttura per tutte (Antonio, 29/11 e 7/12/2026) ----------
@@ -1389,6 +1415,8 @@
       if (fp) {
         var g = fp.closest(".sv-porte") && fp.closest(".sv-porte").querySelector(".porte-griglia");
         if (g) g.setAttribute("data-vista-porte", fp.getAttribute("data-porte"));
+        var sv = fp.closest(".sv-porte") && fp.closest(".sv-porte").querySelector(".via-schema");
+        if (sv) sv.setAttribute("data-vista-porte", fp.getAttribute("data-porte"));
         [].forEach.call(fp.parentNode.children, function (k) { k.classList.toggle("on", k === fp); });
         return;
       }

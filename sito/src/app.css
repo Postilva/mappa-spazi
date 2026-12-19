@@ -695,3 +695,29 @@ body.panel-off .mapwrap .maplibregl-ctrl-bottom-right { margin-bottom: calc(72px
 .pt-note summary { cursor: pointer; color: var(--ink-2); font-weight: 600; }
 .pt-note li { margin: 6px 0; color: var(--ink-2); }
 .pt-note b { color: var(--ink); }
+/* via Cava: schema della via (19/12/2026) */
+.via-schema { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 8px; padding: 6px 2px 10px; scrollbar-width: thin; }
+.vs-dentro { min-width: calc(var(--n) * 22px + 8px); display: flex; flex-direction: column; gap: 8px; }
+.vs-riga { display: flex; justify-content: space-between; gap: 0; padding: 0 4px; }
+.vs-strada { display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 12px; border-radius: 8px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 18px, transparent 18px 30px) center / 100% 2px no-repeat, var(--surface-2);
+  font: 700 .72rem/1 var(--f-mono); letter-spacing: .12em; color: var(--ink-2); }
+.vs-strada span { background: var(--surface-2); padding: 0 6px; }
+.vs-strada .vs-dir { letter-spacing: 0; font-weight: 400; color: var(--ink-3); }
+.vs-p { all: unset; box-sizing: border-box; flex: 0 0 22px; height: 36px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: default; transition: opacity .15s; }
+button.vs-p { cursor: pointer; }
+.vs-p i { display: block; width: 17px; height: 17px; border-radius: 4px; border: 2px solid transparent; box-sizing: border-box; }
+.vs-p.in-bando i { outline: 2px solid var(--acc); outline-offset: 2px; }
+.vs-p.in-lab i { outline: 2px solid #7ea6e0; outline-offset: 2px; }
+.vs-p span { font: 600 .6rem/1 var(--f-mono); letter-spacing: -.02em; color: var(--ink-2); white-space: nowrap; }
+.vs-p.in-bando span { color: var(--acc); }
+.vs-p.in-lab span { color: #7ea6e0; }
+button.vs-p:focus-visible i { outline: 2px solid var(--ink); outline-offset: 3px; }
+.vs-riga:last-child .vs-p { flex-direction: column-reverse; }
+.via-schema[data-vista-porte="bando"] .vs-p:not(.in-bando), .via-schema[data-vista-porte="lab"] .vs-p:not(.in-lab) { opacity: .18; }
+.vs-legenda { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 16px; font: .72rem/1.3 var(--f-mono); color: var(--ink-3); }
+.vs-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.vs-legenda i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.vs-anello { width: 8px; height: 8px; border-radius: 3px; outline: 2px solid var(--acc); outline-offset: 1px; display: inline-block; }
+.vs-anello.lab { outline-color: #7ea6e0; }
+.vs-legenda .vs-nota { flex-basis: 100%; }
