@@ -412,7 +412,6 @@
     var t = tela(S), g = t.g; quadro(g, 2, 2, S - 4, 6); g.fillStyle = C.ink; g.fill(); g.lineWidth = 1.5; g.strokeStyle = C.bg; g.stroke(); // da lontano colore neutro (19/12/2026)
     return g.getImageData(0, 0, t.S * t.k, t.S * t.k);
   }
-  var ZOOM_COLORI = 13.5;
   function iconaNeutra() { // da lontano: quadratino neutro, il colore compare avvicinandosi (19/12/2026)
     var t = tela(28), g = t.g; quadro(g, 4, 4, 20, 4); g.fillStyle = C.ink; g.fill(); g.lineWidth = 1.5; g.strokeStyle = C.bg; g.stroke(); // pieno e chiaro: non sembra «da verificare»
     return g.getImageData(0, 0, t.S * t.k, t.S * t.k);
@@ -550,7 +549,7 @@
         mappa.addLayer({ id: "punto-sel", type: "symbol", source: "punti", filter: ["==", ["get", "id"], ""],
           layout: { "icon-image": "sel", "icon-allow-overlap": true } });
         mappa.addLayer({ id: "punti", type: "symbol", source: "punti", filter: ["!", ["has", "point_count"]],
-          layout: { "icon-image": ["step", ["zoom"], "neutro", ZOOM_COLORI, ["concat", ["get", "k"], "-v"]], "icon-allow-overlap": true,
+          layout: { "icon-image": ["concat", ["get", "k"], "-v"], "icon-allow-overlap": true,
             "symbol-sort-key": ["match", ["get", "k"], ["u-da_verificare", "t-altro"], 0, 1] } });
         mappaPronta = true;
         var att = document.querySelector(".maplibregl-ctrl-attrib"); // attribuzioni chiuse nel pulsante «i»

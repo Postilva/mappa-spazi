@@ -868,7 +868,7 @@ body.panel-off .mapwrap .maplibregl-ctrl-bottom-right { margin-bottom: calc(72px
 
   <h2>I colori della mappa</h2>
   <ul class="legenda-testo" id="legenda-metodo"></ul>
-  <p>Il colore dice l'uso che conosciamo: rosso chiuso o rudere, verde in uso, grigio da verificare. Da lontano i quadratini sono chiari e senza colore: indicano solo dove sono gli edifici; i colori compaiono avvicinandosi. Nella scheda c'è scritto se l'edificio è verificato, e come. Con «Tipo» i colori dicono invece la famiglia di locali: negozi e botteghe, uffici e servizi, magazzini, ruderi e altro.</p>
+  <p>Il colore dice l'uso che conosciamo: rosso chiuso o rudere, verde in uso, grigio da verificare. Da lontano gli edifici vicini si raggruppano in riquadri chiari con il numero, senza colore; avvicinandosi si separano. Un quadratino singolo ha sempre il suo colore. Nella scheda c'è scritto se l'edificio è verificato, e come. Con «Tipo» i colori dicono invece la famiglia di locali: negozi e botteghe, uffici e servizi, magazzini, ruderi e altro.</p>
 
   <h2>Costi</h2>
   <p>Quando ci saranno, le stime saranno <strong>stime parametriche di massima, non perizie</strong>, con il livello di dettaglio (1–3) e il prezzario usato. Oggi nessuna scheda ha una stima.</p>
@@ -1354,7 +1354,6 @@ window.MAPPA_DATI={"edifici":{"type":"FeatureCollection","features":[{"type":"Fe
     var t = tela(S), g = t.g; quadro(g, 2, 2, S - 4, 6); g.fillStyle = C.ink; g.fill(); g.lineWidth = 1.5; g.strokeStyle = C.bg; g.stroke(); // da lontano colore neutro (19/12/2026)
     return g.getImageData(0, 0, t.S * t.k, t.S * t.k);
   }
-  var ZOOM_COLORI = 13.5;
   function iconaNeutra() { // da lontano: quadratino neutro, il colore compare avvicinandosi (19/12/2026)
     var t = tela(28), g = t.g; quadro(g, 4, 4, 20, 4); g.fillStyle = C.ink; g.fill(); g.lineWidth = 1.5; g.strokeStyle = C.bg; g.stroke(); // pieno e chiaro: non sembra «da verificare»
     return g.getImageData(0, 0, t.S * t.k, t.S * t.k);
@@ -1492,7 +1491,7 @@ window.MAPPA_DATI={"edifici":{"type":"FeatureCollection","features":[{"type":"Fe
         mappa.addLayer({ id: "punto-sel", type: "symbol", source: "punti", filter: ["==", ["get", "id"], ""],
           layout: { "icon-image": "sel", "icon-allow-overlap": true } });
         mappa.addLayer({ id: "punti", type: "symbol", source: "punti", filter: ["!", ["has", "point_count"]],
-          layout: { "icon-image": ["step", ["zoom"], "neutro", ZOOM_COLORI, ["concat", ["get", "k"], "-v"]], "icon-allow-overlap": true,
+          layout: { "icon-image": ["concat", ["get", "k"], "-v"], "icon-allow-overlap": true,
             "symbol-sort-key": ["match", ["get", "k"], ["u-da_verificare", "t-altro"], 0, 1] } });
         mappaPronta = true;
         var att = document.querySelector(".maplibregl-ctrl-attrib"); // attribuzioni chiuse nel pulsante «i»
