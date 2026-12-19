@@ -1129,7 +1129,7 @@ window.MAPPA_DATI={"edifici":{"type":"FeatureCollection","features":[{"type":"Fe
 
   /* ---------- testi delle schede ---------- */
   function via(p) { return p.via_vicina && p.via_vicina.nome ? p.via_vicina.nome : ""; }
-  function zona(p) { return p.zona && p.zona.nome ? p.zona.nome : ""; }
+  function zona(p) { return p.quartiere || (p.zona && p.zona.nome ? p.zona.nome : ""); } // il quartiere verificato prima della zona di OpenStreetMap (19/12/2026)
   var INDICAZIONI = { in_uso: "Probabilmente in uso", probabile_abbandono: "Probabile abbandono", chiuso: "Probabilmente chiuso",
     riconvertito: "Probabilmente usato per altro", in_lavori: "Probabilmente in lavori", da_capire: "Da capire", nessuna_info: "Nessuna notizia online" };
   function titolo(p) {
@@ -1140,6 +1140,7 @@ window.MAPPA_DATI={"edifici":{"type":"FeatureCollection","features":[{"type":"Fe
     return t + " · foglio " + p.foglio + ", particella " + p.particella;
   }
   function descrLocali(p) {
+    if (p.porte) return p.porte.length + " porte del Comune lungo la via"; // una via intera, non un edificio (19/12/2026)
     var c = {}, out = [];
     (p.locali || []).forEach(function (l) { c[l.tipo] = (c[l.tipo] || 0) + 1; });
     TIPI.forEach(function (t) { if (c[t[0]]) out.push(c[t[0]] === 1 ? "1 " + (UNO[t[0]] || t[1].toLowerCase()) : c[t[0]] + " " + (t[0] === "altro" ? "altri locali" : t[1].toLowerCase())); });
