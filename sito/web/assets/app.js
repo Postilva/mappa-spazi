@@ -980,34 +980,47 @@
     return sezione(x + "porte", "Porta per porta",
       '<p class="sv-sotto">Le ' + P.length + " porte di via Cava nel piano degli affitti del Comune, in ordine di strada. In oro le " + nb +
       " scelte per il bando (delibera di Giunta 79/2026); tocca una porta per la foto. Foto dalla strada, 13 e 19/12/2026.</p>" +
-      filtri + htmlSchemaVia(P) + '<ul class="porte-griglia" data-vista-porte="tutte">' + P.map(cella).join("") + "</ul>" +
+      filtri + htmlSchemaVia(p) + '<div class="porte-griglia" data-vista-porte="tutte">' +
+        '<h3 class="pt-titolo bando">I 12 locali del bando</h3><ul class="pt-lista">' + P.filter(function (q) { return q.bando; }).map(cella).join("") + "</ul>" +
+        '<h3 class="pt-titolo altre">Le altre porte</h3><ul class="pt-lista">' + P.filter(function (q) { return !q.bando; }).map(cella).join("") + "</ul></div>" +
       (note ? '<details class="pt-note"><summary>Cosa abbiamo visto ai civici del bando e al laboratorio</summary><ul>' + note + "</ul></details>" : ""), "sv-porte");
   }
 
-  // schema della via (19/12/2026): non una mappa, una striscia con i dispari sopra e i pari sotto, in ordine di civico
-  function htmlSchemaVia(P) {
-    var num = function (q) { var m = q.civ.match(/\d+/g); return m ? +m[0] : null; };
-    var lato = function (dispari) {
-      return P.filter(function (q) { var n = num(q); return n != null && (n % 2 === 1) === dispari; })
-        .sort(function (a, b) { return num(a) - num(b); });
-    };
+  // schema della via (19/12/2026): non una mappa ma un disegno; la fascia è via Cava (forma da OpenStreetMap,
+  // girata in orizzontale), le porte sono pallini ai due lati in ordine di civico, a distanze uguali (non in scala)
+  function curvaLiscia(L) {
+    var d = "M" + L[0][0] + " " + L[0][1];
+    for (var i = 0; i < L.length - 1; i++) {
+      var p0 = L[Math.max(0, i - 1)], p1 = L[i], p2 = L[i + 1], p3 = L[Math.min(L.length - 1, i + 2)];
+      d += " C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " +
+        (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0] + " " + p2[1];
+    }
+    return d;
+  }
+  function htmlSchemaVia(p) {
+    var v = p.via_schema; if (!v) return "";
+    var P = p.porte.filter(function (q) { return q.schema; }), d = curvaLiscia(v.linea);
     var porta = function (q) {
-      var e = ESITI_PORTA[q.esito] || ["Da vedere", null], col = e[1] ? coloreUso(e[1]) : C.ink3;
+      var e = ESITI_PORTA[q.esito] || ["Da vedere", null], col = e[1] ? coloreUso(e[1]) : C.ink3, c = q.schema;
       var m = q.civ.match(/\d+/g), et = m[0] + (m.length > 1 ? "+" : "");
-      var cls = "vs-p" + (q.bando ? " in-bando" : "") + (q.laboratorio ? " in-lab" : "");
+      var cls = "vs-p" + (q.bando ? " in-bando" : "") + (q.laboratorio ? " in-lab" : ""), f = (q.foto || [])[0];
       var tit = "Via Cava " + q.civ + " · " + e[0].toLowerCase() + (q.bando ? " · uno dei 12 del bando" : "") + (q.laboratorio ? " · laboratorio del legno" : "");
-      var f = (q.foto || [])[0];
-      return f != null ? '<button type="button" class="' + cls + '" data-foto="' + f + '" title="' + esc(tit) + '" aria-label="' + esc(tit) + '"><i style="background:' + col + '"></i><span>' + esc(et) + "</span></button>" :
-        '<span class="' + cls + '" title="' + esc(tit) + '"><i style="background:' + col + '"></i><span>' + esc(et) + "</span></span>";
+      return '<g class="' + cls + '"' + (f != null ? ' data-foto="' + f + '" role="button" tabindex="0"' : "") + ' aria-label="' + esc(tit) + '"><title>' + esc(tit) + "</title>" +
+        '<line x1="' + c.x + '" y1="' + c.y + '" x2="' + c.lx + '" y2="' + c.ly + '" class="vs-filo"/>' +
+        (q.bando || q.laboratorio ? '<circle cx="' + c.x + '" cy="' + c.y + '" r="15" class="vs-anello' + (q.laboratorio ? " lab" : "") + '"/>' : "") +
+        '<circle cx="' + c.x + '" cy="' + c.y + '" r="9" fill="' + col + '" class="vs-punto"/>' +
+        '<text x="' + c.lx + '" y="' + c.ly + '" class="vs-num">' + esc(et) + "</text></g>";
     };
-    var d = lato(true), p = lato(false), senza = P.filter(function (q) { return num(q) == null; });
-    return '<div class="via-schema" data-vista-porte="tutte"><div class="vs-dentro" style="--n:' + Math.max(d.length, p.length) + '">' +
-      '<div class="vs-riga">' + d.map(porta).join("") + "</div>" +
-      '<div class="vs-strada"><span>VIA CAVA</span><span class="vs-dir">numeri crescenti →</span></div>' +
-      '<div class="vs-riga">' + p.map(porta).join("") + "</div></div></div>" +
+    var ordine = P.slice().sort(function (a, b) { return (a.bando || a.laboratorio ? 1 : 0) - (b.bando || b.laboratorio ? 1 : 0); }); // in evidenza sopra
+    var senza = p.porte.filter(function (q) { return !q.schema; }).length;
+    return '<div class="via-schema" data-vista-porte="tutte"><svg viewBox="0 0 ' + v.w + " " + v.h + '" role="group" aria-label="Schema di via Cava con le porte">' +
+      '<path id="vs-via" d="' + d + '" class="vs-bordo"/><path d="' + d + '" class="vs-fascia"/>' +
+      '<text class="vs-nome"><textPath href="#vs-via" startOffset="9%">VIA CAVA</textPath></text>' +
+      ordine.map(porta).join("") + "</svg></div>" +
       '<p class="vs-legenda"><span><i style="background:' + coloreUso("chiuso") + '"></i>chiusa o murata</span><span><i style="background:' + coloreUso("in_uso") + '"></i>aperta</span>' +
-      '<span><i style="background:' + C.ink3 + '"></i>da vedere</span><span><b class="vs-anello"></b>bando</span><span><b class="vs-anello lab"></b>laboratorio</span>' +
-      '<span class="vs-nota">Sopra i dispari, sotto i pari; «+» = porta con più numeri. Schema, non in scala' + (senza.length ? "; " + senza.length + " senza numero è solo nell'elenco" : "") + ".</span></p>";
+      '<span><i style="background:' + C.ink3 + '"></i>da vedere</span><span><b class="vs-ann"></b>bando</span><span><b class="vs-ann lab"></b>laboratorio</span>' +
+      '<span class="vs-nota">Disegno, non in scala: la forma è quella della via, le porte sono in ordine di civico (sopra i dispari, sotto i pari; «+» = più numeri)' +
+      (senza ? "; " + senza + " senza numero è solo nell'elenco" : "") + ". Tocca una porta per la foto.</span></p>";
   }
 
   /* ---------- scheda: una sola struttura per tutte (Antonio, 29/11 e 7/12/2026) ----------
