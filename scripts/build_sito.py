@@ -280,6 +280,13 @@ def main():
     base = [{"type": "Feature", "properties": {"livello": "edificio", "id": f["properties"]["id"]},
              "geometry": {"type": f["geometry"]["type"], "coordinates": arrotonda(f["geometry"]["coordinates"])}}
             for f in pol if f["properties"]["id"] in ids]
+    # una via intera (via Cava, 19/12/2026): sulla mappa al posto della particella c'è la linea della strada
+    for f in feats:
+        lv = f["properties"].pop("linea_via", None)
+        if lv:
+            base = [b for b in base if b["properties"]["id"] != f["properties"]["id"]]
+            base.append({"type": "Feature", "properties": {"livello": "via", "id": f["properties"]["id"]},
+                         "geometry": {"type": "LineString", "coordinates": lv}})
     xs = [f["geometry"]["coordinates"][0] for f in feats]
     ys = [f["geometry"]["coordinates"][1] for f in feats]
     bbox = [round(min(xs), 5), round(min(ys), 5), round(max(xs), 5), round(max(ys), 5)]

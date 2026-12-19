@@ -369,9 +369,12 @@
         filter: ["all", cls(["rail"]), ["!=", ["get", "brunnel"], "tunnel"], ["!", ["has", "service"]]],
         paint: { "line-color": B.ferrovia, "line-width": 5, "line-dasharray": [0.15, 2.5] } },
       // particelle degli spazi (catasto)
-      { id: "edifici", type: "fill", source: "base", minzoom: 14, paint: { "fill-color": C.acc, "fill-opacity": 0.14 } },
-      { id: "edifici-bordo", type: "line", source: "base", minzoom: 14, paint: { "line-color": C.acc, "line-width": 1, "line-opacity": 0.7 } },
-      { id: "edificio-sel", type: "line", source: "base", filter: ["==", ["get", "id"], ""], paint: { "line-color": C.ink, "line-width": 2.5 } },
+      // una via intera (via Cava): si illumina tutta quando la si seleziona o ci si passa sopra (19/12/2026)
+      { id: "via-sel", type: "line", source: "base", filter: ["==", ["get", "id"], ""], layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": C.acc, "line-opacity": 0.9, "line-width": ["interpolate", ["linear"], ["zoom"], 13, 5, 17, 14] } },
+      { id: "edifici", type: "fill", source: "base", minzoom: 14, filter: ["!=", ["get", "livello"], "via"], paint: { "fill-color": C.acc, "fill-opacity": 0.14 } },
+      { id: "edifici-bordo", type: "line", source: "base", minzoom: 14, filter: ["!=", ["get", "livello"], "via"], paint: { "line-color": C.acc, "line-width": 1, "line-opacity": 0.7 } },
+      { id: "edificio-sel", type: "line", source: "base", filter: ["all", ["==", ["get", "id"], ""], ["!=", ["get", "livello"], "via"]], paint: { "line-color": C.ink, "line-width": 2.5 } },
       // etichette
       { id: "nomi-acqua", type: "symbol", source: "osm", "source-layer": "water_name",
         layout: { "text-field": nome, "text-font": ["Noto Sans Italic"], "text-size": 13, "symbol-placement": "point" },
@@ -580,14 +583,23 @@
       // (anteprime, barra del browser che sparisce) non resta un fondo nero sotto la mappa (Antonio, 27/11/2026)
       if (window.ResizeObserver) new ResizeObserver(function () { if (!mappa) return; mappa.resize(); if (vistaFatta && !mossa && !selezionato && !$('[data-vista="mappa"]').hidden) inquadraTutti(); piazzaPv(); }).observe(box);
       mappa.on("mousemove", function (e) {
-        if (mappaPronta) mappa.getCanvas().style.cursor = sotto(e.point).length ? "pointer" : "";
+        if (!mappaPronta) return;
+        var ff = sotto(e.point), uno = ff.filter(function (f) { return !f.properties.cluster; })[0];
+        mappa.getCanvas().style.cursor = ff.length ? "pointer" : "";
+        var id = uno ? uno.properties.id : "";
+        if (id !== sopraId) { sopraId = id; viaAccesa(); }
       });
     });
   }
   function evidenzia(id) {
     if (!mappaPronta) return;
     mappa.setFilter("punto-sel", ["==", ["get", "id"], id]);
-    mappa.setFilter("edificio-sel", ["==", ["get", "id"], id]);
+    mappa.setFilter("edificio-sel", ["all", ["==", ["get", "id"], id], ["!=", ["get", "livello"], "via"]]);
+    viaAccesa();
+  }
+  var sopraId = "";
+  function viaAccesa() {
+    if (mappaPronta) mappa.setFilter("via-sel", ["all", ["==", ["get", "livello"], "via"], ["in", ["get", "id"], ["literal", [selezionato || "", sopraId]]]]);
   }
   /* anteprima di un punto, come nelle bonifiche (Antonio, 27/11/2026): in alto la fascia nel colore dell'uso (o del tipo),
      sotto codice, nome, una riga e «Apri la scheda». Telefono: cassetto in basso (tirato giù si chiude). Computer: riquadro accanto al punto. */
@@ -911,7 +923,7 @@
   function pianta(id, pe) { // pe: scheda con un contorno suo (la scheda di esempio)
     var f = null;
     if (pe && pe.contorno) f = { geometry: { type: "Polygon", coordinates: [pe.contorno] } };
-    else (base && base.features || []).forEach(function (b) { if (b.properties.id === id) f = b; });
+    else (base && base.features || []).forEach(function (b) { if (b.properties.id === id && b.properties.livello !== "via") f = b; });
     if (!f) return "";
     var g = f.geometry, anelli = g.type === "Polygon" ? g.coordinates : [].concat.apply([], g.coordinates);
     var pts = [].concat.apply([], anelli), x0 = 180, x1 = -180, y0 = 90, y1 = -90;
