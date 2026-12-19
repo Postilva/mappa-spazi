@@ -697,6 +697,12 @@ body.panel-off .mapwrap .maplibregl-ctrl-bottom-right { margin-bottom: calc(72px
 /* via Cava: schema della via (19/12/2026): disegno, fascia curva e porte come pallini */
 .via-schema { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 4px 0 6px; scrollbar-width: thin; position: relative; width: min(1180px, 100vw - 24px); left: 50%; transform: translateX(-50%); }
 .via-schema svg { display: block; width: 100%; min-width: 860px; height: auto; }
+.via-schema .vs-vert { display: none; }
+@media (max-width: 700px) {
+  .via-schema { width: auto; left: 0; transform: none; overflow: visible; }
+  .via-schema .vs-oriz { display: none; }
+  .via-schema .vs-vert { display: block; min-width: 0; width: 100%; max-width: 400px; margin: 0 auto; }
+}
 .vs-bordo { fill: none; stroke: #b0846c; stroke-width: 58; stroke-linecap: round; stroke-linejoin: round; }
 .vs-fascia { fill: none; stroke: var(--acc); stroke-opacity: .82; stroke-width: 46; stroke-linecap: round; stroke-linejoin: round; }
 .vs-nome { font: 700 17px var(--f-mono); letter-spacing: .14em; fill: var(--on-acc); dominant-baseline: central; }

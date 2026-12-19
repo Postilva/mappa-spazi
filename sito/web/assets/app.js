@@ -449,7 +449,9 @@
   }
   function puntiFiltrati() {
     return { type: "FeatureCollection", features: edifici.filter(function (f) { return visibile(f.properties); }).map(function (f) {
-      return { type: "Feature", geometry: f.geometry, properties: { id: f.properties.id, u: uso(f.properties), t: tipoPrevalente(f.properties), k: chiave(f.properties), v: pieno(f.properties) ? 1 : 0 } };
+      var o = { type: "Feature", geometry: f.geometry, properties: { id: f.properties.id, u: uso(f.properties), t: tipoPrevalente(f.properties), k: chiave(f.properties), v: pieno(f.properties) ? 1 : 0 } };
+      if (f.properties.porte) o.properties.n = f.properties.porte.length; // una via intera: quadratino chiaro col numero dei locali (19/12/2026)
+      return o;
     }) };
   }
   function limitiCitta() { // il 76% centrale dei punti: la vista parte sulla città, non sui punti isolati
@@ -552,8 +554,10 @@
         mappa.addLayer({ id: "punto-sel", type: "symbol", source: "punti", filter: ["==", ["get", "id"], ""],
           layout: { "icon-image": "sel", "icon-allow-overlap": true } });
         mappa.addLayer({ id: "punti", type: "symbol", source: "punti", filter: ["!", ["has", "point_count"]],
-          layout: { "icon-image": ["concat", ["get", "k"], "-v"], "icon-allow-overlap": true,
-            "symbol-sort-key": ["match", ["get", "k"], ["u-da_verificare", "t-altro"], 0, 1] } });
+          layout: { "icon-image": ["case", ["has", "n"], ["concat", "gr-1-", ["get", "k"]], ["concat", ["get", "k"], "-v"]], "icon-allow-overlap": true,
+            "text-field": ["case", ["has", "n"], ["to-string", ["get", "n"]], ""], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-allow-overlap": true,
+            "symbol-sort-key": ["case", ["has", "n"], 2, ["match", ["get", "k"], ["u-da_verificare", "t-altro"], 0, 1]] },
+          paint: { "text-color": C.bg } });
         mappaPronta = true;
         var att = document.querySelector(".maplibregl-ctrl-attrib"); // attribuzioni chiuse nel pulsante «i»
         if (att) att.classList.remove("maplibregl-compact-show");
@@ -1010,10 +1014,10 @@
     return d;
   }
   function htmlSchemaVia(p) {
-    var v = p.via_schema; if (!v) return "";
-    var P = p.porte.filter(function (q) { return q.schema; }), d = curvaLiscia(v.linea);
+    if (!p.via_schema) return "";
+    var P = p.porte.filter(function (q) { return q.schema; }), chiave = "schema";
     var porta = function (q) {
-      var e = ESITI_PORTA[q.esito] || ["Da vedere", null], col = e[1] ? coloreUso(e[1]) : C.ink3, c = q.schema;
+      var e = ESITI_PORTA[q.esito] || ["Da vedere", null], col = e[1] ? coloreUso(e[1]) : C.ink3, c = q[chiave];
       var m = q.civ.match(/\d+/g), et = m[0] + (m.length > 1 ? "+" : "");
       var cls = "vs-p" + (q.bando ? " in-bando" : "") + (q.laboratorio ? " in-lab" : ""), f = (q.foto || [])[0];
       var tit = "Via Cava " + q.civ + " · " + e[0].toLowerCase() + (q.bando ? " · uno dei 12 del bando" : "") + (q.laboratorio ? " · laboratorio del legno" : "");
@@ -1025,13 +1029,19 @@
     };
     var ordine = P.slice().sort(function (a, b) { return (a.bando || a.laboratorio ? 1 : 0) - (b.bando || b.laboratorio ? 1 : 0); }); // in evidenza sopra
     var senza = p.porte.filter(function (q) { return !q.schema; }).length;
-    return '<div class="via-schema" data-vista-porte="tutte"><svg viewBox="0 0 ' + v.w + " " + v.h + '" role="group" aria-label="Schema di via Cava con le porte">' +
-      '<path id="vs-via" d="' + d + '" class="vs-bordo"/><path d="' + d + '" class="vs-fascia"/>' +
-      '<text class="vs-nome"><textPath href="#vs-via" startOffset="9%">VIA CAVA</textPath></text>' +
-      ordine.map(porta).join("") + "</svg></div>" +
+    // due disegni: orizzontale per il computer, verticale per il telefono (19/12/2026); il CSS ne mostra uno
+    var svg = function (v, k, cls) {
+      if (!v) return "";
+      chiave = k; var d = curvaLiscia(v.linea), id = "vs-via-" + cls;
+      return '<svg class="' + cls + '" viewBox="0 0 ' + v.w + " " + v.h + '" role="group" aria-label="Schema di via Cava con le porte">' +
+        '<path id="' + id + '" d="' + d + '" class="vs-bordo"/><path d="' + d + '" class="vs-fascia"/>' +
+        '<text class="vs-nome"><textPath href="#' + id + '" startOffset="' + (cls === "vs-vert" ? "4%" : "9%") + '">VIA CAVA</textPath></text>' +
+        ordine.filter(function (q) { return q[k]; }).map(porta).join("") + "</svg>";
+    };
+    return '<div class="via-schema" data-vista-porte="tutte">' + svg(p.via_schema, "schema", "vs-oriz") + svg(p.via_schema_v, "schema_v", "vs-vert") + "</div>" +
       '<p class="vs-legenda"><span><i style="background:' + coloreUso("chiuso") + '"></i>chiusa o murata</span><span><i style="background:' + coloreUso("in_uso") + '"></i>aperta</span>' +
       '<span><i style="background:' + C.ink3 + '"></i>da vedere</span><span><b class="vs-ann"></b>bando</span><span><b class="vs-ann lab"></b>laboratorio</span>' +
-      '<span class="vs-nota">Disegno, non in scala: la forma è quella della via, le porte sono in ordine di civico (sopra i dispari, sotto i pari; «+» = più numeri)' +
+      '<span class="vs-nota">Disegno, non in scala: la forma è quella della via, le porte sono in ordine di civico (i dispari da un lato, i pari dall\'altro; «+» = più numeri)' +
       (senza ? "; " + senza + " senza numero è solo nell'elenco" : "") + ". Tocca una porta per la foto.</span></p>";
   }
 
