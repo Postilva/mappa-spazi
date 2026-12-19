@@ -28,9 +28,9 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "quartiere": "Città vecchia",
+  "stato": "chiuso",
+  "data_sopralluogo": "2026-12-19",
   "autori": [],
   "foto": [],
   "storia": [],
@@ -68,5 +68,23 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-19",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "In catasto è un laboratorio (C/3) su una particella di 4 m².",
+      "Il 19/12 sul posto si è visto che è un sottoscala."
+    ],
+    "non_sappiamo": [
+      "Se è davvero un locale a sé o una pertinenza del palazzo."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Niente: lo togliamo dalla mappa se il catasto conferma che è un sottoscala.",
+      "perche": "Non è uno spazio riusabile."
+    },
+    "visto": [],
+    "domande": []
+  }
 }

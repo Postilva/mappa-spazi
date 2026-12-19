@@ -48,7 +48,7 @@
       "categoria_descrizione": "Abitazione di tipo ultrapopolare"
     }
   ],
-  "nome": "",
+  "nome": "Postierla Immacolata · GATA",
   "indirizzo": "",
   "lat": 40.4748044,
   "lon": 17.2320729,
@@ -64,9 +64,9 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "quartiere": "Città vecchia",
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-12-13",
   "autori": [],
   "foto": [],
   "storia": [],
@@ -104,5 +104,20 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-19",
+  "uso_verificato": "in_uso",
+  "scheda": {
+    "tipo": "in_uso",
+    "chi_ce": "Un bar con una galleria d'arte dentro; sopra c'è un ostello. Il Comune ha dato la postierla in affitto nel 2022 (Corriere di Taranto, 29/5/2022).",
+    "visto": [
+      [
+        "Aperto?",
+        "Sì (domenica 13/12, in mattinata)."
+      ],
+      [
+        "Com'è messo",
+        "In buone condizioni."
+      ]
+    ]
+  }
 }

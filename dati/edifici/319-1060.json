@@ -34,11 +34,30 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "quartiere": "Città vecchia",
+  "stato": "chiuso",
+  "data_sopralluogo": "2026-12-19",
   "autori": [],
-  "foto": [],
+  "foto": [
+    {
+      "file": "img/sop-319-1060-1.jpg",
+      "descrizione": "La porta murata",
+      "data": "2026-12-19",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-319-1060-2.jpg",
+      "descrizione": "L'angolo di Postierla Via Nuova, con il murale e la recinzione",
+      "data": "2026-12-19",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-319-1060-3.jpg",
+      "descrizione": "Dietro la recinzione, i palazzi crollati",
+      "data": "2026-12-19",
+      "origine": "sopralluogo"
+    }
+  ],
   "storia": [],
   "stima": {
     "livello": null,
@@ -74,5 +93,29 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-19",
+  "uso_verificato": "chiuso",
+  "scheda": {
+    "tipo": "chiuso",
+    "in_breve": [
+      "Un negozio del Comune (C/1).",
+      "Il 19/12 l'abbiamo trovato murato. Accanto, dietro una recinzione da cantiere, ci sono palazzi crollati."
+    ],
+    "visto": [
+      [
+        "Aperto?",
+        "No: la porta è murata."
+      ],
+      [
+        "Intorno",
+        "Palazzi crollati dietro una recinzione di lamiera; sulla facciata un grande murale."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Il negozio del Comune in Postierla Via Nuova (foglio 319, particella 1060) è murato: ci sono progetti per recuperarlo, insieme agli edifici crollati accanto?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }

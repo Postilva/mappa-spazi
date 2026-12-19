@@ -52,9 +52,9 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "quartiere": "Città vecchia",
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-12-19",
   "autori": [],
   "foto": [],
   "storia": [],
@@ -92,5 +92,23 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-19",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "Il Comune qui ha dei locali.",
+      "Passando il 19/12 i locali di questo tratto sembravano usati da persone del posto."
+    ],
+    "non_sappiamo": [
+      "Chi li usa e con quale titolo (affitto, concessione o nessuno)."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Non torniamo a fotografare: lo chiediamo al Comune e al catasto.",
+      "perche": "Sono spazi abitati o usati: si verifica sulle carte, non sul posto."
+    },
+    "visto": [],
+    "domande": []
+  }
 }

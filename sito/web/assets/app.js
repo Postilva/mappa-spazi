@@ -49,7 +49,7 @@
   function segnalato(p) { var i = p && p.online && p.online.indicazione; return i === "chiuso" || i === "probabile_abbandono"; }
   /* uso conosciuto: un solo valore per edificio, in quest'ordine di priorità.
      Colore = uso; quadratino pieno = verificato, solo bordo = da fonti (atti, catasto, online). */
-  var USI = [
+  var USI_DETT = [
     ["piano", "Nel piano delle alienazioni", "#e0b56a", "in vendita o da dare in affitto secondo il Comune"],
     ["rudere", "Rudere", "#b0846c", "locali in categoria catastale F/2"],
     ["chiuso", "Chiuso o inutilizzato", "#e36f5a", "secondo atti o notizie"],
@@ -57,6 +57,14 @@
     ["da_capire", "Da capire", "#7ea6e0", "fonti incerte o in contrasto"],
     ["non_noto", "Uso non noto", "#6b6b74", "solo l'elenco del Comune e il catasto"]
   ];
+  /* mappa a tre colori (Antonio, 19/12/2026, proposta C): rosso chiuso, verde in uso, grigio da verificare.
+     L'uso di dettaglio (USI_DETT) resta nei testi delle schede e dell'elenco. */
+  var USI = [
+    ["chiuso", "Chiuso o rudere", "#e36f5a", "chiusi, inutilizzati o ruderi: verificati da noi o secondo atti e notizie"],
+    ["in_uso", "In uso", "#5fb3a1", "scuole, uffici, sedi, impianti: verificati da noi o secondo le fonti"],
+    ["da_verificare", "Da verificare", "#8b8b95", "uso non noto, incerto, o nel piano delle alienazioni: serve il sopralluogo"]
+  ];
+  function gruppo3(u) { return u === "chiuso" || u === "rudere" ? "chiuso" : u === "in_uso" ? "in_uso" : "da_verificare"; }
   function verificato(p) { return !!(p.data_sopralluogo || p.verifica); }
   /* pieno = in uso (da qualunque fonte) o già verificato; gli altri sono «spenti»: da verificare con il sopralluogo (Antonio, 7/12/2026) */
   function pieno(p) { return uso(p) === "in_uso" || verificato(p); }
@@ -74,7 +82,23 @@
   /* colori per tipo di locale (Antonio, 27/11/2026: interruttore Uso · Tipo). Valgono solo per la mappa in modalità «Tipo». */
   var COLORI_TIPO = { negozi: "#e0b56a", laboratori: "#d68fb8", magazzini: "#b0846c", uffici: "#7ea6e0", scuole: "#5fb3a1",
     industriali: "#e36f5a", sport: "#a6c86b", ruderi: "#9a8fd0", altro: "#6b6b74" };
-  function coloreTipo(t) { return COLORI_TIPO[t] || C.ink3; }
+  /* sulla mappa i tipi si raggruppano in quattro famiglie (Antonio, 19/12/2026): nove colori non dicevano niente.
+     I nove tipi restano nei testi (schede, elenco, pagina Metodo). */
+  var FAMIGLIE = [
+    ["negozi", "Negozi e botteghe", "#e0b56a", ["negozi", "laboratori"]],
+    ["servizi", "Uffici e servizi", "#7ea6e0", ["uffici", "scuole", "sport"]],
+    ["magazzini", "Magazzini", "#b0846c", ["magazzini", "industriali"]],
+    ["altro", "Ruderi e altro", "#6b6b74", ["ruderi", "altro"]]
+  ];
+  function famiglia(t) { for (var i = 0; i < FAMIGLIE.length; i++) if (FAMIGLIE[i][3].indexOf(t) >= 0) return FAMIGLIE[i][0]; return "altro"; }
+  function famigliaPrevalente(p) { // la famiglia con più locali; a parità vince la prima
+    var c = {}, best = "altro", n = 0;
+    (p.locali || []).forEach(function (l) { var f = famiglia(l.tipo); c[f] = (c[f] || 0) + 1; });
+    FAMIGLIE.forEach(function (f) { if ((c[f[0]] || 0) > n) { n = c[f[0]]; best = f[0]; } });
+    if (!n && p.tipi && p.tipi.length) best = famiglia(p.tipi[0]);
+    return best;
+  }
+  function coloreTipo(t) { for (var i = 0; i < FAMIGLIE.length; i++) if (FAMIGLIE[i][0] === t) return FAMIGLIE[i][2]; return COLORI_TIPO[t] || C.ink3; }
   function tipoPrevalente(p) { // il tipo con più locali; a parità vince il primo nell'ordine dei tipi
     var c = {}, best = "altro", n = 0;
     (p.locali || []).forEach(function (l) { c[l.tipo] = (c[l.tipo] || 0) + 1; });
@@ -82,13 +106,14 @@
     if (!n && p.tipi && p.tipi.length) best = p.tipi[0];
     return best;
   }
-  function chiave(p) { return modo === "tipo" ? "t-" + tipoPrevalente(p) : "u-" + uso(p); }
+  function chiave(p) { return modo === "tipo" ? "t-" + famigliaPrevalente(p) : "u-" + gruppo3(uso(p)); }
   function coloreChiave(k) { return k.charAt(0) === "t" ? coloreTipo(k.slice(2)) : coloreUso(k.slice(2)); }
   function coloreDi(p) { return coloreChiave(chiave(p)); }
-  function coloreUso(u) { for (var i = 0; i < USI.length; i++) if (USI[i][0] === u) return USI[i][2]; return C.ink3; }
-  function nomeUso(u) { return etichetta(USI, u); }
+  function coloreUso(u) { var g = gruppo3(u); for (var i = 0; i < USI.length; i++) if (USI[i][0] === g) return USI[i][2]; return C.ink3; }
+  function nomeUso(u) { return u === "da_verificare" ? "Da verificare" : etichetta(USI_DETT, u); }
   function simbolo(u, px, visto, colore) {
     var s = px || 18, c = colore || coloreUso(u), o = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 20 20" aria-hidden="true" focusable="false">';
+    visto = true; // niente più quadratini «spenti»: tre colori pieni (19/12/2026)
     o += visto ? '<rect x="2" y="2" width="16" height="16" rx="3" fill="' + c + '"/>'
       : '<rect x="2.5" y="2.5" width="15" height="15" rx="3" fill="' + C.bg + '" stroke="' + c + '" stroke-width="2.8" stroke-opacity=".45"/>'; // spento
     return o + "</svg>";
@@ -378,20 +403,25 @@
   function tela(S) { var k = 2, c = document.createElement("canvas"); c.width = c.height = S * k; var g = c.getContext("2d"); g.scale(k, k); return { g: g, S: S, k: k }; }
   function quadro(g, x, y, w, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + w, r); g.arcTo(x + w, y + w, x, y + w, r); g.arcTo(x, y + w, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   function icona(u, visto) { // u = chiave «u-…» o «t-…»
-    var t = tela(22), g = t.g, c = coloreChiave(u);
-    if (visto) { quadro(g, 2.5, 2.5, 17, 3); g.fillStyle = c; g.fill(); g.lineWidth = 1.5; g.strokeStyle = C.bg; g.stroke(); }
+    var t = tela(28), g = t.g, c = coloreChiave(u);
+    if (visto) { quadro(g, 2.5, 2.5, 23, 4); g.fillStyle = c; g.fill(); g.lineWidth = 1.5; g.strokeStyle = C.bg; g.stroke(); }
     else { quadro(g, 3.5, 3.5, 15, 3); g.fillStyle = C.bg; g.fill(); g.lineWidth = 3.2; g.strokeStyle = c; g.globalAlpha = .45; g.stroke(); g.globalAlpha = 1; } // spento
     return g.getImageData(0, 0, t.S * t.k, t.S * t.k);
   }
   function iconaGruppo(S, u) { // bordo nel colore dell'uso più frequente nel gruppo
-    var t = tela(S), g = t.g; quadro(g, 2, 2, S - 4, 6); g.fillStyle = C.sup2; g.fill(); g.lineWidth = 2.4; g.strokeStyle = u === "u-non_noto" || u === "t-altro" ? C.ink3 : coloreChiave(u); g.stroke();
+    var t = tela(S), g = t.g; quadro(g, 2, 2, S - 4, 6); g.fillStyle = C.ink; g.fill(); g.lineWidth = 1.5; g.strokeStyle = C.bg; g.stroke(); // da lontano colore neutro (19/12/2026)
+    return g.getImageData(0, 0, t.S * t.k, t.S * t.k);
+  }
+  var ZOOM_COLORI = 13.5;
+  function iconaNeutra() { // da lontano: quadratino neutro, il colore compare avvicinandosi (19/12/2026)
+    var t = tela(28), g = t.g; quadro(g, 4, 4, 20, 4); g.fillStyle = C.ink; g.fill(); g.lineWidth = 1.5; g.strokeStyle = C.bg; g.stroke(); // pieno e chiaro: non sembra «da verificare»
     return g.getImageData(0, 0, t.S * t.k, t.S * t.k);
   }
   function iconaSel() {
-    var t = tela(36), g = t.g; quadro(g, 3, 3, 30, 6); g.lineWidth = 3; g.strokeStyle = C.ink; g.stroke();
+    var t = tela(42), g = t.g; quadro(g, 3, 3, 36, 7); g.lineWidth = 3; g.strokeStyle = C.ink; g.stroke();
     return g.getImageData(0, 0, t.S * t.k, t.S * t.k);
   }
-  function gruppoOn(p, gr) { return !gr || uso(p) === gr; }
+  function gruppoOn(p, gr) { return !gr || gruppo3(uso(p)) === gr; }
   /* ricerca: senza maiuscole né accenti; ogni parola deve comparire; «scuola» trova anche «scuole» */
   function norma(t) {
     t = String(t || "").toLowerCase();
@@ -409,7 +439,7 @@
     return pagliai[p.id];
   }
   function visibile(p) {
-    if (filtroT && tipoPrevalente(p) !== filtroT && (p.tipi || []).indexOf(filtroT) < 0) return false;
+    if (filtroT && famigliaPrevalente(p) !== filtroT && !(p.tipi || []).some(function (t) { return famiglia(t) === filtroT; })) return false;
     if (!gruppoOn(p, filtroO)) return false;
     if (!testo) return true;
     var pg = pagliaio(p);
@@ -511,16 +541,17 @@
           [28, 34, 42].forEach(function (S, i) { mappa.addImage("gr-" + i + "-" + k, iconaGruppo(S, k), { pixelRatio: 2 }); });
         });
         mappa.addImage("sel", iconaSel(), { pixelRatio: 2 });
+        mappa.addImage("neutro", iconaNeutra(), { pixelRatio: 2 });
         mappa.addSource("punti", { type: "geojson", data: puntiFiltrati(), cluster: true, clusterRadius: 36, clusterMaxZoom: 15, clusterProperties: contaGruppo });
         mappa.addLayer({ id: "gruppi", type: "symbol", source: "punti", filter: ["has", "point_count"],
           layout: { "icon-image": immagineGruppo(), "icon-allow-overlap": true,
             "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-allow-overlap": true },
-          paint: { "text-color": C.ink } });
+          paint: { "text-color": C.bg } });
         mappa.addLayer({ id: "punto-sel", type: "symbol", source: "punti", filter: ["==", ["get", "id"], ""],
           layout: { "icon-image": "sel", "icon-allow-overlap": true } });
         mappa.addLayer({ id: "punti", type: "symbol", source: "punti", filter: ["!", ["has", "point_count"]],
-          layout: { "icon-image": ["concat", ["get", "k"], ["case", ["==", ["get", "v"], 1], "-v", ""]], "icon-allow-overlap": true,
-            "symbol-sort-key": ["match", ["get", "k"], ["u-non_noto", "t-altro"], 0, 1] } });
+          layout: { "icon-image": ["step", ["zoom"], "neutro", ZOOM_COLORI, ["concat", ["get", "k"], "-v"]], "icon-allow-overlap": true,
+            "symbol-sort-key": ["match", ["get", "k"], ["u-da_verificare", "t-altro"], 0, 1] } });
         mappaPronta = true;
         var att = document.querySelector(".maplibregl-ctrl-attrib"); // attribuzioni chiuse nel pulsante «i»
         if (att) att.classList.remove("maplibregl-compact-show");
@@ -569,7 +600,7 @@
     return '<div class="band" style="background:' + col + ";color:" + (chiaroSuScuro(col) ? "#ffffff" : "#111111") + '">' +
       '<span class="grip" aria-hidden="true"></span><button type="button" class="x" aria-label="Chiudi">✕</button>' +
       '<span class="k">' + (tipo ? "Tipo di locale" : pieno(p) ? "Uso" : "Secondo le fonti · da verificare") + "</span>" +
-      '<span class="big">' + esc(tipo ? etichetta(TIPI, k.slice(2)) : nomeUso(uso(p))) + "</span></div>" +
+      '<span class="big">' + esc(tipo ? etichetta(FAMIGLIE, k.slice(2)) : nomeUso(uso(p))) + "</span></div>" +
       '<div class="body"><span class="grp"><b>' + esc(p.id) + "</b>" + (zona(p) ? "zona " + esc(zona(p)) : "") + "</span>" +
       '<span class="nm">' + esc(titolo(p)) + "</span>" +
       '<p class="vd">' + esc(descrLocali(p)) + (tipo ? " · " + esc(nomeUso(uso(p)).toLowerCase()) : "") + "</p>" +
@@ -601,7 +632,7 @@
   }
   function apriPv(id, avvicina) {
     var p = perId[id].properties;
-    if (stretto()) { setPanel(false); var lg = $("#legenda"); if (lg) lg.open = false; }
+    if (stretto()) setPanel(false); // la legenda resta sempre aperta (19/12/2026)
     pvBox.innerHTML = pvHtml(p); pvBox.hidden = false;
     document.body.classList.add("pv-on");
     centraPv(perId[id].geometry.coordinates, avvicina);
@@ -652,8 +683,8 @@
   function disegnaFiltri() { // i filtri seguono l'interruttore: gli usi o i tipi di locale, con quanti sono
     if (modo === "tipo") {
       var ct = {};
-      edifici.forEach(function (f) { var t = tipoPrevalente(f.properties); ct[t] = (ct[t] || 0) + 1; });
-      chips("#filtri-chips", [["", "Tutti", null]].concat(TIPI.filter(function (t) { return ct[t[0]]; }).map(function (t) { return [t[0], t[1], ct[t[0]], coloreTipo(t[0])]; })),
+      edifici.forEach(function (f) { var t = famigliaPrevalente(f.properties); ct[t] = (ct[t] || 0) + 1; });
+      chips("#filtri-chips", [["", "Tutti", null]].concat(FAMIGLIE.filter(function (t) { return ct[t[0]]; }).map(function (t) { return [t[0], t[1], ct[t[0]], coloreTipo(t[0])]; })),
         filtroT, function (v) { filtroT = v; applicaFiltri(); });
     } else {
       chips("#filtri-chips", [["", "Tutti", null]].concat(USI.map(function (u) { return [u[0], u[1], contaUso(u[0]), u[2]]; })),
@@ -669,9 +700,9 @@
     if (selezionato && pvBox && !pvBox.hidden) pvBox.innerHTML = pvHtml(perId[selezionato].properties);
     if (edifici.length) applicaFiltri();
   }
-  function chiaviTutte() { return USI.map(function (u) { return "u-" + u[0]; }).concat(TIPI.map(function (t) { return "t-" + t[0]; })); }
+  function chiaviTutte() { return USI.map(function (u) { return "u-" + u[0]; }).concat(FAMIGLIE.map(function (t) { return "t-" + t[0]; })); }
   function immagineGruppo() { // il gruppo prende il colore della chiave più frequente (a parità vince la prima nell'ordine)
-    var ks = modo === "tipo" ? TIPI.map(function (t) { return "t-" + t[0]; }) : USI.map(function (u) { return "u-" + u[0]; });
+    var ks = modo === "tipo" ? FAMIGLIE.map(function (t) { return "t-" + t[0]; }) : USI.map(function (u) { return "u-" + u[0]; });
     var prev = ["case"];
     ks.slice(0, -1).forEach(function (k) {
       prev.push(["all"].concat(ks.filter(function (v) { return v !== k; }).map(function (v) { return [">=", ["get", "n_" + k], ["get", "n_" + v]]; })), k);
@@ -683,16 +714,15 @@
     var voci;
     if (modo === "tipo") {
       var ct = {};
-      edifici.forEach(function (f) { var t = tipoPrevalente(f.properties); ct[t] = (ct[t] || 0) + 1; });
-      voci = TIPI.filter(function (t) { return ct[t[0]]; }).map(function (t) { return [simbolo("", 15, true, coloreTipo(t[0])), t[1], ct[t[0]]]; });
+      edifici.forEach(function (f) { var t = famigliaPrevalente(f.properties); ct[t] = (ct[t] || 0) + 1; });
+      voci = FAMIGLIE.filter(function (t) { return ct[t[0]]; }).map(function (t) { return [simbolo("", 15, true, coloreTipo(t[0])), t[1], ct[t[0]]]; });
       $("#lg-t").textContent = "Tipo di locale (il più presente)";
     } else {
       voci = USI.map(function (u) { return [simbolo(u[0], 15, true), u[1], contaUso(u[0])]; });
       $("#lg-t").textContent = "Uso conosciuto";
     }
     $("#lg-voci").innerHTML = voci.map(function (v) { return "<li>" + v[0] + "<span>" + esc(v[1]) + '</span><span class="n">' + v[2] + "</span></li>"; }).join("");
-    $("#lg-x").innerHTML = '<p class="lg-x">' + simbolo("non_noto", 15, true, C.ink2) + "<span>pieno: in uso o già verificato</span></p>" +
-      '<p class="lg-x">' + simbolo("non_noto", 15, false, C.ink2) + "<span>spento: da verificare con il sopralluogo</span></p>";
+    $("#lg-x").innerHTML = "";
   }
   function applicaFiltri() {
     var vis = edifici.filter(function (f) { return visibile(f.properties); });
@@ -734,21 +764,18 @@
     var l = $("#lista"); if (l) l.scrollTop = 0;
   }
 
-  function contaUso(u) { return edifici.filter(function (f) { return uso(f.properties) === u; }).length; }
+  function contaUso(u) { return edifici.filter(function (f) { return gruppo3(uso(f.properties)) === u; }).length; }
   function disegnaLegenda() {
     if ($("#legenda") && !$("#lg-voci")) $("#legenda").innerHTML = USI.map(function (u) { return "<div>" + simbolo(u[0], 15, true) + "<span>" + esc(u[1]) + " · " + contaUso(u[0]) + "</span></div>"; }).join("") +
-      '<p class="nota">Pieno: in uso o già verificato. Spento: da verificare con il sopralluogo.</p>';
+      '';
     $("#legenda-metodo").innerHTML = USI.map(function (u) {
       return "<li>" + simbolo(u[0], 20, true) + "<span><b>" + esc(u[1]) + "</b> (" + contaUso(u[0]) + "): " + esc(u[3]) + "</span></li>";
-    }).join("") + "<li>" + simbolo("non_noto", 20, true, C.ink2) + "<span>Quadratino <b>pieno</b>: edifici in uso o già verificati (" +
-      edifici.filter(function (f) { return pieno(f.properties); }).length + "). Verifichiamo andando sul posto oppure, quando c'è, con una fonte ufficiale affidabile.</span></li>" +
-      "<li>" + simbolo("non_noto", 20, false, C.ink2) + "<span>Quadratino <b>spento</b>: edifici ancora da verificare con il sopralluogo (" +
-      edifici.filter(function (f) { return !pieno(f.properties); }).length + ").</span></li>";
+    }).join("");
   }
   /* ---------- notizie in primo piano (dati/notizie.json): fascia a scorrimento ---------- */
   function riempi(t) { // {chiave} = meta.numeri, {uso:chiave} = edifici con quell'uso
     return String(t || "").replace(/\{(uso:)?([a-z_]+)\}/g, function (m, u, k) {
-      var v = u ? contaUso(k) : (meta.numeri || {})[k]; return v == null ? m : numIt(v);
+      var v = u ? edifici.filter(function (f) { return uso(f.properties) === k; }).length : (meta.numeri || {})[k]; return v == null ? m : numIt(v);
     });
   }
   function disegnaNotizie() {
@@ -806,13 +833,35 @@
         (s || f.properties.data_sopralluogo ? C.acc : C.bg) + '" stroke="' + C.acc + '" stroke-width="2.5"' + (s ? "" : ' opacity=".8"') + "/>";
     }).join("");
     $("#quadri").innerHTML = edifici.map(function (f) {
-      var p = f.properties; return "<i" + (p.data_sopralluogo ? ' class="v"' : p.online ? ' class="c"' : "") + "></i>";
+      var p = f.properties; return "<i" + (verificato(p) ? ' class="v"' : p.online ? ' class="c"' : "") + "></i>";
     }).join("");
-    var n = (meta.numeri || {}).per_tipo || {};
-    $("#tipi").innerHTML = TIPI.filter(function (t) { return n[t[0]]; }).map(function (t) {
-      return '<a class="tipo" href="#mappa" data-tipo="' + t[0] + '"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
-        (ICO[t[0]] || ICO.altro) + '</svg></span><span><b>' + esc(t[1]) + '</b><span class="sub">locali</span></span><span class="num">' + numIt(n[t[0]]) + "</span></a>";
+    // tipi: le stesse quattro famiglie della mappa, contate per edificio (19/12/2026)
+    var n = {}, icoF = { negozi: "negozi", servizi: "uffici", magazzini: "magazzini", altro: "altro" }, subF = {};
+    edifici.forEach(function (f) { var k = famigliaPrevalente(f.properties); n[k] = (n[k] || 0) + 1; });
+    FAMIGLIE.forEach(function (f) { subF[f[0]] = f[3].map(function (t) { return etichetta(TIPI, t).toLowerCase(); }).join(", "); });
+    $("#tipi").innerHTML = FAMIGLIE.filter(function (t) { return n[t[0]]; }).map(function (t) {
+      return '<a class="tipo" href="#mappa" data-tipo="' + t[0] + '"><span class="ic" style="color:' + t[2] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+        (ICO[icoF[t[0]]] || ICO.altro) + '</svg></span><span><b>' + esc(t[1]) + '</b><span class="sub">' + esc(subF[t[0]]) + '</span></span><span class="num">' + numIt(n[t[0]]) + "</span></a>";
     }).join("");
+    // le ultime schede: prima quelle con la notizia in cima, poi le ultime verificate (19/12/2026)
+    var ult = edifici.map(function (f) { return f.properties; }).filter(function (p) { return p.data_sopralluogo; }).sort(function (x, y) {
+      var nx = x.scheda && x.scheda.notizia ? 1 : 0, ny = y.scheda && y.scheda.notizia ? 1 : 0;
+      return ny - nx || (y.data_sopralluogo > x.data_sopralluogo ? 1 : y.data_sopralluogo < x.data_sopralluogo ? -1 : 0);
+    }).slice(0, 3);
+    if ($("#ultime")) $("#ultime").innerHTML = ult.map(function (p) {
+      var f = (p.foto || [])[0], u = uso(p);
+      return '<a class="ultima" href="#edificio-' + esc(p.id) + '">' + (f ? '<img src="' + esc(srcFotoScheda(f)) + '" alt="">' : "") +
+        '<span class="occ">' + esc(titolo(p)) + '</span><b>' + esc(p.scheda && p.scheda.notizia ? p.scheda.notizia : nomeUso(u)) + '</b>' +
+        '<span class="meta"><i style="background:' + coloreUso(u) + '"></i>' + esc(nomeUso(u)) + " · verificato il " + esc(dataIt(p.data_sopralluogo)) + "</span></a>";
+    }).join("");
+    // quartieri: dove siamo stati, con quanti edifici visti (19/12/2026)
+    var qz = {}, qv = {};
+    edifici.forEach(function (f) { var q = f.properties.quartiere || ""; qz[q] = (qz[q] || 0) + 1; if (verificato(f.properties)) qv[q] = (qv[q] || 0) + 1; });
+    var QUART = [["Città vecchia", "13 e 19/12/2026"], ["Paolo VI", "dicembre 2026"], ["Tamburi", "novembre 2026"]];
+    if ($("#quartieri")) $("#quartieri").innerHTML = QUART.filter(function (q) { return qz[q[0]]; }).map(function (q) {
+      return '<a class="grande pieno" href="#mappa" data-zona="' + esc(q[0]) + '"><div class="n">' + (qv[q[0]] || 0) + '<small> su ' + qz[q[0]] + '</small></div><div><b>' + esc(q[0]) + "</b><br><span>edifici verificati · sopralluoghi " + esc(q[1]) + "</span></div></a>";
+    }).join("") + '<a class="grande contorno" href="#mappa"><div class="n">' + numIt(edifici.filter(function (f) { return !QUART.some(function (q) { return q[0] === f.properties.quartiere; }); }).length) +
+      '</div><div><b>Il resto della città</b><br><span>Borgo, Salinella, Talsano e le altre zone: sopralluoghi da fare</span></div></a>';
     var ord = { alta: 0, media: 1, bassa: 2 };
     var seg = edifici.filter(function (f) { return segnalato(f.properties); }).sort(function (a, b) {
       var x = ord[a.properties.online.certezza], y = ord[b.properties.online.certezza]; return (x == null ? 3 : x) - (y == null ? 3 : y);
@@ -897,20 +946,12 @@
     galleriaFoto = foto.map(function (f) {
       return { src: srcFotoScheda(f), descrizione: f.descrizione || "", data: dataIt(f.data || p.data_sopralluogo), crediti: creditiFoto(f) };
     });
-    var MAX_MINI = 4, resto = foto.length - 1 - MAX_MINI;
-    var bottone = function (i, cls, extra) {
-      var g = galleriaFoto[i];
-      return '<button type="button" class="' + cls + '" data-foto="' + i + '" aria-label="Apri la foto ' + (i + 1) + " di " + foto.length +
-        (g.descrizione ? ": " + esc(g.descrizione) : "") + '"><img src="' + esc(g.src) + '" alt="" loading="' + (i ? "lazy" : "eager") + '">' + (extra || "") + "</button>";
-    };
-    var mini = "";
-    for (var k = 1; k < foto.length && k <= MAX_MINI; k++)
-      mini += bottone(k, "foto-mini", k === MAX_MINI && resto > 0 ? '<span class="foto-altre">+' + resto + "</span>" : "");
+    // galleria compatta (scelta C, 19/12/2026): una barra con la prima foto scurita; si tocca e si apre la galleria
     var tutte = foto.every(function (f) { return f.origine !== "online"; });
-    return '<div class="foto-gal">' + bottone(0, "foto-cop", '<span class="foto-conta">' + foto.length + " foto" +
-        (tutte && p.data_sopralluogo ? " · " + esc(dataIt(p.data_sopralluogo)) : "") + "</span>") +
-      (mini ? '<div class="foto-strip" style="--n:' + Math.min(foto.length - 1, MAX_MINI) + '">' + mini + "</div>" : "") +
-      '<p class="foto-nota">' + (tutte && p.data_sopralluogo ? "Foto del sopralluogo, dall'esterno. " : "") + "Tocca una foto per aprire la galleria.</p></div>";
+    var n = foto.length, cosa = tutte && p.data_sopralluogo ? (n === 1 ? "la foto del sopralluogo" : "le " + n + " foto del sopralluogo") : (n === 1 ? "la foto" : "le " + n + " foto");
+    return '<div class="foto-gal compatta"><button type="button" class="foto-bar" data-foto="0" aria-label="Guarda ' + esc(cosa) + '">' +
+      '<img src="' + esc(galleriaFoto[0].src) + '" alt="" loading="eager"><span>Guarda ' + esc(cosa) + " ›</span></button>" +
+      (tutte && p.data_sopralluogo ? '<p class="foto-nota">Dall\'esterno, ' + esc(dataIt(p.data_sopralluogo)) + ".</p>" : "") + "</div>";
   }
 
   /* ---------- scheda: una sola struttura per tutte (Antonio, 29/11 e 7/12/2026) ----------
@@ -947,11 +988,16 @@
     var v0 = via(p);
     h.push('<header class="sv-testa"><p class="meta-s"><b>' + esc(p.id) + "</b>" + (p.quartiere ? " · " + esc(p.quartiere) : zona(p) ? " · " + esc(zona(p)) : "") +
       (v0 ? " · " + esc(v0.charAt(0).toLowerCase() + v0.slice(1)) : "") + "</p>");
-    h.push('<h1 tabindex="-1">' + esc(titolo(p)) + "</h1>");
+    // «La notizia in cima» (Antonio, 19/12/2026): se c'è scheda.notizia il titolo è il fatto, il nome dell'edificio va sopra, piccolo
+    if (sc.notizia) h.push('<p class="sv-occhiello">' + esc(titolo(p)) + '</p><h1 tabindex="-1" class="sv-notizia">' + esc(sc.notizia) + "</h1>");
+    else h.push('<h1 tabindex="-1">' + esc(titolo(p)) + "</h1>");
     var chip = '<span class="chip-s" style="color:' + (daVedere ? C.ink2 : coloreUso(u)) + '">' + simbolo(u, 14, !daVedere && !capire, daVedere ? C.ink3 : null) + esc(etich) + "</span>";
     if (dataVer && !daVedere) chip += '<span class="chip-s">verificato il ' + esc(dataIt(dataVer)) + "</span>";
     else if (daVedere && u !== "non_noto") chip += '<span class="chip-s" style="color:' + coloreUso(u) + '">' + simbolo(u, 14, false) + "secondo le fonti: " + esc(nomeUso(u).toLowerCase()) + "</span>";
     h.push('<p class="sv-chip">' + chip + "</p>");
+    if (sc.numeri && sc.numeri.length) h.push('<div class="sv-numeri">' + sc.numeri.map(function (n) {
+      return '<div><b>' + esc(n[0]) + "</b><span>" + esc(n[1]) + "</span></div>";
+    }).join("") + "</div>");
     var rischio = chiuso || (daVedere && (u === "chiuso" || u === "rudere"));
     if (rischio) h.push('<p class="sv-pericolo"><strong>Non entrare.</strong> ' + (chiuso ? "Edificio " + esc(etich.toLowerCase()) : "Secondo le fonti è " + esc(u === "rudere" ? "un rudere" : "chiuso")) +
       ": può essere pericoloso. Questa scheda serve a conoscerlo, non a visitarlo.</p>");
@@ -989,6 +1035,7 @@
       // «Quando torniamo» (scheda.torna) resta solo nei nostri appunti, non sul sito (Antonio, 7/12/2026)
     }
 
+    var posDomande = h.length; // con la notizia, «Cosa chiediamo al Comune» va qui
     // cosa abbiamo visto
     if (sc.visto && sc.visto.length) h.push(sezione(x + "visto", "Cosa abbiamo visto",
       '<p class="sv-sotto">Sopralluogo del ' + esc(dataIt(p.data_sopralluogo)) + ", dall'esterno, dalla strada.</p>" +
@@ -1026,7 +1073,7 @@
 
     // domande al Comune
     var dom = sc.domande || [];
-    if (dom.length) h.push(sezione(x + "comune", chiuso || capire ? "Cosa chiediamo al Comune" : "Da sapere",
+    if (dom.length) h.splice(sc.notizia ? posDomande : h.length, 0, sezione(x + "comune", chiuso || capire ? "Cosa chiediamo al Comune" : "Da sapere",
       '<p class="sv-sotto">' + (chiuso || capire ? "" : "L'edificio è del Comune. " + (dom.length === 1 ? "Resta una domanda. " : "Restano " + dom.length + " domande. ")) + (dom.some(function (d) { return d.stato === "inviata"; }) ? (dom.length === 1 ? "L'abbiamo mandata" : "Le abbiamo mandate") + " al Comune con una richiesta di accesso civico: ha 30 giorni per rispondere. Quando arriva la risposta la scriviamo qui.</p>" : "Le domande vanno al Comune con una richiesta di accesso civico; quando arriva la risposta la scriviamo qui.</p>") +
       '<ol class="sv-domande">' + dom.map(function (d) {
         var st2 = d.stato || "da_inviare";
@@ -1041,8 +1088,8 @@
         '<a class="bottone" ' + linkScrivici(p.id) + ">Racconta</a>" + '<p class="nota">Ci arriva il codice ' + esc(p.id) + ". I racconti servono a ricostruire la storia dell'edificio e non vengono pubblicati.</p>") + "</div>"));
 
     // costi (solo schede chiuse)
-    if (chiuso) {
-      var sm = p.stima || {};
+    var sm = p.stima || {};
+    if (chiuso && sm.min_eur != null && sm.max_eur != null) { // senza stima la sezione non c'è (Antonio, 19/12/2026)
       h.push(sezione(x + "costi", "Quanto costerebbe riaprirlo", sm.min_eur != null && sm.max_eur != null ?
         '<p class="forchetta">Tra ' + esc(numIt(sm.min_eur)) + " € e " + esc(numIt(sm.max_eur)) + " €</p>" +
         (sm.voci ? '<div class="sv-riq"><table class="sv-tab">' + sm.voci.map(function (v) { return "<tr><td>" + esc(v[0]) + "</td><td>" + esc(v[1]) + "</td></tr>"; }).join("") + "</table></div>" : "") +
@@ -1333,7 +1380,7 @@
       var q = [];
       if (t.getAttribute("data-tipo")) q.push("tipo=" + encodeURIComponent(t.getAttribute("data-tipo")));
       if (t.getAttribute("data-online")) q.push("uso=" + encodeURIComponent(t.getAttribute("data-online")));
-      if (t.hasAttribute("data-zona")) q.push("q=tamburi");
+      if (t.hasAttribute("data-zona")) q.push("q=" + encodeURIComponent(t.getAttribute("data-zona").toLowerCase()));
       location.hash = "#mappa" + (q.length ? "?" + q.join("&") : "");
       return;
     }
@@ -1394,7 +1441,7 @@
     var c = $("#cerca");
     c.addEventListener("input", function () { testo = c.value.trim(); applicaFiltri(); });
     // computer: legenda sempre aperta; telefono: chiusa, si apre col tocco
-    var pc = window.matchMedia("(min-width: 861px)"), apriLg = function () { if (pc.matches) $("#legenda").open = true; };
+    var pc = window.matchMedia("(min-width: 861px)"), apriLg = function () { $("#legenda").open = true; };
     if (pc.addEventListener) pc.addEventListener("change", apriLg); apriLg();
     // anteprima del punto
     pvBox = $("#pv");

@@ -72,7 +72,7 @@
       "categoria_descrizione": "Abitazioni di tipo civile"
     }
   ],
-  "nome": "",
+  "nome": "Palazzo Carducci Artenisio",
   "indirizzo": "",
   "lat": 40.4765519,
   "lon": 17.2276944,
@@ -88,11 +88,24 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "quartiere": "Città vecchia",
+  "stato": "chiuso",
+  "data_sopralluogo": "2026-12-19",
   "autori": [],
-  "foto": [],
+  "foto": [
+    {
+      "file": "img/sop-319-1547-1.jpg",
+      "descrizione": "Il portone, dietro la recinzione del cantiere",
+      "data": "2026-12-19",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-319-1547-2.jpg",
+      "descrizione": "Il cartello del cantiere: «Recupero del Palazzo Carducci da destinare ad attività culturali in città vecchia»",
+      "data": "2026-12-19",
+      "origine": "sopralluogo"
+    }
+  ],
   "storia": [],
   "stima": {
     "livello": null,
@@ -128,5 +141,53 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-19",
+  "uso_verificato": "chiuso",
+  "scheda": {
+    "tipo": "chiuso",
+    "in_breve": [
+      "Il palazzo è del Comune ed è in cantiere: «Recupero del Palazzo Carducci da destinare ad attività culturali in città vecchia» (dal cartello).",
+      "Contratto da 4.494.960,64 €, Fondo Sviluppo e Coesione 2014-2020; lavori iniziati il 3/5/2024, durata 900 giorni.",
+      "Il 19/12 il cantiere era chiuso, con ponteggi e recinzione."
+    ],
+    "visto": [
+      [
+        "Aperto?",
+        "No: cantiere recintato."
+      ],
+      [
+        "Scritte",
+        "Cartello del Comune di Taranto (Coordinamento opere Giochi del Mediterraneo): CUP E52C18000050001, contratto rep. 9591 del 18/10/2022, 4.494.960,64 € (ribasso 20,17%), inizio lavori 03/05/2024, 900 giorni, delibera CIPE n. 10/2018."
+      ],
+      [
+        "Da capire",
+        "Con 900 giorni dal 3/5/2024, la fine prevista sarebbe a ottobre 2026: il cantiere però è ancora aperto."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "A che punto sono i lavori di Palazzo Carducci (CUP E52C18000050001) e quando finiranno?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Il negozio del Comune nel palazzo (C/1) a chi andrà?",
+        "stato": "da_inviare"
+      }
+    ],
+    "notizia": "Secondo il cartello i lavori finivano a ottobre 2026: il 19/12 il cantiere era ancora aperto",
+    "numeri": [
+      [
+        "4,49 mln €",
+        "il contratto dei lavori (2022)"
+      ],
+      [
+        "900 giorni",
+        "la durata, dal 3/5/2024"
+      ],
+      [
+        "ott. 2026",
+        "la fine che ne risulta"
+      ]
+    ]
+  }
 }

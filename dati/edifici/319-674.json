@@ -12,7 +12,7 @@
       "categoria_descrizione": "Negozi e botteghe"
     }
   ],
-  "nome": "",
+  "nome": "Via Cava, porta per porta",
   "indirizzo": "",
   "lat": 40.4775711,
   "lon": 17.2285012,
@@ -28,11 +28,36 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "quartiere": "Città vecchia",
+  "stato": "chiuso",
+  "data_sopralluogo": "2026-12-13",
   "autori": [],
-  "foto": [],
+  "foto": [
+    {
+      "file": "img/sop-319-674-1.jpg",
+      "descrizione": "L'ipogeo «il frantoio» (civico 99), chiuso, con il cartello del cantiere",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-319-674-2.jpg",
+      "descrizione": "Il cartello del cantiere degli ipogei di via Cava",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-319-674-3.jpg",
+      "descrizione": "Il civico 81, uno dei 12 locali del bando",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-319-674-4.jpg",
+      "descrizione": "Il laboratorio del legno al 94, chiuso di domenica",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    }
+  ],
   "storia": [],
   "stima": {
     "livello": null,
@@ -68,5 +93,42 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-19",
+  "uso_verificato": "chiuso",
+  "scheda": {
+    "tipo": "chiuso",
+    "in_breve": [
+      "Il Comune vuole dare in affitto 58 locali di via Cava (piano delle valorizzazioni 2026-2028, canoni da 11 a 360 € al mese); 12 li ha scelti per un bando (delibera di Giunta n. 79 del 19/3/2026).",
+      "Il 13 e il 19/12 abbiamo guardato 54 porte su 57: nessuna con un'attività aperta. Quasi tutte chiuse con lucchetto, tre murate; alcune sembrano ingressi di abitazioni.",
+      "Nella via è aperto il cantiere degli ipogei: 1,46 milioni di euro, lavori consegnati il 22/04/2026 per 365 giorni (dal cartello)."
+    ],
+    "visto": [
+      [
+        "Aperto?",
+        "Nessuna porta con un'attività aperta (13 e 19/12). Il laboratorio del legno al 92-94 di domenica era chiuso."
+      ],
+      [
+        "Com'è messa",
+        "Portoni di legno e di lamiera con lucchetti, graffiti, necrologi; murati il 52, il 57 e il 96. Al civico 89 un puntello di ferro regge un telo sopra la porta."
+      ],
+      [
+        "Scritte",
+        "Cartello del cantiere: restauro degli ipogei comunali di via Cava, CUP E55C15000100001, 1.461.159,05 €, consegna lavori 22/04/2026, 365 giorni (da verificare su OpenCUP)."
+      ],
+      [
+        "Da fare",
+        "Mancano 3 porte: 70/72, 92/94, 98."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "A che punto è il bando per i 12 locali di via Cava (delibera di Giunta n. 79/2026)?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "I lavori degli ipogei di via Cava (CUP E55C15000100001) finiranno entro aprile 2027?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }

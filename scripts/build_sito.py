@@ -294,6 +294,7 @@ def main():
         "con_via": sum(1 for f in feats if f["properties"].get("via_vicina")),
         "verificati": sum(1 for f in feats if f["properties"].get("data_sopralluogo")),
         "verificati_fonte": sum(1 for f in feats if f["properties"].get("verifica") and not f["properties"].get("data_sopralluogo")),
+        "verificati_tutti": sum(1 for f in feats if f["properties"].get("data_sopralluogo") or f["properties"].get("verifica")),  # sul posto o con fonte ufficiale (19/12/2026)
         "per_tipo": {k: per_tipo.get(k, 0) for k, _ in tipi.TIPI},
         "cercati_online": sum(1 for f in feats if f["properties"].get("online")),
         "tamburi": sum(1 for f in feats if f["properties"].get("quartiere") == "Tamburi"),

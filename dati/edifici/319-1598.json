@@ -28,9 +28,9 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "quartiere": "Città vecchia",
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-12-19",
   "autori": [],
   "foto": [
     {
@@ -41,6 +41,24 @@
       "licenza": "CC BY-SA 4.0",
       "pagina": "https://commons.wikimedia.org/wiki/File:Museo-palazzo-pantaleo.jpg",
       "origine": "online"
+    },
+    {
+      "file": "img/sop-319-1598-2.jpg",
+      "descrizione": "Il portale di Palazzo Pantaleo",
+      "data": "2026-12-19",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-319-1598-3.jpg",
+      "descrizione": "Le targhe: «Museo della città di Taranto» (POR Puglia 2000-2006) e Istituto per la storia e l'archeologia della Magna Grecia",
+      "data": "2026-12-19",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-319-1598-4.jpg",
+      "descrizione": "Il pannello sulla storia del palazzo (1770)",
+      "data": "2026-12-19",
+      "origine": "sopralluogo"
     }
   ],
   "storia": [],
@@ -78,5 +96,20 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-24"
+  "ultima_modifica": "2026-12-19",
+  "uso_verificato": "in_uso",
+  "scheda": {
+    "tipo": "in_uso",
+    "chi_ce": "Il museo etnografico del Comune nel palazzo del Settecento. Il 19/12 l'ingresso laterale era aperto.",
+    "visto": [
+      [
+        "Aperto?",
+        "Sì: ingresso laterale aperto (sabato 19/12, verso mezzogiorno)."
+      ],
+      [
+        "Scritte",
+        "Targhe: «Palazzo Pantaleo – Museo della città di Taranto», progetto cofinanziato dall'Unione Europea (POR Puglia 2000/2006, misura 5.1); «Istituto per la storia e l'archeologia della Magna Grecia». Pannello: palazzo commissionato nel 1770 dal barone di Palagiano Francesco Maria Pantaleo."
+      ]
+    ]
+  }
 }

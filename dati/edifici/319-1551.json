@@ -58,9 +58,9 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "quartiere": "Città vecchia",
+  "stato": "chiuso",
+  "data_sopralluogo": "2026-12-19",
   "autori": [],
   "foto": [],
   "storia": [],
@@ -98,5 +98,22 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-19",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "Un negozio del Comune (C/1)."
+    ],
+    "non_sappiamo": [
+      "Com'è e se è usato."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Cercare un altro accesso.",
+      "perche": "Il 19/12 un cancello chiuso bloccava la strada."
+    },
+    "visto": [],
+    "domande": []
+  }
 }

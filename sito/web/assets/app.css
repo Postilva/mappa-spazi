@@ -350,7 +350,7 @@ td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .usi-righe a { display: flex; gap: 10px; align-items: flex-start; text-decoration: none; padding: 8px; border-radius: 10px; }
 .usi-righe a:hover { background: var(--surface-2); color: var(--ink); }
 .usi-righe i { width: 12px; height: 12px; border-radius: 3px; flex: none; margin-top: 7px; }
-.usi-righe b { font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; min-width: 2.2ch; }
+.usi-righe b { font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; min-width: 3.2ch; }
 .usi-righe span { display: flex; flex-direction: column; font-weight: 500; }
 .usi-righe small { color: var(--ink-3); font-weight: 400; font-size: 13px; }
 .legenda-testo li { margin-bottom: 6px; }
@@ -632,5 +632,41 @@ body.panel-off .mapwrap .maplibregl-ctrl-bottom-right { margin-bottom: calc(72px
 .scheda-v .sez { background: none; border: 0; padding: 0; box-shadow: none; border-radius: 0; }
 .scheda-v .sez > h2 { font: 600 1.25rem/1.3 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--ink); margin: 0 0 4px; }
 .sv-cat td, .sv-tab td { text-align: left; }
+
+/* «La notizia in cima» (19/12/2026) */
+.sv-occhiello { margin: 0; font: 600 .8rem/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.sv-testa h1.sv-notizia { font-size: clamp(1.45rem, 4.6vw, 2.2rem); line-height: 1.18; text-wrap: balance; }
+.sv-numeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 4px 0 0; }
+.sv-numeri div { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; display: grid; gap: 4px; }
+.sv-numeri b { font: 700 1.25rem/1.1 var(--f-mono); color: var(--acc); }
+.sv-numeri span { font-size: .82rem; line-height: 1.3; color: var(--ink-2); }
+.foto-gal.compatta { margin: 14px 0; }
+.foto-bar { width: 100%; height: 56px; border-radius: 28px !important; cursor: pointer !important; }
+.foto-bar img { position: absolute; inset: 0; filter: brightness(.42); }
+.foto-bar span { position: relative; display: flex; height: 100%; align-items: center; justify-content: center; font: 600 .95rem/1 var(--f-mono); color: #fff; }
+.foto-bar:hover img { transform: none !important; filter: brightness(.55); }
+.foto-gal.compatta .foto-nota { margin: 6px 0 0; text-align: center; }
+
+/* legenda in una riga, sempre visibile (19/12/2026) */
+.legend-map summary, .lg-t { display: none !important; }
+.legend-map .lg-in { width: auto !important; padding: 8px 12px !important; }
+.lg-voci { display: flex !important; flex-wrap: wrap; gap: 4px 14px !important; }
+.lg-voci .n { margin-left: 4px !important; padding-left: 0 !important; }
+#lg-x:empty { display: none !important; }
+.quartiere .n small { font-size: .45em; opacity: .7; margin-left: 2px; }
+
+/* le ultime schede e «Conosci uno di questi edifici?» (19/12/2026) */
+.ultime { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.ultima { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; text-decoration: none; color: var(--ink); padding-bottom: 14px; }
+.ultima:hover { border-color: var(--ink-3); }
+.ultima img { width: 100%; height: 140px; object-fit: cover; filter: brightness(.8); }
+.ultima .occ, .ultima b, .ultima .meta { padding: 0 14px; }
+.ultima .occ { margin-top: 8px; font: 600 .72rem/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.ultima b { font-size: 1.05rem; line-height: 1.3; }
+.ultima .meta { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--ink-3); margin-top: auto; padding-top: 6px; }
+.ultima .meta i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.racconta { margin-top: 18px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--acc-soft); border-radius: var(--r); padding: 18px; }
+.racconta b { font-size: 1.1rem; }
+.racconta p { margin: 4px 0 0; color: var(--ink-2); max-width: 52ch; }
 
 :root { --foto-apertura: url(../img/apertura.jpg); }

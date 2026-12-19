@@ -46,9 +46,9 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "quartiere": "Città vecchia",
+  "stato": "chiuso",
+  "data_sopralluogo": "2026-12-19",
   "autori": [],
   "foto": [],
   "storia": [],
@@ -86,5 +86,23 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-19",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "Tre negozi del Comune (C/1) in via San Martino.",
+      "La foto dell'angolo è nella scheda della particella 762."
+    ],
+    "non_sappiamo": [
+      "Quali porte sono quelle del Comune."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Abbinare le porte alla particella.",
+      "perche": "Il 19/12 non era chiaro."
+    },
+    "visto": [],
+    "domande": []
+  }
 }

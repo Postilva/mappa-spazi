@@ -28,9 +28,9 @@
     "fonte": "OpenStreetMap",
     "verificata": false
   },
-  "quartiere": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "quartiere": "Città vecchia",
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-12-13",
   "autori": [],
   "foto": [],
   "storia": [],
@@ -68,5 +68,27 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-19",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "Un magazzino del Comune (C/2), accanto al locale della tappa 14."
+    ],
+    "non_sappiamo": [
+      "Chi lo usa."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Abbinare i due edifici di via Pentite alle particelle.",
+      "perche": "Non è chiaro quale sia quale."
+    },
+    "visto": [
+      [
+        "Riferito",
+        "Sarebbe affidato a una fondazione e aperto ogni tanto. Riferito sul posto da chi abita o lavora lì: da verificare sugli atti del Comune."
+      ]
+    ],
+    "domande": []
+  }
 }
