@@ -695,11 +695,11 @@ body.panel-off .mapwrap .maplibregl-ctrl-bottom-right { margin-bottom: calc(72px
 .pt-note li { margin: 6px 0; color: var(--ink-2); }
 .pt-note b { color: var(--ink); }
 /* via Cava: schema della via (19/12/2026): disegno, fascia curva e porte come pallini */
-.via-schema { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 4px 0 6px; scrollbar-width: thin; position: relative; width: min(1180px, 100vw - 24px); left: 50%; transform: translateX(-50%); }
+.via-schema { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 4px 0 6px; scrollbar-width: thin; width: min(1180px, 100vw - 24px); margin-left: calc((100% - min(1180px, 100vw - 24px)) / 2); } /* più largo della colonna, senza transform: su iPhone un elemento trasformato passava sopra la barra in alto */
 .via-schema svg { display: block; width: 100%; min-width: 860px; height: auto; }
 .via-schema .vs-vert { display: none; }
 @media (max-width: 700px) {
-  .via-schema { width: auto; left: 0; transform: none; overflow: visible; }
+  .via-schema { width: auto; margin-left: 0; overflow: visible; }
   .via-schema .vs-oriz { display: none; }
   .via-schema .vs-vert { display: block; min-width: 0; width: 100%; max-width: 400px; margin: 0 auto; }
 }
