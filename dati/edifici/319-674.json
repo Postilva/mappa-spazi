@@ -142,6 +142,12 @@
       "origine": "sopralluogo"
     },
     {
+      "file": "img/cava-50-1.jpg",
+      "descrizione": "Via Cava 50 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
       "file": "img/cava-52-1.jpg",
       "descrizione": "Via Cava 52 · murata",
       "data": "2026-12-13",
@@ -286,8 +292,32 @@
       "origine": "sopralluogo"
     },
     {
+      "file": "img/cava-90-1.jpg",
+      "descrizione": "Via Cava 90 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-90-2.jpg",
+      "descrizione": "Via Cava 90 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
       "file": "img/cava-92-1.jpg",
       "descrizione": "Via Cava 92 · laboratorio del legno · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-93-1.jpg",
+      "descrizione": "Via Cava 93 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-93-2.jpg",
+      "descrizione": "Via Cava 93 · chiusa",
       "data": "2026-12-13",
       "origine": "sopralluogo"
     },
@@ -298,8 +328,20 @@
       "origine": "sopralluogo"
     },
     {
+      "file": "img/cava-95-1.jpg",
+      "descrizione": "Via Cava 95 · uno dei 12 del bando · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
       "file": "img/cava-96-1.jpg",
       "descrizione": "Via Cava 96 · murata",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-97-1.jpg",
+      "descrizione": "Via Cava 97 · chiusa",
       "data": "2026-12-13",
       "origine": "sopralluogo"
     },
@@ -312,12 +354,6 @@
     {
       "file": "img/cava-101-1.jpg",
       "descrizione": "Via Cava 101 · chiusa",
-      "data": "2026-12-13",
-      "origine": "sopralluogo"
-    },
-    {
-      "file": "img/cava-105-1.jpg",
-      "descrizione": "Via Cava 105 · chiusa",
       "data": "2026-12-13",
       "origine": "sopralluogo"
     },
@@ -631,10 +667,12 @@
       "bando": false,
       "laboratorio": false,
       "esito": "chiusa",
-      "nota": "",
+      "nota": "Portone di legno grigio, vecchio, con sbarra e lucchetto (19/12).",
       "mq": 24.0,
       "eur": 43.0,
-      "foto": []
+      "foto": [
+        18
+      ]
     },
     {
       "civ": "52",
@@ -645,7 +683,7 @@
       "mq": 14.0,
       "eur": 25.0,
       "foto": [
-        18
+        19
       ]
     },
     {
@@ -657,7 +695,7 @@
       "mq": 28.0,
       "eur": 50.0,
       "foto": [
-        19
+        20
       ]
     },
     {
@@ -669,8 +707,8 @@
       "mq": 43.0,
       "eur": 69.0,
       "foto": [
-        20,
-        21
+        21,
+        22
       ]
     },
     {
@@ -682,7 +720,7 @@
       "mq": 72.0,
       "eur": 130.0,
       "foto": [
-        22
+        23
       ]
     },
     {
@@ -704,7 +742,7 @@
       "mq": 121.0,
       "eur": 193.0,
       "foto": [
-        23
+        24
       ],
       "delibera": 3
     },
@@ -717,7 +755,7 @@
       "mq": 14.0,
       "eur": 25.0,
       "foto": [
-        24
+        25
       ],
       "delibera": 4
     },
@@ -730,7 +768,7 @@
       "mq": null,
       "eur": null,
       "foto": [
-        25
+        26
       ],
       "delibera": 8
     },
@@ -743,7 +781,7 @@
       "mq": 13.0,
       "eur": 23.4,
       "foto": [
-        26
+        27
       ]
     },
     {
@@ -765,7 +803,7 @@
       "mq": 16.0,
       "eur": 29.0,
       "foto": [
-        27
+        28
       ]
     },
     {
@@ -777,7 +815,7 @@
       "mq": 58.0,
       "eur": 92.0,
       "foto": [
-        28
+        29
       ]
     },
     {
@@ -789,7 +827,7 @@
       "mq": 16.0,
       "eur": 29.0,
       "foto": [
-        29
+        30
       ]
     },
     {
@@ -801,7 +839,7 @@
       "mq": 35.0,
       "eur": 63.0,
       "foto": [
-        30
+        31
       ]
     },
     {
@@ -813,7 +851,7 @@
       "mq": 13.0,
       "eur": 23.0,
       "foto": [
-        31
+        32
       ]
     },
     {
@@ -825,8 +863,8 @@
       "mq": 57.0,
       "eur": 91.0,
       "foto": [
-        32,
-        33
+        33,
+        34
       ],
       "delibera": 9
     },
@@ -839,7 +877,7 @@
       "mq": 30.0,
       "eur": 54.0,
       "foto": [
-        34
+        35
       ],
       "delibera": 5
     },
@@ -852,7 +890,7 @@
       "mq": 48.0,
       "eur": 77.0,
       "foto": [
-        35
+        36
       ],
       "delibera": 10
     },
@@ -865,7 +903,7 @@
       "mq": null,
       "eur": null,
       "foto": [
-        36
+        37
       ],
       "delibera": 12
     },
@@ -878,7 +916,7 @@
       "mq": 15.0,
       "eur": 24.0,
       "foto": [
-        37
+        38
       ]
     },
     {
@@ -890,7 +928,7 @@
       "mq": 27.0,
       "eur": 49.0,
       "foto": [
-        38
+        39
       ]
     },
     {
@@ -902,7 +940,7 @@
       "mq": 30.0,
       "eur": 54.0,
       "foto": [
-        39
+        40
       ],
       "delibera": 6
     },
@@ -915,8 +953,8 @@
       "mq": 66.0,
       "eur": 112.0,
       "foto": [
-        40,
-        41
+        41,
+        42
       ],
       "delibera": 11
     },
@@ -925,10 +963,13 @@
       "bando": false,
       "laboratorio": false,
       "esito": "chiusa",
-      "nota": "",
+      "nota": "Ipogeo «passo di ronda»: portone di lamiera chiuso con lucchetto e il cartello del cantiere (19/12).",
       "mq": 146.0,
       "eur": 236.0,
-      "foto": []
+      "foto": [
+        43,
+        44
+      ]
     },
     {
       "civ": "92",
@@ -939,7 +980,7 @@
       "mq": 15.0,
       "eur": 27.0,
       "foto": [
-        42
+        45
       ]
     },
     {
@@ -957,10 +998,13 @@
       "bando": false,
       "laboratorio": false,
       "esito": "chiusa",
-      "nota": "",
+      "nota": "Ipogeo «il frantoio», porta di lamiera chiusa con il cartello del cantiere (19/12). Il 13/12 la stessa porta era stata segnata come 99: quale sia il civico giusto è da verificare.",
       "mq": 149.0,
       "eur": 238.0,
-      "foto": []
+      "foto": [
+        46,
+        47
+      ]
     },
     {
       "civ": "94",
@@ -971,7 +1015,7 @@
       "mq": 28.0,
       "eur": 50.0,
       "foto": [
-        43
+        48
       ]
     },
     {
@@ -979,10 +1023,12 @@
       "bando": true,
       "laboratorio": false,
       "esito": "chiusa",
-      "nota": "",
+      "nota": "Portone di legno bianco con lucchetto e un orologio giocattolo appeso (19/12). Il civico 95 si legge sul muro.",
       "mq": 15.0,
       "eur": 24.0,
-      "foto": [],
+      "foto": [
+        49
+      ],
       "delibera": 7
     },
     {
@@ -994,7 +1040,7 @@
       "mq": 20.0,
       "eur": 36.0,
       "foto": [
-        44
+        50
       ]
     },
     {
@@ -1002,10 +1048,12 @@
       "bando": false,
       "laboratorio": false,
       "esito": "chiusa",
-      "nota": "",
+      "nota": "Portone di legno bianco con lucchetto, una G rossa e una bruciatura vicino alla serratura (19/12).",
       "mq": 29.0,
       "eur": 46.0,
-      "foto": []
+      "foto": [
+        51
+      ]
     },
     {
       "civ": "98",
@@ -1022,11 +1070,11 @@
       "bando": false,
       "laboratorio": false,
       "esito": "chiusa",
-      "nota": "Ipogeo «il frantoio»: porta di lamiera chiusa, targa del Comune e cartello del cantiere.",
+      "nota": "Ipogeo «il frantoio», porta di lamiera chiusa (13/12). Il 19/12 la stessa porta è stata segnata come 93: quale sia il civico giusto è da verificare.",
       "mq": 160.0,
       "eur": 262.0,
       "foto": [
-        45
+        52
       ]
     },
     {
@@ -1034,11 +1082,11 @@
       "bando": false,
       "laboratorio": false,
       "esito": "chiusa",
-      "nota": "",
+      "nota": "Ingresso nuovo con cornice di pietra, porta a vetri con lucchetto, dentro vuoto (19/12).",
       "mq": 94.6,
       "eur": 142.0,
       "foto": [
-        46
+        53
       ]
     },
     {
@@ -1049,9 +1097,7 @@
       "nota": "",
       "mq": 30.0,
       "eur": 54.0,
-      "foto": [
-        47
-      ]
+      "foto": []
     },
     {
       "civ": "107",
@@ -1062,7 +1108,7 @@
       "mq": 85.0,
       "eur": 136.0,
       "foto": [
-        48
+        54
       ]
     },
     {
@@ -1074,7 +1120,7 @@
       "mq": 240.0,
       "eur": 360.0,
       "foto": [
-        49
+        55
       ],
       "delibera": 1
     },
@@ -1087,7 +1133,7 @@
       "mq": 31.0,
       "eur": 56.0,
       "foto": [
-        50
+        56
       ]
     },
     {
@@ -1099,7 +1145,7 @@
       "mq": 6.0,
       "eur": 11.0,
       "foto": [
-        51
+        57
       ]
     },
     {
@@ -1111,7 +1157,7 @@
       "mq": 42.0,
       "eur": 63.0,
       "foto": [
-        52
+        58
       ],
       "delibera": 2
     },
