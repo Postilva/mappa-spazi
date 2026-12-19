@@ -46,14 +46,308 @@
       "origine": "sopralluogo"
     },
     {
-      "file": "img/sop-319-674-3.jpg",
-      "descrizione": "Il civico 81, uno dei 12 locali del bando",
+      "file": "img/cava-3-1.jpg",
+      "descrizione": "Via Cava 3 · chiusa",
       "data": "2026-12-13",
       "origine": "sopralluogo"
     },
     {
-      "file": "img/sop-319-674-4.jpg",
-      "descrizione": "Il laboratorio del legno al 94, chiuso di domenica",
+      "file": "img/cava-3-2.jpg",
+      "descrizione": "Via Cava 3 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-20-1.jpg",
+      "descrizione": "Via Cava 20 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-22-1.jpg",
+      "descrizione": "Via Cava 22 · aperta",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-28-1.jpg",
+      "descrizione": "Via Cava 28 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-34-1.jpg",
+      "descrizione": "Via Cava 34 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-38-1.jpg",
+      "descrizione": "Via Cava 38 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-39-1.jpg",
+      "descrizione": "Via Cava 39 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-40-1.jpg",
+      "descrizione": "Via Cava 40 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-40-42-e-vico-spagnolo-2-1.jpg",
+      "descrizione": "Via Cava 40-42 e vico Spagnolo 2 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-41-1.jpg",
+      "descrizione": "Via Cava 41 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-42-1.jpg",
+      "descrizione": "Via Cava 42 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-44-1.jpg",
+      "descrizione": "Via Cava 44 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-44-50-1.jpg",
+      "descrizione": "Via Cava 44/50 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-44-50-2.jpg",
+      "descrizione": "Via Cava 44/50 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-45-1.jpg",
+      "descrizione": "Via Cava 45 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-52-1.jpg",
+      "descrizione": "Via Cava 52 · murata",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-53-55-1.jpg",
+      "descrizione": "Via Cava 53/55 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-57-1.jpg",
+      "descrizione": "Via Cava 57 · murata",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-57-2.jpg",
+      "descrizione": "Via Cava 57 · murata",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-58-1.jpg",
+      "descrizione": "Via Cava 58 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-66-1.jpg",
+      "descrizione": "Via Cava 66 · uno dei 12 del bando · aperta",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-67-1.jpg",
+      "descrizione": "Via Cava 67 · uno dei 12 del bando · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-69-71-1.jpg",
+      "descrizione": "Via Cava 69-71 · uno dei 12 del bando · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-70-1.jpg",
+      "descrizione": "Via Cava 70 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-72-1.jpg",
+      "descrizione": "Via Cava 72 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-74-76-1.jpg",
+      "descrizione": "Via Cava 74/76 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-76-1.jpg",
+      "descrizione": "Via Cava 76 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-78-1.jpg",
+      "descrizione": "Via Cava 78 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-79-1.jpg",
+      "descrizione": "Via Cava 79 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-80-82-1.jpg",
+      "descrizione": "Via Cava 80/82 · uno dei 12 del bando · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-80-82-2.jpg",
+      "descrizione": "Via Cava 80/82 · uno dei 12 del bando · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-81-1.jpg",
+      "descrizione": "Via Cava 81 · uno dei 12 del bando · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-82-84-1.jpg",
+      "descrizione": "Via Cava 82/84 · uno dei 12 del bando · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-83-1.jpg",
+      "descrizione": "Via Cava 83 · uno dei 12 del bando · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-84-88-1.jpg",
+      "descrizione": "Via Cava 84/88 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-86-1.jpg",
+      "descrizione": "Via Cava 86 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-87-1.jpg",
+      "descrizione": "Via Cava 87 · uno dei 12 del bando · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-89-91-1.jpg",
+      "descrizione": "Via Cava 89/91 · uno dei 12 del bando · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-89-91-2.jpg",
+      "descrizione": "Via Cava 89/91 · uno dei 12 del bando · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-92-1.jpg",
+      "descrizione": "Via Cava 92 · laboratorio del legno · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-94-1.jpg",
+      "descrizione": "Via Cava 94 · laboratorio del legno · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-96-1.jpg",
+      "descrizione": "Via Cava 96 · murata",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-99-1.jpg",
+      "descrizione": "Via Cava 99 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-101-1.jpg",
+      "descrizione": "Via Cava 101 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-105-1.jpg",
+      "descrizione": "Via Cava 105 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-107-1.jpg",
+      "descrizione": "Via Cava 107 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-112-e-114-1.jpg",
+      "descrizione": "Via Cava 112 e 114 · uno dei 12 del bando · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-116-1.jpg",
+      "descrizione": "Via Cava 116 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-118-1.jpg",
+      "descrizione": "Via Cava 118 · chiusa",
+      "data": "2026-12-13",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/cava-118-120-1.jpg",
+      "descrizione": "Via Cava 118-120 · uno dei 12 del bando · aperta",
       "data": "2026-12-13",
       "origine": "sopralluogo"
     }
@@ -98,14 +392,15 @@
   "scheda": {
     "tipo": "chiuso",
     "in_breve": [
-      "Il Comune vuole dare in affitto 58 locali di via Cava (piano delle valorizzazioni 2026-2028, canoni da 11 a 360 € al mese); 12 li ha scelti per un bando (delibera di Giunta n. 79 del 19/3/2026).",
-      "Il 13 e il 19/12 abbiamo guardato 54 porte su 57: nessuna con un'attività aperta. Quasi tutte chiuse con lucchetto, tre murate; alcune sembrano ingressi di abitazioni.",
+      "Il Comune vuole dare in affitto 58 locali di via Cava (piano delle valorizzazioni 2026-2028, canoni da 11 a 360 € al mese); 12 li ha scelti per un bando (delibera di Giunta n. 79 del 19/3/2026), per nuove attività, botteghe e laboratori.",
+      "Il 13 e il 19/12 abbiamo guardato 54 porte su 57. Quasi tutte chiuse con lucchetto, tre murate; alcune sembrano ingressi di abitazioni. Aperte solo tre: il 22, il 66 (il 19/12) e il 118-120, dove c'è un'osteria (da verificare se è il locale del Comune).",
+      "Dei 12 del bando: 10 chiusi, 66 e 118-120 aperti. Nella delibera non ci sono date per il bando.",
       "Nella via è aperto il cantiere degli ipogei: 1,46 milioni di euro, lavori consegnati il 22/04/2026 per 365 giorni (dal cartello)."
     ],
     "visto": [
       [
         "Aperto?",
-        "Nessuna porta con un'attività aperta (13 e 19/12). Il laboratorio del legno al 92-94 di domenica era chiuso."
+        "Aperti solo il 22, il 66 (il 19/12) e il 118-120 (osteria, da verificare). Il laboratorio del legno al 92-94 di domenica era chiuso."
       ],
       [
         "Com'è messa",
@@ -129,6 +424,706 @@
         "testo": "I lavori degli ipogei di via Cava (CUP E55C15000100001) finiranno entro aprile 2027?",
         "stato": "da_inviare"
       }
+    ],
+    "notizia": "Il Comune vuole dare 12 locali di via Cava a nuove botteghe: 10 li abbiamo trovati chiusi, 2 aperti",
+    "numeri": [
+      [
+        "57",
+        "porte nel piano degli affitti"
+      ],
+      [
+        "12",
+        "scelte per il bando"
+      ],
+      [
+        "54",
+        "guardate da noi"
+      ],
+      [
+        "2",
+        "del bando trovate aperte"
+      ]
     ]
-  }
+  },
+  "porte": [
+    {
+      "civ": "3",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Porta ad arco murata (foto 1); seconda foto: portone di legno a due ante più nuovo, chiavistello con lucchetto, muro rifatto.",
+      "mq": 42.0,
+      "eur": 67.0,
+      "foto": [
+        2,
+        3
+      ]
+    },
+    {
+      "civ": "20",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "",
+      "mq": 11.0,
+      "eur": 18.0,
+      "foto": [
+        4
+      ]
+    },
+    {
+      "civ": "22",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "aperta",
+      "nota": "Segnata «aperta» sul posto il 13/12: porta d'ingresso nuova, bianca.",
+      "mq": 91.0,
+      "eur": 145.0,
+      "foto": [
+        5
+      ]
+    },
+    {
+      "civ": "28",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone di legno dipinto (disegno di un ponte), lucchetto; locandina Stella Maris del 27/9: chiuso ma curato.",
+      "mq": 76.0,
+      "eur": 122.0,
+      "foto": [
+        6
+      ]
+    },
+    {
+      "civ": "34",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone di metallo a due ante, lucchetto, coperto di graffiti: sembra in disuso.",
+      "mq": 29.0,
+      "eur": 52.0,
+      "foto": [
+        7
+      ]
+    },
+    {
+      "civ": "38",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone di legno rovinato, sbarra con lucchetto, necrologi affissi: in disuso.",
+      "mq": 40.0,
+      "eur": 72.0,
+      "foto": [
+        8
+      ]
+    },
+    {
+      "civ": "39",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone di legno bianco a due ante, lucchetto.",
+      "mq": 37.0,
+      "eur": 67.0,
+      "foto": [
+        9
+      ]
+    },
+    {
+      "civ": "40",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone di lamiera arrugginita, lucchetto, graffiti: in disuso.",
+      "mq": 104.0,
+      "eur": 187.0,
+      "foto": [
+        10
+      ]
+    },
+    {
+      "civ": "40-42 e vico Spagnolo 2",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Porticina di legno con lucchetto, coperta di vernice spray.",
+      "mq": 51.0,
+      "eur": null,
+      "foto": [
+        11
+      ]
+    },
+    {
+      "civ": "41",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone di legno bianco, sbarra con lucchetto, graffiti.",
+      "mq": 28.0,
+      "eur": 50.0,
+      "foto": [
+        12
+      ]
+    },
+    {
+      "civ": "42",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone ad arco di legno bianco, lucchetto; in discreto stato.",
+      "mq": 36.0,
+      "eur": 65.0,
+      "foto": [
+        13
+      ]
+    },
+    {
+      "civ": "44",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone di lamiera, chiavistello con lucchetto, graffiti, necrologio affisso.",
+      "mq": 41.0,
+      "eur": 74.0,
+      "foto": [
+        14
+      ]
+    },
+    {
+      "civ": "44/50",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Civ. 46: portone di legno grigio con un'asse inchiodata di traverso, graffiti: in disuso; civ. 48: portone ad arco bianco con lunetta a raggiera e citofono: ingresso curato, sembra un'abitazione.",
+      "mq": 51.0,
+      "eur": 92.0,
+      "foto": [
+        15,
+        16
+      ]
+    },
+    {
+      "civ": "45",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone di legno a due ante con sbarra e lucchetto, graffiti, cartoni per terra.",
+      "mq": 21.0,
+      "eur": 38.0,
+      "foto": [
+        17
+      ]
+    },
+    {
+      "civ": "46",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Dalla foto segnata come 44/50: portone di legno grigio con un'asse inchiodata di traverso, graffiti: in disuso.",
+      "mq": 12.0,
+      "eur": 22.0,
+      "foto": []
+    },
+    {
+      "civ": "50",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "",
+      "mq": 24.0,
+      "eur": 43.0,
+      "foto": []
+    },
+    {
+      "civ": "52",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "murata",
+      "nota": "Vano chiuso con un pannello intonacato, coperto di graffiti.",
+      "mq": 14.0,
+      "eur": 25.0,
+      "foto": [
+        18
+      ]
+    },
+    {
+      "civ": "53/55",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Grata di ferro con lucchetto davanti a una porta di legno bianca: in disuso.",
+      "mq": 28.0,
+      "eur": 50.0,
+      "foto": [
+        19
+      ]
+    },
+    {
+      "civ": "57",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "murata",
+      "nota": "Vano murato in pietra (si legge ancora il 57), transenne davanti; porticina con grata e blocchetti di cemento dietro, pannelli e una panchina davanti.",
+      "mq": 43.0,
+      "eur": 69.0,
+      "foto": [
+        20,
+        21
+      ]
+    },
+    {
+      "civ": "58",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone di metallo rosso a due ante, tettoia e lampadina sopra, cavi: chiuso ma sembra usato.",
+      "mq": 72.0,
+      "eur": 130.0,
+      "foto": [
+        22
+      ]
+    },
+    {
+      "civ": "62/63",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Da rifare: le foto che avevamo non sono di questa porta.",
+      "mq": 23.0,
+      "eur": 41.0,
+      "foto": []
+    },
+    {
+      "civ": "66",
+      "bando": true,
+      "laboratorio": false,
+      "esito": "aperta",
+      "nota": "Trovata aperta il 19/12 (segnata sul posto). Il 13/12 era chiusa: portone di legno bianco, sbarra con lucchetto, faretto, graffiti.",
+      "mq": 121.0,
+      "eur": 193.0,
+      "foto": [
+        23
+      ],
+      "delibera": 3
+    },
+    {
+      "civ": "67",
+      "bando": true,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Porta di metallo grigio scuro, pulita, senza lucchetto visibile; scritta «MATIA» accanto. Stessa porta della terza foto del 62-63.",
+      "mq": 14.0,
+      "eur": 25.0,
+      "foto": [
+        24
+      ],
+      "delibera": 4
+    },
+    {
+      "civ": "69-71",
+      "bando": true,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone scuro a due ante con sopraluce, graffiti; civico 69 sul muro.",
+      "mq": null,
+      "eur": null,
+      "foto": [
+        25
+      ],
+      "delibera": 8
+    },
+    {
+      "civ": "70",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Porta di metallo bianca, chiavistello con lucchetto, scritta spray.",
+      "mq": 13.0,
+      "eur": 23.4,
+      "foto": [
+        26
+      ]
+    },
+    {
+      "civ": "70/72",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "",
+      "nota": "",
+      "mq": 40.0,
+      "eur": 64.0,
+      "foto": []
+    },
+    {
+      "civ": "72",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone di legno bianco, lucchetto, graffiti.",
+      "mq": 16.0,
+      "eur": 29.0,
+      "foto": [
+        27
+      ]
+    },
+    {
+      "civ": "74/76",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone di legno bianco con grata, lucchetto; civico 74; in discreto stato.",
+      "mq": 58.0,
+      "eur": 92.0,
+      "foto": [
+        28
+      ]
+    },
+    {
+      "civ": "76",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Foto del cartello del cantiere: «Ipogei distretto di via Cava – Ipogeo La Fornace» (stesso CUP E55C15000100001, 1.461.159,05 €, consegna 22/04/2026, 365 giorni); progetto esecutivo D.D. 8958 del 29/11/2024; Soprintendenza 0197035 del 16/08/2023; delibera C.C. 119/2019, CIPE 10/2018, CIS Taranto.",
+      "mq": 16.0,
+      "eur": 29.0,
+      "foto": [
+        29
+      ]
+    },
+    {
+      "civ": "78",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone ad arco di palazzo, lunetta in ferro battuto, pomelli e buca delle lettere: sembra l'ingresso di un'abitazione.",
+      "mq": 35.0,
+      "eur": 63.0,
+      "foto": [
+        30
+      ]
+    },
+    {
+      "civ": "79",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone di metallo arrugginito, chiavistello con lucchetto, graffiti; cartello «Centro San Gaetano →».",
+      "mq": 13.0,
+      "eur": 23.0,
+      "foto": [
+        31
+      ]
+    },
+    {
+      "civ": "80/82",
+      "bando": true,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Civ. 80: portone grigio scuro con fori di aerazione, lucchetto; in buono stato; portone bianco con fori, lanterna, lucchetto (probabilmente l'82).",
+      "mq": 57.0,
+      "eur": 91.0,
+      "foto": [
+        32,
+        33
+      ],
+      "delibera": 9
+    },
+    {
+      "civ": "81",
+      "bando": true,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone grigio scuro, lucchetto; scritto a pennarello «ALICI SOTTO SALE» su tutte e due le ante.",
+      "mq": 30.0,
+      "eur": 54.0,
+      "foto": [
+        34
+      ],
+      "delibera": 5
+    },
+    {
+      "civ": "82/84",
+      "bando": true,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone di legno bianco rotto, assi inchiodate e staffe sul telaio, lucchetto; a sinistra si legge «86»: forse è l'84.",
+      "mq": 48.0,
+      "eur": 77.0,
+      "foto": [
+        35
+      ],
+      "delibera": 10
+    },
+    {
+      "civ": "83",
+      "bando": true,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone di legno bianco scrostato, catena con lucchetto, carrello della spesa abbandonato davanti: in disuso.",
+      "mq": null,
+      "eur": null,
+      "foto": [
+        36
+      ],
+      "delibera": 12
+    },
+    {
+      "civ": "84/88",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Civ. 88: portone bianco con cornice blu dipinta, lucchetto.",
+      "mq": 15.0,
+      "eur": 24.0,
+      "foto": [
+        37
+      ]
+    },
+    {
+      "civ": "86",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone ad arco di metallo grigio, cassetta della posta arancione e campanello: sembra l'ingresso di un'abitazione, in buono stato.",
+      "mq": 27.0,
+      "eur": 49.0,
+      "foto": [
+        38
+      ]
+    },
+    {
+      "civ": "87",
+      "bando": true,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Portone grigio-azzurro, faretto LED sopra, serratura; in discreto stato.",
+      "mq": 30.0,
+      "eur": 54.0,
+      "foto": [
+        39
+      ],
+      "delibera": 6
+    },
+    {
+      "civ": "89/91",
+      "bando": true,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Civ. 89: portone di legno bianco, sbarra con lucchetto, pannello rosa; davanti un puntello di ferro che regge un telo verde sopra la porta; portone di legno bianco, sbarra con lucchetto, muro in buono stato (probabilmente il 91).",
+      "mq": 66.0,
+      "eur": 112.0,
+      "foto": [
+        40,
+        41
+      ],
+      "delibera": 11
+    },
+    {
+      "civ": "90",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "",
+      "mq": 146.0,
+      "eur": 236.0,
+      "foto": []
+    },
+    {
+      "civ": "92",
+      "bando": false,
+      "laboratorio": true,
+      "esito": "chiusa",
+      "nota": "Vetrina con porte a pannelli e vetri, faretti nel soffitto, rosone «fiore della vita» dietro i vetri: sembra lo stesso laboratorio del 94.",
+      "mq": 15.0,
+      "eur": 27.0,
+      "foto": [
+        42
+      ]
+    },
+    {
+      "civ": "92/94",
+      "bando": false,
+      "laboratorio": true,
+      "esito": "",
+      "nota": "",
+      "mq": 115.0,
+      "eur": 178.0,
+      "foto": []
+    },
+    {
+      "civ": "93",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "",
+      "mq": 149.0,
+      "eur": 238.0,
+      "foto": []
+    },
+    {
+      "civ": "94",
+      "bando": false,
+      "laboratorio": true,
+      "esito": "chiusa",
+      "nota": "Vetrina «Lavorazione Artistica del Legno» (uomo vitruviano): attività, chiusa di domenica; da verificare se è ancora aperta.",
+      "mq": 28.0,
+      "eur": 50.0,
+      "foto": [
+        43
+      ]
+    },
+    {
+      "civ": "95",
+      "bando": true,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "",
+      "mq": 15.0,
+      "eur": 24.0,
+      "foto": [],
+      "delibera": 7
+    },
+    {
+      "civ": "96",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "murata",
+      "nota": "Vano murato con blocchi intonacati, stencil «Ultras 2014».",
+      "mq": 20.0,
+      "eur": 36.0,
+      "foto": [
+        44
+      ]
+    },
+    {
+      "civ": "97",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "",
+      "mq": 29.0,
+      "eur": 46.0,
+      "foto": []
+    },
+    {
+      "civ": "98",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "",
+      "nota": "",
+      "mq": 41.0,
+      "eur": 65.0,
+      "foto": []
+    },
+    {
+      "civ": "99",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "Ipogeo «il frantoio»: porta di lamiera chiusa, targa del Comune e cartello del cantiere.",
+      "mq": 160.0,
+      "eur": 262.0,
+      "foto": [
+        45
+      ]
+    },
+    {
+      "civ": "101",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "",
+      "mq": 94.6,
+      "eur": 142.0,
+      "foto": [
+        46
+      ]
+    },
+    {
+      "civ": "105",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "",
+      "mq": 30.0,
+      "eur": 54.0,
+      "foto": [
+        47
+      ]
+    },
+    {
+      "civ": "107",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "",
+      "mq": 85.0,
+      "eur": 136.0,
+      "foto": [
+        48
+      ]
+    },
+    {
+      "civ": "112 e 114",
+      "bando": true,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "",
+      "mq": 240.0,
+      "eur": 360.0,
+      "foto": [
+        49
+      ],
+      "delibera": 1
+    },
+    {
+      "civ": "116",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "",
+      "mq": 31.0,
+      "eur": 56.0,
+      "foto": [
+        50
+      ]
+    },
+    {
+      "civ": "118",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "chiusa",
+      "nota": "",
+      "mq": 6.0,
+      "eur": 11.0,
+      "foto": [
+        51
+      ]
+    },
+    {
+      "civ": "118-120",
+      "bando": true,
+      "laboratorio": false,
+      "esito": "aperta",
+      "nota": "Segnata «aperta» sul posto il 13/12: nella foto c'è un'osteria e lounge bar aperta, con accanto due porte di legno chiuse. Da verificare se il locale aperto è proprio quello del Comune.",
+      "mq": 42.0,
+      "eur": 63.0,
+      "foto": [
+        52
+      ],
+      "delibera": 2
+    },
+    {
+      "civ": "senza numero",
+      "bando": false,
+      "laboratorio": false,
+      "esito": "nontrovata",
+      "nota": "",
+      "mq": null,
+      "eur": null,
+      "foto": []
+    }
+  ]
 }

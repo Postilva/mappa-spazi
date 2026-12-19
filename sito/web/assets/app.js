@@ -953,6 +953,37 @@
       (tutte && p.data_sopralluogo ? '<p class="foto-nota">Dall\'esterno, ' + esc(dataIt(p.data_sopralluogo)) + ".</p>" : "") + "</div>";
   }
 
+  // via Cava, porta per porta (19/12/2026): tutti i civici in ordine di strada, in evidenza i 12 del bando e il laboratorio
+  var ESITI_PORTA = { chiusa: ["Chiusa", "chiuso"], murata: ["Murata", "chiuso"], aperta: ["Aperta", "in_uso"], nontrovata: ["Non trovata", "da_verificare"] };
+  function htmlPorte(p, x) {
+    var P = p.porte, nb = P.filter(function (q) { return q.bando; }).length, nl = P.filter(function (q) { return q.laboratorio; }).length;
+    var euro = function (v) { return v == null ? "" : (Math.round(v) + " €/mese"); };
+    var cella = function (q) {
+      var e = ESITI_PORTA[q.esito] || ["Da vedere", null], col = e[1] ? coloreUso(e[1]) : C.ink3;
+      var f = (q.foto || [])[0], img = f != null && galleriaFoto[f] ? '<img src="' + esc(galleriaFoto[f].src) + '" alt="" loading="lazy">' : '<span class="pt-vuota">senza foto</span>';
+      var tag = (q.bando ? '<span class="pt-tag bando">bando</span>' : "") + (q.laboratorio ? '<span class="pt-tag lab">laboratorio</span>' : "");
+      var dati = [q.mq ? Math.round(q.mq) + " m²" : "", euro(q.eur)].filter(Boolean).join(" · ");
+      var corpo = '<div class="pt-foto">' + img + tag + '</div><div class="pt-txt"><b>' + esc(q.civ) + '</b><span class="pt-es" style="color:' + col + '"><i style="background:' + col + '"></i>' + esc(e[0]) + "</span>" +
+        (dati ? '<span class="pt-dati">' + esc(dati) + "</span>" : "") + "</div>";
+      var cls = "porta" + (q.bando ? " in-bando" : "") + (q.laboratorio ? " in-lab" : "");
+      var tit = "Via Cava " + q.civ + (q.nota ? ": " + q.nota : "");
+      return f != null ? '<li class="' + cls + '"><button type="button" data-foto="' + f + '" title="' + esc(tit) + '">' + corpo + "</button></li>" :
+        '<li class="' + cls + '"><div title="' + esc(tit) + '">' + corpo + "</div></li>";
+    };
+    var filtri = '<div class="pt-filtri" role="group" aria-label="Quali porte">' +
+      '<button type="button" class="on" data-porte="tutte">Tutte · ' + P.length + "</button>" +
+      '<button type="button" data-porte="bando">I 12 del bando</button>' +
+      (nl ? '<button type="button" data-porte="lab">Laboratorio del legno</button>' : "") + "</div>";
+    var note = P.filter(function (q) { return (q.bando || q.laboratorio) && q.nota; }).map(function (q) {
+      return "<li><b>" + esc(q.civ) + "</b>" + (q.bando ? " (bando)" : " (laboratorio)") + ": " + esc(q.nota) + "</li>";
+    }).join("");
+    return sezione(x + "porte", "Porta per porta",
+      '<p class="sv-sotto">Le ' + P.length + " porte di via Cava nel piano degli affitti del Comune, in ordine di strada. In oro le " + nb +
+      " scelte per il bando (delibera di Giunta 79/2026); tocca una porta per la foto. Foto dalla strada, 13 e 19/12/2026.</p>" +
+      filtri + '<ul class="porte-griglia" data-vista-porte="tutte">' + P.map(cella).join("") + "</ul>" +
+      (note ? '<details class="pt-note"><summary>Cosa abbiamo visto ai civici del bando e al laboratorio</summary><ul>' + note + "</ul></details>" : ""), "sv-porte");
+  }
+
   /* ---------- scheda: una sola struttura per tutte (Antonio, 29/11 e 7/12/2026) ----------
      Tipo (t):
        "chiuso"    scheda d'inchiesta (visto sul posto: chiuso, abbandonato, rudere)
@@ -1012,6 +1043,7 @@
     // in cima: in breve (chiuso) · chi c'è oggi (in uso, fonte) · cosa sappiamo / cosa no (da capire, da vedere)
     if (chiuso && sc.in_breve) h.push('<section class="sv-breve" aria-labelledby="h-' + x + 'breve"><h2 id="h-' + x + 'breve">In breve</h2><ul>' +
       sc.in_breve.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul></section>");
+    if (p.porte && p.porte.length) h.push(htmlPorte(p, x));
     if (t === "in_uso" && sc.chi_ce) h.push('<section class="sv-oggi" aria-labelledby="h-oggi"><h2 id="h-oggi">Chi c\'è oggi</h2><p>' + sc.chi_ce + "</p></section>");
     if (fonte) h.push('<section class="sv-oggi" aria-labelledby="h-oggi"><h2 id="h-oggi">Chi c\'è oggi</h2><p>' + (sc.chi_ce ||
       (p.verifica ? "In uso. Fonte: " + esc(p.verifica.come) + (p.verifica.codici ? " (codice " + esc(p.verifica.codici) + ")" : "") + (p.verifica.conferma ? "; confermato su " + esc(p.verifica.conferma) : "") + "." :
@@ -1353,6 +1385,13 @@
       if (Math.abs(dx) > 40) galMostra(galAtt + (dx < 0 ? 1 : -1));
     });
     document.addEventListener("click", function (e) {
+      var fp = e.target.closest ? e.target.closest("[data-porte]") : null;
+      if (fp) {
+        var g = fp.closest(".sv-porte") && fp.closest(".sv-porte").querySelector(".porte-griglia");
+        if (g) g.setAttribute("data-vista-porte", fp.getAttribute("data-porte"));
+        [].forEach.call(fp.parentNode.children, function (k) { k.classList.toggle("on", k === fp); });
+        return;
+      }
       var b = e.target.closest ? e.target.closest("[data-foto]") : null;
       if (b) { e.preventDefault(); galMostra(+b.getAttribute("data-foto")); }
     });
