@@ -1,6 +1,7 @@
 /* Patrimonio comune – il censimento degli edifici del Comune di Taranto. JS vanilla, nessun framework.
    Dati: window.MAPPA_DATI (pagina unica claude.ai) oppure window.MAPPA_DATI_URL (versione normale).
-   Navigazione: #inizio, #mappa, #esempio, #metodo, #edificio-<foglio>-<particella>.
+   Navigazione: #inizio, #mappa, #esempio, #metodo, #edificio-<foglio>-<particella>. Su patrimonio.postilva.it gli stessi
+   indirizzi sono senza «#»: /mappa, /come-lavoriamo, /tamburi/ex-istituto-fs-nitti (vedi «indirizzi leggibili»).
    Segno dello strumento: il quadratino (un immobile). Vuoto = da verificare; con il centro pieno = secondo le
    fonti online è chiuso o probabilmente abbandonato; pieno = verificato (sul posto o con una fonte ufficiale affidabile). */
 (function () {
@@ -147,10 +148,85 @@
     industriali: "opificio o capannone", sport: "impianto sportivo", ruderi: "rudere (unità collabente)", altro: "altro locale" };
   function nLocali(p) { return p.n_locali === 1 ? "1 locale" : p.n_locali + " locali"; }
 
+  /* ---------- indirizzi leggibili (Antonio, 20/12/2026) ----------
+     Su patrimonio.postilva.it (window.MAPPA_PERCORSI) le pagine hanno indirizzi veri, senza «#»: /mappa,
+     /come-lavoriamo, /privacy, /scheda-di-esempio e per le schede /<quartiere>/<nome> (dati/indirizzi.csv, fissati:
+     non cambiano più). Dentro il codice le pagine restano chiavi «#…» (#mappa?…, #edificio-<id>): chiave() legge
+     l'indirizzo della barra, percorso() lo scrive, naviga() cambia pagina. I vecchi link con il «#» (/#edificio-202-220,
+     /#mappa?tipo=scuole) portano da soli all'indirizzo nuovo, e così i vecchi indirizzi di una scheda rinominata.
+     Nella pagina claude.ai resta tutto con il «#». */
+  var PERCORSI = !!window.MAPPA_PERCORSI;
+  var PAGINE = { inizio: "/", mappa: "/mappa", metodo: "/come-lavoriamo", privacy: "/privacy", esempio: "/scheda-di-esempio" };
+  var perIndirizzo = {}; // "tamburi/ex-istituto-fs-nitti" -> "202-220" (anche gli indirizzi vecchi)
+  function eRotta(h) { return /^#(inizio|mappa|esempio|metodo|privacy|elenco|edificio-[0-9a-z]+-[0-9a-z]+)?(\?|$)/i.test(h || ""); }
+  function percorso(h) { // chiave «#…» -> indirizzo da mostrare
+    if (!PERCORSI || !h || h.charAt(0) !== "#" || !eRotta(h)) return h;
+    var i = h.indexOf("?"), q = i >= 0 ? h.slice(i) : "", k = (i >= 0 ? h.slice(1, i) : h.slice(1)) || "inizio";
+    var m = /^edificio-(.+)$/.exec(k);
+    if (m) { var f = perId[m[1]]; return f && f.properties.indirizzo_web ? "/" + f.properties.indirizzo_web : location.pathname; }
+    return (k === "elenco" ? "/mappa" : PAGINE[k] || "/") + q;
+  }
+  function chiave() { // indirizzo della barra -> chiave «#…»
+    if (!PERCORSI) return location.hash;
+    var p = location.pathname.replace(/\/+$/, "") || "/", q = location.search;
+    for (var k in PAGINE) if (PAGINE[k] === p) return "#" + k + q;
+    var id = perIndirizzo[decodeURIComponent(p.slice(1)).toLowerCase()];
+    return "#edificio-" + (id || "non-trovata");
+  }
+  function naviga(h) { // come location.hash = h
+    if (!PERCORSI) { location.hash = h; return; }
+    var u = percorso(h);
+    if (u === location.pathname + location.search) return;
+    try { history.pushState(null, "", u); } catch (e) { location.href = u; return; }
+    vai();
+  }
+  function daVecchio() { // vecchio link con il «#» -> indirizzo nuovo, senza aggiungere un passo alla cronologia
+    if (!PERCORSI || !location.hash || !eRotta(location.hash)) return false;
+    try { history.replaceState(null, "", percorso(location.hash)); } catch (e) {}
+    return true;
+  }
+  function sistemaLink(el) { // i link «#…» scritti nell'HTML diventano indirizzi veri (si vedono passando sopra e si copiano)
+    if (el.nodeType !== 1) return;
+    var l = el.matches && el.matches('a[href^="#"]') ? [el] : [];
+    l = l.concat(Array.prototype.slice.call(el.querySelectorAll('a[href^="#"]')));
+    l.forEach(function (a) { var h = a.getAttribute("href"); if (eRotta(h)) a.setAttribute("href", percorso(h)); });
+  }
+  function avviaPercorsi() {
+    if (!PERCORSI) return;
+    edifici.forEach(function (f) {
+      var p = f.properties;
+      if (p.indirizzo_web) perIndirizzo[p.indirizzo_web] = p.id;
+      (p.indirizzi_vecchi || []).forEach(function (v) { perIndirizzo[v] = p.id; });
+    });
+    daVecchio();
+    sistemaLink(document.body);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        if (m.type === "attributes") sistemaLink(m.target);
+        else Array.prototype.forEach.call(m.addedNodes, sistemaLink);
+      });
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+    document.addEventListener("click", function (ev) { // i link interni cambiano pagina senza ricaricare
+      if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var a = ev.target.closest && ev.target.closest("a[href]");
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      var h = a.getAttribute("href");
+      if (h.charAt(0) === "#") { if (!eRotta(h)) return; h = percorso(h); }
+      var u = new URL(h, location.href);
+      if (u.origin !== location.origin || /\.[a-z0-9]+$/i.test(u.pathname)) return; // altro sito o un file
+      ev.preventDefault();
+      if (u.pathname + u.search === location.pathname + location.search) { if (dopo) vai(); return; }
+      try { history.pushState(null, "", u.pathname + u.search); } catch (e) { location.href = u.href; return; }
+      vai();
+    });
+    window.addEventListener("popstate", vai);
+    window.addEventListener("hashchange", function () { if (daVecchio()) vai(); });
+  }
+
   /* ---------- router ---------- */
   var VISTE = ["inizio", "mappa", "esempio", "metodo", "privacy"];
   function rotta(hash) {
-    var h = (hash == null ? location.hash : hash || "").replace(/^#/, "");
+    var h = (hash == null ? chiave() : hash || "").replace(/^#/, "");
     var par = {}, i = h.indexOf("?");
     if (i >= 0) { // #mappa?tipo=scuole&uso=in_uso&q=tamburi&z=15.2&c=17.23,40.47
       h.slice(i + 1).split("&").forEach(function (kv) {
@@ -187,19 +263,19 @@
     clearTimeout(timerSalva);
     if (!subito) { timerSalva = setTimeout(function () { salvaStato(true); }, 250); return; }
     if (correnteHash === null) return; // la pagina non è ancora partita
-    if (location.hash.split("?")[0] !== correnteHash.split("?")[0]) return; // si è già cambiato pagina
+    if (chiave().split("?")[0] !== correnteHash.split("?")[0]) return; // si è già cambiato pagina
     var s = {}, v = history.state || {};
     for (var k in v) s[k] = v[k];
     s.pc = 1; s.y = Math.round(window.scrollY || 0);
     var lato = $("#lista");
-    var hash = location.hash;
+    var hash = chiave();
     if (rotta().vista === "mappa") {
       s.lt = lato ? lato.scrollTop : 0; s.lim = limite;
       hash = hashMappa();
-      var nav = $('[data-nav="mappa"]'); if (nav) nav.setAttribute("href", hash); // «Mappa» nel menu torna alla mappa com'era
+      var nav = $('[data-nav="mappa"]'); if (nav) nav.setAttribute("href", percorso(hash)); // «Mappa» nel menu torna alla mappa com'era
     }
     correnteHash = hash;
-    try { history.replaceState(s, "", location.pathname + location.search + hash); } catch (e) {}
+    try { history.replaceState(s, "", PERCORSI ? percorso(hash) : location.pathname + location.search + hash); } catch (e) {}
   }
   function applicaStatoMappa(par) {
     var nT = par.tipo || "", nO = par.uso || "", nQ = par.q || "";
@@ -267,9 +343,10 @@
     }
     if (r.vista !== "esempio") ferma3d(); else riprendi3d();
     document.title = t;
-    correnteHash = location.hash;
+    correnteHash = chiave();
+    if (PERCORSI) { var can = $('link[rel="canonical"]'); if (can) can.setAttribute("href", location.origin + location.pathname); }
     if (r.vista === "mappa") {
-      var nav = $('[data-nav="mappa"]'); if (nav) nav.setAttribute("href", location.hash || "#mappa");
+      var nav = $('[data-nav="mappa"]'); if (nav) nav.setAttribute("href", percorso(chiave() || "#mappa"));
       if (mappa) setTimeout(function () { if (vistaDaURL) applicaVista(); else if (!vistaFatta && !selezionato) inquadraTutti(); else mappa.resize(); }, 0);
     }
     if (dopo) {
@@ -665,7 +742,7 @@
   function mostraSullaMappa(id) {
     selezionato = id;
     var c = perId[id].geometry.coordinates;
-    location.hash = "#mappa?z=16.5&c=" + num(c[0], 5) + "," + num(c[1], 5);
+    naviga("#mappa?z=16.5&c=" + num(c[0], 5) + "," + num(c[1], 5));
     setTimeout(function () { if (mappa) seleziona(id, true); }, 60);
   }
 
@@ -678,7 +755,7 @@
     if (id) { // se la voce è oltre il blocco mostrato, allunga l'elenco fino a lei
       for (var i = 0; i < visibili.length; i++) if (visibili[i].properties.id === id) { if (i >= limite) { limite = Math.ceil((i + 1) / PASSO) * PASSO; disegnaLista(); } break; }
     }
-    var voce = id && $('#lista a[href="#edificio-' + id + '"]');
+    var voce = id && $('#lista a[data-sel="' + id + '"]');
     if (voce) { voce.setAttribute("aria-current", "true"); if (window.innerWidth >= 860) voce.scrollIntoView({ block: "nearest" }); }
   }
 
@@ -950,6 +1027,7 @@
   function srcFotoScheda(f) {
     var src = typeof f === "string" ? f : (f.file || f.url || "");
     if (window.MAPPA_DATI && src && !/^https?:/.test(src)) src = "https://patrimonio.postilva.it/" + src; // pagina unica: le foto stanno sul sito
+    else if (PERCORSI && src && !/^(https?:|\/)/.test(src)) src = "/" + src; // indirizzi senza «#»: le foto dalla radice
     return src;
   }
   function creditiFoto(f) {
@@ -1483,7 +1561,7 @@
       if (t.getAttribute("data-tipo")) q.push("tipo=" + encodeURIComponent(t.getAttribute("data-tipo")));
       if (t.getAttribute("data-online")) q.push("uso=" + encodeURIComponent(t.getAttribute("data-online")));
       if (t.hasAttribute("data-zona")) q.push("q=" + encodeURIComponent(t.getAttribute("data-zona").toLowerCase()));
-      location.hash = "#mappa" + (q.length ? "?" + q.join("&") : "");
+      naviga("#mappa" + (q.length ? "?" + q.join("&") : ""));
       return;
     }
     if (t.hasAttribute("data-indietro")) { // «← …» nella scheda: come il tasto indietro del browser
@@ -1595,7 +1673,7 @@
     disegnaContatti();
     tabellaTipi();
     applicaFiltri();
-    window.addEventListener("hashchange", vai);
+    if (PERCORSI) avviaPercorsi(); else window.addEventListener("hashchange", vai);
     vai();
     creaMappa();
     var lato = $("#lista"); if (lato) lato.addEventListener("scroll", function () { salvaStato(); }, { passive: true });

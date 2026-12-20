@@ -26,6 +26,7 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(__file__))
 import tipi
+import indirizzi
 
 RADICE = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SITO = os.path.join(RADICE, "sito")
@@ -214,14 +215,14 @@ a:focus-visible { outline: 2px solid #e0b56a; outline-offset: 3px; }
 <p class="k">Patrimonio comune · errore 404</p>
 <h1>Questa pagina <em>non c'è.</em></h1>
 <p>L'indirizzo è sbagliato o la pagina è stata spostata. Il censimento degli edifici del Comune di Taranto è qui:</p>
-<a class="b" href="/#mappa">Apri la mappa</a><a class="b s" href="/">Pagina iniziale</a>
+<a class="b" href="/mappa">Apri la mappa</a><a class="b s" href="/">Pagina iniziale</a>
 </main>
 </body>
 </html>
 """
 
 
-def web_sito(corpo, css, js, meta, testa):
+def web_sito(corpo, css, js, meta, testa, feats):
     """Scrive sito/web/: la versione per patrimonio.postilva.it (Vercel). Nessuna richiesta a server esterni."""
     import shutil
     if os.path.isdir(WEB):
@@ -245,28 +246,39 @@ def web_sito(corpo, css, js, meta, testa):
     open(os.path.join(WEB, "favicon.svg"), "w", encoding="utf-8").write(FAVICON)
     import hashlib
     versione = hashlib.sha1((css + js).encode("utf-8")).hexdigest()[:10]  # cambia a ogni modifica: il browser riscarica
-    url = {"edifici": "dati/edifici.geojson?v=" + versione, "base": "dati/base.geojson?v=" + versione, "meta": meta, "osm": "dati/osm/"}
+    # indirizzi senza «#» (/mappa, /tamburi/…): tutto si chiede dalla radice, con «/» davanti (20/12/2026)
+    url = {"edifici": "/dati/edifici.geojson?v=" + versione, "base": "/dati/base.geojson?v=" + versione, "meta": meta, "osm": "/dati/osm/"}
     # conto anonimo delle visite con Vercel Web Analytics, senza cookie (Antonio, 15/12/2026); solo nella versione per il dominio
     pagina = ('<!doctype html>\n<html lang="it">\n<head>\n<meta charset="utf-8">\n'
               '<script defer src="/_vercel/insights/script.js"></script>\n'
               '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' + testa +
-              '<link rel="stylesheet" href="assets/vendor/maplibre-gl.css">\n<link rel="stylesheet" href="assets/app.css?v=' + versione + '">\n'
-              '<script src="assets/vendor/maplibre-gl.js"></script>\n</head>\n<body>\n' + corpo + '\n'
-              '<script>window.THREE_URL="assets/vendor/three.min.js";window.MAPPA_DATI_URL=' + json.dumps(url, ensure_ascii=False).replace("</", "<\\/") + ';</script>\n'
-              '<script src="assets/app.js?v=' + versione + '"></script>\n</body>\n</html>\n')
+              '<link rel="stylesheet" href="/assets/vendor/maplibre-gl.css">\n<link rel="stylesheet" href="/assets/app.css?v=' + versione + '">\n'
+              '<script src="/assets/vendor/maplibre-gl.js"></script>\n</head>\n<body>\n' + corpo + '\n'
+              '<script>window.MAPPA_PERCORSI=true;window.THREE_URL="/assets/vendor/three.min.js";window.MAPPA_DATI_URL=' + json.dumps(url, ensure_ascii=False).replace("</", "<\\/") + ';</script>\n'
+              '<script src="/assets/app.js?v=' + versione + '"></script>\n</body>\n</html>\n')
     open(os.path.join(WEB, "index.html"), "w", encoding="utf-8").write(pagina)
     open(os.path.join(WEB, "404.html"), "w", encoding="utf-8").write(PAGINA_404)  # pagina d'errore vera, non la home
     icone(WEB)
     open(os.path.join(WEB, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {URL_SITO}/sitemap.xml\n")
     oggi = meta.get("generato") or ""
+    # tutte le pagine e le schede, con gli indirizzi leggibili (20/12/2026)
+    voci = [(f"{URL_SITO}/", oggi)] + [(URL_SITO + p, oggi) for p in ("/mappa", "/come-lavoriamo", "/privacy")]
+    voci += [(f"{URL_SITO}/{f['properties']['indirizzo_web']}", f["properties"].get("ultima_modifica") or oggi) for f in feats]
     open(os.path.join(WEB, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f'  <url><loc>{URL_SITO}/</loc><lastmod>{oggi}</lastmod></url>\n</urlset>\n')
-    json.dump({"cleanUrls": True, "headers": [
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in voci) + "</urlset>\n")
+    # indirizzi senza «#»: /mappa, /come-lavoriamo, /privacy, /scheda-di-esempio e /<quartiere>/<nome> sono la stessa
+    # pagina (index.html), che legge l'indirizzo e mostra la scheda giusta; tutto il resto che non c'è dà 404.
+    # Le regole valgono solo se il file non esiste (assets, dati, img restano file).
+    pagine = [{"source": p, "destination": "/index.html"} for p in ("/mappa", "/come-lavoriamo", "/privacy", "/scheda-di-esempio")]
+    pagine.append({"source": "/:zona([a-z0-9-]+)/:nome([a-z0-9-]+)", "destination": "/index.html"})
+    json.dump({"cleanUrls": True, "rewrites": pagine, "headers": [
         {"source": "/dati/osm/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]},
         {"source": "/assets/(vendor|fonts)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]},
         {"source": "/(.*)\\.(html|js|css|json|geojson)", "headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}]},
         {"source": "/", "headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}]},
+        {"source": "/(mappa|come-lavoriamo|privacy|scheda-di-esempio)", "headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}]},
+        {"source": "/:zona([a-z0-9-]+)/:nome([a-z0-9-]+)", "headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}]},
         {"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"},
                                         {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"}]}]},
               open(os.path.join(WEB, "vercel.json"), "w"), indent=1)
@@ -275,6 +287,9 @@ def web_sito(corpo, css, js, meta, testa):
 def main():
     feats, fonti, st = edifici()
     per_indicazione = ricerca_online(feats)
+    nuovi = indirizzi.assegna(feats)  # indirizzi leggibili (/tamburi/ex-istituto-fs-nitti), fissati in dati/indirizzi.csv
+    if nuovi:
+        print(f"indirizzi nuovi: {nuovi} (dati/indirizzi.csv)")
     ids = {f["properties"]["id"] for f in feats}
     pol = json.load(open(os.path.join(RADICE, "dati/citta/poligoni.geojson")))["features"]
     base = [{"type": "Feature", "properties": {"livello": "edificio", "id": f["properties"]["id"]},
@@ -356,16 +371,16 @@ def main():
                  f'<meta property="og:image" content="{URL_SITO}/img/anteprima.jpg">\n<meta property="og:url" content="{URL_SITO}/">\n'
                  f'<meta name="twitter:card" content="summary_large_image">\n'
                  f'<meta name="theme-color" content="#0b0b0c">\n'
-                 f'<link rel="icon" href="favicon.svg" type="image/svg+xml">\n'
-                 f'<link rel="icon" href="icona-48.png" sizes="48x48" type="image/png">\n'
-                 f'<link rel="icon" href="icona-192.png" sizes="192x192" type="image/png">\n'
-                 f'<link rel="apple-touch-icon" href="apple-touch-icon.png">\n'
+                 f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+                 f'<link rel="icon" href="/icona-48.png" sizes="48x48" type="image/png">\n'
+                 f'<link rel="icon" href="/icona-192.png" sizes="192x192" type="image/png">\n'
+                 f'<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
                  # nome del sito per Google (come su bonifiche.postilva.it)
                  + '<script type="application/ld+json">' + json.dumps({
                      "@context": "https://schema.org", "@type": "WebSite", "name": TITOLO, "alternateName": "Patrimonio comune – Postilva",
                      "url": URL_SITO + "/", "inLanguage": "it",
                      "publisher": {"@type": "Organization", "name": "Postilva", "url": "https://www.postilva.it/"}}, ensure_ascii=False) + '</script>\n' +
-                 f'<link rel="stylesheet" href="assets/fonts.css">\n')
+                 f'<link rel="stylesheet" href="/assets/fonts.css">\n')
 
     # 1) file unico per claude.ai (frammento, tutto incorporato)
     dati_js = ("window.MAPPA_DATI=" + json.dumps({"edifici": gj_edifici, "base": gj_base, "meta": meta, "osm": osm},
@@ -377,7 +392,7 @@ def main():
     open(os.path.join(SITO, "dist/pagina-claude.html"), "w", encoding="utf-8").write(pagina)
 
     # 2) versione per il dominio (patrimonio.postilva.it): file separati, tutto servito dal nostro server
-    web_sito(corpo, css_web, js, meta, testa_web)
+    web_sito(corpo, css_web, js, meta, testa_web, feats)
 
     kb = lambda s: len(s.encode("utf-8")) / 1024
     print(f"in mappa: {len(feats)} particelle, {st['locali']} locali · solo abitazioni (non pubblicate): {st['solo_abitazioni']} · "

@@ -1,5 +1,27 @@
 {
  "cleanUrls": true,
+ "rewrites": [
+  {
+   "source": "/mappa",
+   "destination": "/index.html"
+  },
+  {
+   "source": "/come-lavoriamo",
+   "destination": "/index.html"
+  },
+  {
+   "source": "/privacy",
+   "destination": "/index.html"
+  },
+  {
+   "source": "/scheda-di-esempio",
+   "destination": "/index.html"
+  },
+  {
+   "source": "/:zona([a-z0-9-]+)/:nome([a-z0-9-]+)",
+   "destination": "/index.html"
+  }
+ ],
  "headers": [
   {
    "source": "/dati/osm/(.*)",
@@ -30,6 +52,24 @@
   },
   {
    "source": "/",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=0, must-revalidate"
+    }
+   ]
+  },
+  {
+   "source": "/(mappa|come-lavoriamo|privacy|scheda-di-esempio)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=0, must-revalidate"
+    }
+   ]
+  },
+  {
+   "source": "/:zona([a-z0-9-]+)/:nome([a-z0-9-]+)",
    "headers": [
     {
      "key": "Cache-Control",
