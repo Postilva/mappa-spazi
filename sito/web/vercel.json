@@ -3,23 +3,23 @@
  "rewrites": [
   {
    "source": "/mappa",
-   "destination": "/index.html"
+   "destination": "/"
   },
   {
    "source": "/come-lavoriamo",
-   "destination": "/index.html"
+   "destination": "/"
   },
   {
    "source": "/privacy",
-   "destination": "/index.html"
+   "destination": "/"
   },
   {
    "source": "/scheda-di-esempio",
-   "destination": "/index.html"
+   "destination": "/"
   },
   {
    "source": "/:zona([a-z0-9-]+)/:nome([a-z0-9-]+)",
-   "destination": "/index.html"
+   "destination": "/"
   }
  ],
  "headers": [

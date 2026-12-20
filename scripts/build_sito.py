@@ -270,8 +270,8 @@ def web_sito(corpo, css, js, meta, testa, feats):
     # indirizzi senza «#»: /mappa, /come-lavoriamo, /privacy, /scheda-di-esempio e /<quartiere>/<nome> sono la stessa
     # pagina (index.html), che legge l'indirizzo e mostra la scheda giusta; tutto il resto che non c'è dà 404.
     # Le regole valgono solo se il file non esiste (assets, dati, img restano file).
-    pagine = [{"source": p, "destination": "/index.html"} for p in ("/mappa", "/come-lavoriamo", "/privacy", "/scheda-di-esempio")]
-    pagine.append({"source": "/:zona([a-z0-9-]+)/:nome([a-z0-9-]+)", "destination": "/index.html"})
+    pagine = [{"source": p, "destination": "/"} for p in ("/mappa", "/come-lavoriamo", "/privacy", "/scheda-di-esempio")]
+    pagine.append({"source": "/:zona([a-z0-9-]+)/:nome([a-z0-9-]+)", "destination": "/"})
     json.dump({"cleanUrls": True, "rewrites": pagine, "headers": [
         {"source": "/dati/osm/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]},
         {"source": "/assets/(vendor|fonts)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]},
