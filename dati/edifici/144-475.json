@@ -142,11 +142,13 @@
     "domande": [
       {
         "testo": "Che scuola era l'edificio di viale della Repubblica (foglio 144, particella 475) e da quando non lo è più?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       },
       {
         "testo": "L'edificio, o l'abitazione che ne fa parte, è concesso a qualcuno? A che titolo?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       }
     ],
     "segnala": "Se sai che scuola era, scrivicelo."

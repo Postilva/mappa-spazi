@@ -115,6 +115,11 @@
       {
         "testo": "Il negozio del Comune in Postierla Via Nuova (foglio 319, particella 1060) è murato: ci sono progetti per recuperarlo, insieme agli edifici crollati accanto?",
         "stato": "da_inviare"
+      },
+      {
+        "testo": "Quali locali del Comune in questo edificio sono liberi e quali assegnati? A chi, con quale titolo, a che canone e fino a quando?",
+        "stato": "inviata",
+        "data": "2026-12-20"
       }
     ]
   }

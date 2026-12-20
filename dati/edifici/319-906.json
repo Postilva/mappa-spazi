@@ -128,7 +128,8 @@
     "domande": [
       {
         "testo": "I locali di via Duomo usati dal comitato dei Giochi del Mediterraneo (particelle 906 e 4668) a chi sono assegnati oggi?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-20"
       }
     ]
   }

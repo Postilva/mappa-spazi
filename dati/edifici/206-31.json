@@ -142,11 +142,13 @@
     "domande": [
       {
         "testo": "Quali uffici pubblici usano oggi il palazzo di piazza Sandro Pertini 4, e quanti piani sono vuoti?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       },
       {
         "testo": "Perché il Comune lo vende (piano delle alienazioni 2026 n. 31), e dove andranno gli uffici?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       }
     ]
   }

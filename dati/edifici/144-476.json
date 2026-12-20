@@ -196,15 +196,18 @@
     "domande": [
       {
         "testo": "I lavori dell'ex mercato coperto (CUP E53D21000510001) sono finiti e collaudati? Quanto sono costati?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       },
       {
         "testo": "Chi gestirà il centro (asilo nido, mercato, campi sportivi), con quale procedura, e quando apre?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       },
       {
         "testo": "Entro quando il PNRR chiede che l'opera sia in funzione?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       }
     ],
     "conosci": "Andavi al mercato coperto di viale della Repubblica? Sai quando ha chiuso, o chi dovrebbe gestire il centro nuovo? Raccontacelo."

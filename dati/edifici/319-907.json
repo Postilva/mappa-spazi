@@ -137,6 +137,11 @@
       {
         "testo": "Il palazzo di via Duomo (foglio 319, particella 907) è stato sgomberato? Cosa vuole farne il Comune?",
         "stato": "da_inviare"
+      },
+      {
+        "testo": "Quali locali del Comune in questo edificio sono liberi e quali assegnati? A chi, con quale titolo, a che canone e fino a quando?",
+        "stato": "inviata",
+        "data": "2026-12-20"
       }
     ]
   }

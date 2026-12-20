@@ -95,6 +95,13 @@
         "Com'è messo",
         "Facciata e portone rifatti, in buono stato."
       ]
+    ],
+    "domande": [
+      {
+        "testo": "Quali locali del Comune in questo edificio sono liberi e quali assegnati? A chi, con quale titolo, a che canone e fino a quando?",
+        "stato": "inviata",
+        "data": "2026-12-20"
+      }
     ]
   }
 }

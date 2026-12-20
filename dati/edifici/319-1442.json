@@ -179,7 +179,8 @@
     "domande": [
       {
         "testo": "Via Duomo 216 (alienazioni 2026, n. 36) e 220 (valorizzazioni, n. 22) sono liberi? Se no, chi li usa e con quale titolo?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-20"
       }
     ],
     "notizia": "Il Comune vende il 216 a 11.400 € e affitta il 220 a 35 € al mese: tutti e due sono chiusi",

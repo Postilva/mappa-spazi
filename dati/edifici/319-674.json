@@ -436,11 +436,17 @@
     "domande": [
       {
         "testo": "A che punto è il bando per i 12 locali di via Cava (delibera di Giunta n. 79/2026)?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-20"
       },
       {
         "testo": "I lavori degli ipogei di via Cava (CUP E55C15000100001) finiranno entro aprile 2027?",
         "stato": "da_inviare"
+      },
+      {
+        "testo": "Quali locali del Comune in via Cava sono liberi e quali assegnati? A chi, con quale titolo, a che canone e fino a quando?",
+        "stato": "inviata",
+        "data": "2026-12-20"
       }
     ],
     "notizia": "Il Comune vuole dare 12 locali di via Cava a nuove botteghe: 10 li abbiamo trovati chiusi, 2 aperti",

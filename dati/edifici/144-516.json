@@ -146,11 +146,13 @@
     "domande": [
       {
         "testo": "L'area di servizio di viale Cannata (foglio 144, particella 516) è su beni del Comune? Chi aveva la concessione, e da quando è chiusa?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       },
       {
         "testo": "Il Comune ha in programma una nuova concessione o un altro uso?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       }
     ],
     "conosci": "Ti ricordi quando ha chiuso il distributore di viale Cannata? Raccontacelo."

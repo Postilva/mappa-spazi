@@ -134,11 +134,13 @@
     "domande": [
       {
         "testo": "Il magazzino di viale Cannata (foglio 145, particella 934) è ancora in uso a Kyma Ambiente? Da quando è in queste condizioni?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       },
       {
         "testo": "Il tetto crollato è stato controllato per l'amianto? È prevista la messa in sicurezza o la demolizione?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       }
     ],
     "conosci": "Sai quando ha chiuso il deposito dei rifiuti di viale Cannata? Raccontacelo."

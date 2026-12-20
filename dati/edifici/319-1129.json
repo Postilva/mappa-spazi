@@ -104,7 +104,8 @@
     "domande": [
       {
         "testo": "Il locale di largo Blasi 9 (valorizzazioni n. 25) è libero o usato da qualcuno?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-20"
       }
     ],
     "notizia": "Il Comune lo affitta a 27 € al mese: dalla strada non si capisce se è libero",

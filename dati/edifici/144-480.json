@@ -121,7 +121,8 @@
     "domande": [
       {
         "testo": "L'edificio scolastico di viale della Repubblica (foglio 144, particella 480) è concesso a qualcuno? A chi e a che titolo?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       }
     ]
   }

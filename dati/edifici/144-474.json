@@ -206,11 +206,13 @@
       },
       {
         "testo": "Perché il Comune la vende invece di recuperarla, come l'ex mercato coperto qui vicino? Con quali vincoli d'uso?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       },
       {
         "testo": "L'edificio è stato controllato per l'amianto e per la sicurezza strutturale?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       }
     ],
     "conosci": "Hai studiato o insegnato all'Ungaretti? Ricordi perché ha chiuso, o hai un'idea su cosa potrebbe diventare? Raccontacelo."

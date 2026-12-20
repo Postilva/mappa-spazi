@@ -132,7 +132,8 @@
     "domande": [
       {
         "testo": "Chi gestisce il nido «Pastore», con quale contratto e fino a quando?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       }
     ]
   }

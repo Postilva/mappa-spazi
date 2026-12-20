@@ -149,11 +149,13 @@
     "domande": [
       {
         "testo": "Quali sono i tre negozi del Comune in piazza Brodolini (foglio 145, particella 214)? Sono liberi o concessi?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       },
       {
         "testo": "Di chi è il mercato coperto di via La Torre, e cosa se ne vuole fare?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       }
     ]
   }

@@ -110,6 +110,12 @@
         "Riconoscere la particella esatta sulla mappa catastale."
       ]
     ],
-    "domande": []
+    "domande": [
+      {
+        "testo": "Quali locali del Comune in questo edificio sono liberi e quali assegnati? A chi, con quale titolo, a che canone e fino a quando?",
+        "stato": "inviata",
+        "data": "2026-12-20"
+      }
+    ]
   }
 }

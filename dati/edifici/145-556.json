@@ -2341,7 +2341,8 @@
     "domande": [
       {
         "testo": "Quali sono i tre locali del Comune nel complesso di viale Nenni (foglio 145, particella 556)? Sono liberi o concessi?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       }
     ]
   }

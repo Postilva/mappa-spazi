@@ -89,6 +89,12 @@
         "Sarebbe affidato a una fondazione e aperto ogni tanto. Riferito sul posto da chi abita o lavora lì: da verificare sugli atti del Comune."
       ]
     ],
-    "domande": []
+    "domande": [
+      {
+        "testo": "Quali locali del Comune in questo edificio sono liberi e quali assegnati? A chi, con quale titolo, a che canone e fino a quando?",
+        "stato": "inviata",
+        "data": "2026-12-20"
+      }
+    ]
   }
 }

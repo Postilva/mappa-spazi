@@ -124,7 +124,8 @@
     "domande": [
       {
         "testo": "L'impianto sportivo di viale della Liberazione (foglio 144, particella 864) è concesso a una parrocchia o a un'associazione? Con quale atto e fino a quando?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       }
     ]
   }

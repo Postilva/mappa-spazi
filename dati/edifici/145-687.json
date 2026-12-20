@@ -121,11 +121,13 @@
     "domande": [
       {
         "testo": "Il negozio e il locale «per esigenze pubbliche» di viale Cannata (foglio 145, particella 687) sono concessi a qualcuno? A che titolo?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       },
       {
         "testo": "Il giardino «Mazzarello» è aperto al pubblico? Chi lo cura?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       }
     ]
   }

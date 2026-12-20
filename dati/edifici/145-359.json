@@ -121,7 +121,8 @@
     "domande": [
       {
         "testo": "Che cosa risulta oggi al Comune per la «sala per spettacoli» di via Sommovigo (foglio 145, particella 359)? È chiusa, o è stata trasformata?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       }
     ],
     "segnala": "Ti ricordi il teatro di via Sommovigo? Scrivicelo."

@@ -172,6 +172,11 @@
       {
         "testo": "Il negozio del Comune nel palazzo (C/1) a chi andrà?",
         "stato": "da_inviare"
+      },
+      {
+        "testo": "Quali locali del Comune in questo edificio sono liberi e quali assegnati? A chi, con quale titolo, a che canone e fino a quando?",
+        "stato": "inviata",
+        "data": "2026-12-20"
       }
     ],
     "notizia": "Secondo il cartello i lavori finivano a ottobre 2026: il 19/12 il cantiere era ancora aperto",

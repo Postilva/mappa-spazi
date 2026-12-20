@@ -108,7 +108,8 @@
     "domande": [
       {
         "testo": "Il canile di via della Murgia Tarantina (foglio 144, particella 750) è il canile comunale? Chi lo gestisce, con quale contratto?",
-        "stato": "da_inviare"
+        "stato": "inviata",
+        "data": "2026-12-09"
       }
     ]
   }
