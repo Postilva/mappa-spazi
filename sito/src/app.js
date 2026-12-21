@@ -151,7 +151,7 @@
   /* ---------- indirizzi leggibili (Antonio, 20/12/2026) ----------
      Su patrimonio.postilva.it (window.MAPPA_PERCORSI) le pagine hanno indirizzi veri, senza «#»: /mappa,
      /come-lavoriamo, /privacy, /scheda-di-esempio e per le schede /<quartiere>/<nome> (dati/indirizzi.csv, fissati:
-     non cambiano più). Dentro il codice le pagine restano chiavi «#…» (#mappa?…, #edificio-<id>): chiave() legge
+     non cambiano più). Dentro il codice le pagine restano chiavi «#…» (#mappa?…, #edificio-<id>): chiaveIndirizzo() legge
      l'indirizzo della barra, percorso() lo scrive, naviga() cambia pagina. I vecchi link con il «#» (/#edificio-202-220,
      /#mappa?tipo=scuole) portano da soli all'indirizzo nuovo, e così i vecchi indirizzi di una scheda rinominata.
      Nella pagina claude.ai resta tutto con il «#». */
@@ -166,7 +166,7 @@
     if (m) { var f = perId[m[1]]; return f && f.properties.indirizzo_web ? "/" + f.properties.indirizzo_web : location.pathname; }
     return (k === "elenco" ? "/mappa" : PAGINE[k] || "/") + q;
   }
-  function chiave() { // indirizzo della barra -> chiave «#…»
+  function chiaveIndirizzo() { // indirizzo della barra -> chiave «#…»
     if (!PERCORSI) return location.hash;
     var p = location.pathname.replace(/\/+$/, "") || "/", q = location.search;
     for (var k in PAGINE) if (PAGINE[k] === p) return "#" + k + q;
@@ -226,7 +226,7 @@
   /* ---------- router ---------- */
   var VISTE = ["inizio", "mappa", "esempio", "metodo", "privacy"];
   function rotta(hash) {
-    var h = (hash == null ? chiave() : hash || "").replace(/^#/, "");
+    var h = (hash == null ? chiaveIndirizzo() : hash || "").replace(/^#/, "");
     var par = {}, i = h.indexOf("?");
     if (i >= 0) { // #mappa?tipo=scuole&uso=in_uso&q=tamburi&z=15.2&c=17.23,40.47
       h.slice(i + 1).split("&").forEach(function (kv) {
@@ -263,12 +263,12 @@
     clearTimeout(timerSalva);
     if (!subito) { timerSalva = setTimeout(function () { salvaStato(true); }, 250); return; }
     if (correnteHash === null) return; // la pagina non è ancora partita
-    if (chiave().split("?")[0] !== correnteHash.split("?")[0]) return; // si è già cambiato pagina
+    if (chiaveIndirizzo().split("?")[0] !== correnteHash.split("?")[0]) return; // si è già cambiato pagina
     var s = {}, v = history.state || {};
     for (var k in v) s[k] = v[k];
     s.pc = 1; s.y = Math.round(window.scrollY || 0);
     var lato = $("#lista");
-    var hash = chiave();
+    var hash = chiaveIndirizzo();
     if (rotta().vista === "mappa") {
       s.lt = lato ? lato.scrollTop : 0; s.lim = limite;
       hash = hashMappa();
@@ -343,10 +343,10 @@
     }
     if (r.vista !== "esempio") ferma3d(); else riprendi3d();
     document.title = t;
-    correnteHash = chiave();
+    correnteHash = chiaveIndirizzo();
     if (PERCORSI) { var can = $('link[rel="canonical"]'); if (can) can.setAttribute("href", location.origin + location.pathname); }
     if (r.vista === "mappa") {
-      var nav = $('[data-nav="mappa"]'); if (nav) nav.setAttribute("href", percorso(chiave() || "#mappa"));
+      var nav = $('[data-nav="mappa"]'); if (nav) nav.setAttribute("href", percorso(chiaveIndirizzo() || "#mappa"));
       if (mappa) setTimeout(function () { if (vistaDaURL) applicaVista(); else if (!vistaFatta && !selezionato) inquadraTutti(); else mappa.resize(); }, 0);
     }
     if (dopo) {
