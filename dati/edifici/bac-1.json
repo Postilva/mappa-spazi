@@ -1,0 +1,245 @@
+{
+  "id": "bac-1",
+  "foglio": "",
+  "particella": "",
+  "categoria_catastale": "",
+  "descrizione": "",
+  "unita": [],
+  "nome": "Parco della musica (ex Baraccamenti Cattolica)",
+  "indirizzo": "",
+  "lat": 40.46945,
+  "lon": 17.2507,
+  "via_vicina": {
+    "nome": "Via Federico Di Palma",
+    "distanza_m": null,
+    "fonte": "Comune di Taranto (via Di Palma 133)",
+    "verificata": true
+  },
+  "zona": {
+    "nome": "Borgo Umbertino",
+    "distanza_m": null,
+    "fonte": "Comune di Taranto",
+    "verificata": true
+  },
+  "quartiere": "",
+  "superficie_m2": null,
+  "uso_originario": "",
+  "stato": "da_verificare",
+  "data_sopralluogo": "2026-12-26",
+  "autori": [],
+  "foto": [
+    {
+      "file": "img/sop-bac-1-1.jpg",
+      "descrizione": "Il parco giochi e, in fondo, l'edificio con i ponteggi e la gru",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-bac-1-2.jpg",
+      "descrizione": "Il cantiere, chiuso dalle lamiere",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-bac-1-3.jpg",
+      "descrizione": "La piazza, con le casette di legno chiuse",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-bac-1-4.jpg",
+      "descrizione": "Il fabbricato con le targhe dell'ASL e dell'ITS Mobilità",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-bac-1-5.jpg",
+      "descrizione": "Uno dei bunker, con la porta chiusa",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-bac-1-6.jpg",
+      "descrizione": "Il cartello del Comune, con le regole del parco",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    }
+  ],
+  "storia": [
+    {
+      "data": "2014",
+      "testo": "Fino a quest'anno l'area è dello Stato; prima era una caserma della Marina, con un cinema-teatro e capannoni.",
+      "fonte": "Gazzetta del Mezzogiorno, marzo 2024; TMS Engineering",
+      "chiusura": false
+    },
+    {
+      "data": "2016",
+      "testo": "Arriva il finanziamento della Presidenza del Consiglio: oltre 9 milioni di euro.",
+      "fonte": "Gazzetta del Mezzogiorno, marzo 2024",
+      "chiusura": false
+    },
+    {
+      "data": "giugno 2020",
+      "testo": "Cominciano i lavori. A novembre il cantiere si ferma per i ritrovamenti archeologici.",
+      "fonte": "TMS Engineering; Taranto2Mari, 22/11/2026",
+      "chiusura": false
+    },
+    {
+      "data": "2024-03-08",
+      "testo": "Aprono la piazza e i primi due fabbricati. Per il teatro si parla dell'autunno o della fine dell'anno.",
+      "fonte": "Comune di Taranto; Gazzetta del Mezzogiorno, marzo 2024",
+      "chiusura": false
+    },
+    {
+      "data": "2026-02-05",
+      "testo": "La fine dei lavori è annunciata entro l'anno. Si parla di affidare il teatro al Conservatorio Paisiello e il bar a privati, con un bando.",
+      "fonte": "Buonasera24, 05/02/2026",
+      "chiusura": false
+    },
+    {
+      "data": "2026-12-26",
+      "testo": "Nel parco c'è ancora un cantiere, con gru e ponteggi.",
+      "fonte": "Sopralluogo Postilva",
+      "chiusura": false
+    }
+  ],
+  "stima": {
+    "livello": null,
+    "min_eur": null,
+    "max_eur": null,
+    "prezzario": "",
+    "note": "stima parametrica di massima, non perizia"
+  },
+  "idee_riuso": [],
+  "modello_3d": null,
+  "fonti": [
+    {
+      "titolo": "Parco della Musica",
+      "ente": "Comune di Taranto",
+      "data": "",
+      "url": "https://www.comune.taranto.it/it/vivere/parco-della-musica",
+      "uso": "apertura, indirizzo, progetto Calliope"
+    },
+    {
+      "titolo": "Taranto, un parco della musica agli ex baraccamenti",
+      "ente": "L'Edicola",
+      "data": "2024-03",
+      "url": "https://ledicola.it/attualita/taranto-un-parco-della-musica-agli-ex-baraccamenti-ospitera-spazi-per-anziani-e-bimbi/",
+      "uso": "proprietà, posti del teatro, usi previsti"
+    },
+    {
+      "titolo": "Ex Baraccamenti Cattolica: inaugurazione del primo lotto",
+      "ente": "La Gazzetta del Mezzogiorno",
+      "data": "2024-03",
+      "url": "https://www.lagazzettadelmezzogiorno.it/news/taranto/1482088/taranto-ex-baraccamenti-cattolica-inaugurazione-del-primo-lotto-nel-giorno-della-donna.html",
+      "uso": "finanziamenti, bunker, tempi del teatro"
+    },
+    {
+      "titolo": "Nuovo teatro al Parco della Musica",
+      "ente": "Buonasera24",
+      "data": "2026-02-05",
+      "url": "https://www.buonasera24.it/news/cronaca/910115/nuovo-teatro-al-parco-della-musica-la-gestione-affidata-al-conservatorio-paisiello.html",
+      "uso": "tempi e gestione annunciati"
+    },
+    {
+      "titolo": "Agli ex Baraccamenti cresce il Teatro della Musica",
+      "ente": "Taranto2Mari",
+      "data": "2026-11-22",
+      "url": "https://www.taranto2mari.it/en/news/agli-ex-baraccamenti-cresce-il-teatro-della-musica-foyer-sala-concerti-e-camerini-nel-parco-della-marina-22-11-2026",
+      "uso": "stato del cantiere"
+    },
+    {
+      "titolo": "Ex Baraccamenti Cattolica",
+      "ente": "TMS Engineering (progettisti)",
+      "data": "",
+      "url": "https://www.tmsengineering.it/ex-baraccamenti-cattolica/",
+      "uso": "superficie dell'area, progetto del teatro"
+    },
+    {
+      "titolo": "OpenStreetMap",
+      "ente": "© OpenStreetMap contributors",
+      "data": "2026-11-01",
+      "url": "https://www.openstreetmap.org/copyright",
+      "uso": "posizione",
+      "licenza": "ODbL"
+    }
+  ],
+  "ultima_modifica": "2026-12-27",
+  "fuori_elenco": {
+    "cosa": "parco e fabbricati",
+    "proprieta": "Comune di Taranto (ex Marina Militare, trasferito con il federalismo demaniale: L'Edicola, marzo 2024)",
+    "elenco": "non l'abbiamo trovato nell'elenco dei beni immobili 2024; 51 particelle dell'elenco non sono ancora localizzate"
+  },
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "notizia": "Il teatro del Parco della musica era atteso nel 2024: il 26/12/2026 c'era ancora il cantiere",
+    "numeri": [
+      [
+        "1,8 ettari",
+        "l'area dell'ex caserma"
+      ],
+      [
+        "oltre 9 milioni €",
+        "il finanziamento statale del 2016"
+      ],
+      [
+        "1,47 milioni €",
+        "da quattro compagnie petrolifere, per completare il teatro"
+      ],
+      [
+        "circa 440",
+        "i posti previsti nel teatro"
+      ]
+    ],
+    "sappiamo": [
+      "È del Comune: prima era un'area della Marina. La piazza è aperta dall'8/3/2024.",
+      "Nei fabbricati restaurati ci sono un ufficio dell'ASL per la ricerca e l'innovazione, un ambulatorio (lun–ven 8–14) e l'ITS Mobilità.",
+      "Il teatro non è pronto. A febbraio 2026 la fine dei lavori era annunciata entro l'anno.",
+      "Eni, TotalEnergies, Shell e Mitsui hanno dato 1,47 milioni per il teatro: sono compensazioni ambientali per il progetto Tempa Rossa."
+    ],
+    "non_sappiamo": [
+      "Quando apre il teatro.",
+      "Chi gestirà teatro, bar e altri spazi: non abbiamo trovato né una convenzione firmata né un bando.",
+      "Quanto si è speso finora.",
+      "A cosa servono oggi i bunker e gli altri fabbricati."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Ripassare in un giorno feriale, per vedere quali spazi sono aperti.",
+      "perche": "Il 26/12 era festa."
+    },
+    "visto": [
+      [
+        "Aperto?",
+        "La piazza sì. Uffici e casette di legno erano chiusi (26/12, era festa)."
+      ],
+      [
+        "Com'è messo",
+        "Piazza, parco giochi e fabbricati restaurati sono in buono stato. Un edificio ha gru e ponteggi, dietro le lamiere: quasi di sicuro è il teatro."
+      ],
+      [
+        "Scritte",
+        "Sulla porta dell'ITS c'è «work in progress». Il cartello del Comune all'ingresso, tra i divieti, ha anche una nota musicale."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Quando finiscono i lavori del teatro del Parco della musica? Quanto si è speso finora, compresi gli 1,47 milioni delle compensazioni Tempa Rossa?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Chi gestirà il teatro, il bar e gli altri fabbricati? C'è una convenzione con il Conservatorio Paisiello? È previsto un bando per il bar?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Con quale titolo l'ASL e l'ITS Mobilità usano i fabbricati del parco? Come sono usati i bunker?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Il parco è nell'elenco dei beni immobili del Comune? Con quali foglio e particelle?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
+}

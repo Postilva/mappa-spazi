@@ -66,11 +66,13 @@ def edifici():
         d = json.load(open(fn, encoding="utf-8"))
         if d.get("lat") is None or d.get("lon") is None:
             continue
-        st["schede"] += 1
+        fuori = d.get("fuori_elenco")  # luogo del Comune che non troviamo nell'elenco 2024 (Parco della musica): in mappa, ma non nei conti dell'elenco
+        if not fuori:
+            st["schede"] += 1
         us = d.get("unita", [])
         tt, n_ab, n_pert = tipi.classifica([u["categoria"] for u in us])
         st["abitazioni"] += n_ab
-        if not any(tt):
+        if not any(tt) and not fuori:
             st["solo_abitazioni"] += 1
             continue
         if d["id"] in nascosti:
@@ -79,7 +81,7 @@ def edifici():
         locali = [dict(u, tipo=t) for u, t in zip(us, tt) if t]
         conta = Counter(l["tipo"] for l in locali)
         ordine = [k for k, _ in tipi.TIPI]
-        tipi_p = sorted(conta, key=lambda k: (-conta[k], ordine.index(k)))
+        tipi_p = sorted(conta, key=lambda k: (-conta[k], ordine.index(k))) or ["altro"]
         st["locali"] += len(locali)
         p = {k: v for k, v in d.items() if k not in ("lat", "lon", "unita", "fonti", "descrizione", "categoria_catastale")}
         # le fonti uguali per tutte le schede si scrivono una volta sola (meta.fonti)
@@ -97,7 +99,7 @@ def edifici():
     def chiave(f):
         p = f["properties"]
         return ((p.get("zona") or {}).get("nome") or "￿", (p.get("via_vicina") or {}).get("nome") or "￿",
-                int(p["foglio"]), p["particella"].zfill(8))
+                int(p["foglio"] or 0), p["particella"].zfill(8))
     out.sort(key=chiave)
     return out, fonti, st
 
@@ -313,6 +315,7 @@ def main():
         "particelle_elenco": st["schede"] + da_loc, "localizzate": st["schede"], "da_localizzare": da_loc,
         "in_mappa": len(feats), "locali": st["locali"], "solo_abitazioni": st["solo_abitazioni"],
         "nascosti": st["nascosti"],
+        "fuori_elenco": sum(1 for f in feats if f["properties"].get("fuori_elenco")),
         "con_via": sum(1 for f in feats if f["properties"].get("via_vicina")),
         "verificati": sum(1 for f in feats if f["properties"].get("data_sopralluogo")),
         "verificati_fonte": sum(1 for f in feats if f["properties"].get("verifica") and not f["properties"].get("data_sopralluogo")),

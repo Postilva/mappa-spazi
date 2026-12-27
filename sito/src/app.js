@@ -139,6 +139,7 @@
   }
   function descrLocali(p) {
     if (p.porte) return p.porte.length + " porte del Comune lungo la via"; // una via intera, non un edificio (19/12/2026)
+    if (p.fuori_elenco) return p.fuori_elenco.cosa; // luogo del Comune che non troviamo nell'elenco 2024
     var c = {}, out = [];
     (p.locali || []).forEach(function (l) { c[l.tipo] = (c[l.tipo] || 0) + 1; });
     TIPI.forEach(function (t) { if (c[t[0]]) out.push(c[t[0]] === 1 ? "1 " + (UNO[t[0]] || t[1].toLowerCase()) : c[t[0]] + " " + (t[0] === "altro" ? "altri locali" : t[1].toLowerCase())); });
@@ -1289,7 +1290,12 @@
     if (p.n_pertinenze) altro.push(p.n_pertinenze + (p.n_pertinenze === 1 ? " pertinenza" : " pertinenze"));
     var pi = pianta(p.id, es ? p : null);
     h.push('<div class="sv-fondo"><h2>Per chi vuole i dettagli</h2>');
-    h.push('<details class="sv-det"><summary>Dati del catasto</summary><table class="sv-tab">' +
+    if (p.fuori_elenco) h.push('<details class="sv-det"><summary>Dati del catasto</summary><table class="sv-tab">' +
+      "<tr><td>Proprietà</td><td>" + esc(p.fuori_elenco.proprieta) + "</td></tr>" +
+      "<tr><td>Elenco 2024</td><td>" + esc(p.fuori_elenco.elenco) + "</td></tr>" +
+      "<tr><td>Foglio e particella</td><td>da trovare</td></tr>" +
+      "<tr><td>Posizione</td><td>" + esc(p.lat.toFixed(5)) + " N, " + esc(p.lon.toFixed(5)) + " E (da OpenStreetMap)</td></tr></table></details>");
+    else h.push('<details class="sv-det"><summary>Dati del catasto</summary><table class="sv-tab">' +
       "<tr><td>Proprietà</td><td>Comune di Taranto (elenco beni immobili 2024)</td></tr>" +
       "<tr><td>Foglio e particella</td><td>foglio " + esc(p.foglio) + ", particella " + esc(p.particella) + "</td></tr>" +
       "<tr><td>Unità</td><td>" + (p.locali || []).map(function (l) { return "sub. " + esc(l.subalterno || "–") + ": " + esc(l.categoria) + " – " + esc(l.categoria_descrizione) + (l.id ? ' <span class="fonte">(ID Comune ' + esc(l.id) + ")</span>" : ""); }).join("<br>") +
@@ -1642,7 +1648,7 @@
     });
     // «Cosa non è sulla mappa?»
     var n = meta.numeri || {}, f = function (k) { return n[k] == null ? "–" : numIt(n[k]); };
-    $("#fuori").innerHTML = "<p>La mappa mostra " + f("in_mappa") + " edifici del Comune di Taranto con " + f("locali") + " locali non residenziali (elenco dei beni immobili 2024). Non ci sono:</p><ul>" +
+    $("#fuori").innerHTML = "<p>La mappa mostra " + f("in_mappa") + " edifici del Comune di Taranto con " + f("locali") + " locali non residenziali (elenco dei beni immobili 2024)." + (n.fuori_elenco ? " Uno di questi, il Parco della musica, nell'elenco non lo troviamo: l'abbiamo aggiunto noi." : "") + " Non ci sono:</p><ul>" +
       "<li><b>" + f("solo_abitazioni") + " particelle con sole abitazioni</b> e loro pertinenze: il censimento riguarda gli spazi per attività, non gli alloggi;</li>" +
       "<li><b>" + f("da_localizzare") + " particelle dell'elenco non ancora trovate</b> sulla cartografia catastale: le chiederemo al Comune;</li>" +
       "<li><b>" + f("nascosti") + " particelle tolte</b> perché cabine, magazzini o scantinati: si rimettono se al sopralluogo risultano altro;</li>" +
