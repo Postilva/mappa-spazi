@@ -72,7 +72,7 @@
       "categoria_descrizione": "Uffici pubblici"
     }
   ],
-  "nome": "",
+  "nome": "Ex Mercato coperto",
   "indirizzo": "",
   "lat": 40.470169,
   "lon": 17.2410668,
@@ -89,10 +89,35 @@
     "verificata": false
   },
   "quartiere": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "chiuso",
+  "data_sopralluogo": "2026-12-26",
   "autori": [],
-  "foto": [],
+  "foto": [
+    {
+      "file": "img/sop-319-4714-1.jpg",
+      "descrizione": "La serranda abbassata, vicino al civico 72: sembra una vecchia edicola",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-319-4714-2.jpg",
+      "descrizione": "Il cortile interno, usato come parcheggio",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-319-4714-3.jpg",
+      "descrizione": "La targa della Direzione Entrate comunali, con l'intonaco staccato",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-319-4714-4.jpg",
+      "descrizione": "Il civico 72: Direzione Programmazione economico finanziaria, Economato",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    }
+  ],
   "storia": [],
   "stima": {
     "livello": null,
@@ -128,5 +153,59 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-26",
+  "uso_verificato": "da_capire",
+  "scheda": {
+    "tipo": "da_capire",
+    "sappiamo": [
+      "Il Comune qui ha due uffici (B/4) e nove negozi (C/1). Al civico 72 e nel cortile ci sono le targhe della Direzione Programmazione economico finanziaria e della Direzione Entrate comunali.",
+      "Un locale, al civico 74, è nel piano delle valorizzazioni 2026-2028 (n. 28): 41 m², 310 € al mese.",
+      "Il 26/12 almeno due locali avevano la serranda abbassata: uno, al 74, sembra una vecchia edicola."
+    ],
+    "non_sappiamo": [
+      "Da quando il 74 è chiuso, e se è uscito un avviso per affittarlo.",
+      "Quanti dei nove negozi sono affittati.",
+      "A cosa serve il primo piano."
+    ],
+    "torna": {
+      "quando": "",
+      "cosa": "Ripassare in un giorno feriale e contare i negozi aperti.",
+      "perche": "Il 26/12 era festa: un negozio chiuso non vuol dire vuoto."
+    },
+    "visto": [
+      [
+        "Aperto?",
+        "In parte. Uffici chiusi (era festa); al civico 80 una pasticceria chiusa, con le torte in vetrina."
+      ],
+      [
+        "Com'è messo",
+        "Intonaco staccato nel cortile e scritte sulla serranda accanto al 72."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Il locale di via Anfiteatro 74 (valorizzazioni n. 28) è libero? È uscito un avviso per affittarlo?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Quanti dei nove negozi dell'ex Mercato coperto sono affittati, e quanti sono liberi?",
+        "stato": "da_inviare"
+      }
+    ],
+    "notizia": "Il Comune vuole affittare il locale di via Anfiteatro 74 a 310 € al mese: il 26/12 era chiuso",
+    "numeri": [
+      [
+        "310 € al mese",
+        "l'affitto previsto per il civico 74"
+      ],
+      [
+        "41 m²",
+        "la superficie del locale"
+      ],
+      [
+        "9 negozi",
+        "del Comune in tutto l'edificio"
+      ]
+    ]
+  }
 }

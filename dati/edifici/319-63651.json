@@ -12,7 +12,7 @@
       "categoria_descrizione": "Negozi e botteghe"
     }
   ],
-  "nome": "",
+  "nome": "Chalet Rosa dei Venti",
   "indirizzo": "",
   "lat": 40.4673729,
   "lon": 17.2417036,
@@ -29,10 +29,17 @@
     "verificata": false
   },
   "quartiere": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-12-26",
   "autori": [],
-  "foto": [],
+  "foto": [
+    {
+      "file": "img/sop-319-63651-1.jpg",
+      "descrizione": "Il chiosco sul Lungomare, con l'insegna",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    }
+  ],
   "storia": [],
   "stima": {
     "livello": null,
@@ -68,5 +75,26 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-26",
+  "uso_verificato": "in_uso",
+  "scheda": {
+    "tipo": "in_uso",
+    "chi_ce": "Un chiosco sul Lungomare con gelateria e caffetteria: «Chalet Rosa dei Venti». Il 26/12 era aperto.",
+    "visto": [
+      [
+        "Aperto?",
+        "Sì (sabato 26/12, primo pomeriggio)."
+      ],
+      [
+        "Com'è messo",
+        "In buono stato."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Con quale titolo e a quale canone è dato in uso il chiosco del Lungomare (foglio 319, particella 63651)?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }

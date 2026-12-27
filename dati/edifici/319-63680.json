@@ -18,7 +18,7 @@
       "categoria_descrizione": "Costruzioni e fabbricati per speciali esigenze pubbliche"
     }
   ],
-  "nome": "",
+  "nome": "Peripatos Cafè e bagni pubblici",
   "indirizzo": "",
   "lat": 40.4737808,
   "lon": 17.2437155,
@@ -35,10 +35,29 @@
     "verificata": false
   },
   "quartiere": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "chiuso",
+  "data_sopralluogo": "2026-12-26",
   "autori": [],
-  "foto": [],
+  "foto": [
+    {
+      "file": "img/sop-319-63680-1.jpg",
+      "descrizione": "Il Peripatos Cafè, con la serranda abbassata",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-319-63680-2.jpg",
+      "descrizione": "I bagni pubblici del Comune, chiusi",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-319-63680-3.jpg",
+      "descrizione": "Il portico, con le foglie a terra; in fondo i bagni",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    }
+  ],
   "storia": [],
   "stima": {
     "livello": null,
@@ -74,5 +93,34 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-26",
+  "uso_verificato": "chiuso",
+  "scheda": {
+    "tipo": "chiuso",
+    "in_breve": [
+      "Un bar, il «Peripatos Cafè», e accanto i bagni pubblici del Comune, con il cartello «entrata libera».",
+      "Il 26/12 erano chiusi tutti e due.",
+      "Non sappiamo da quando, né perché."
+    ],
+    "visto": [
+      [
+        "Aperto?",
+        "No, né il bar né i bagni (26/12, era festa)."
+      ],
+      [
+        "Com'è messo",
+        "Foglie a terra sotto il portico e macchie di umido sul soffitto."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Perché i bagni pubblici vicino a via Viola (foglio 319, particella 63680) sono chiusi, e quando riaprono?",
+        "stato": "da_inviare"
+      },
+      {
+        "testo": "Il bar è in concessione? Fino a quando? Se è libero, è previsto un avviso?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }

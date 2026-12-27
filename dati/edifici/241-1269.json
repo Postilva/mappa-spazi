@@ -30,7 +30,7 @@
       "categoria_descrizione": "Opifici"
     }
   ],
-  "nome": "",
+  "nome": "ASL Taranto, Dipartimento di Prevenzione",
   "indirizzo": "",
   "lat": 40.4694192,
   "lon": 17.2516011,
@@ -49,10 +49,35 @@
   "quartiere": "",
   "superficie_m2": null,
   "uso_originario": "",
-  "stato": "da_verificare",
-  "data_sopralluogo": null,
+  "stato": "in_uso",
+  "data_sopralluogo": "2026-12-26",
   "autori": [],
-  "foto": [],
+  "foto": [
+    {
+      "file": "img/sop-241-1269-1.jpg",
+      "descrizione": "La targa dell'auditorium, Dipartimento di Prevenzione",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-241-1269-2.jpg",
+      "descrizione": "L'ingresso carrabile, con i mezzi sanitari nel cortile",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-241-1269-3.jpg",
+      "descrizione": "La mappa all'ingresso: uffici, sala conferenze, palestra",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    },
+    {
+      "file": "img/sop-241-1269-4.jpg",
+      "descrizione": "Gli orari dell'ambulatorio vaccinale",
+      "data": "2026-12-26",
+      "origine": "sopralluogo"
+    }
+  ],
   "storia": [],
   "stima": {
     "livello": null,
@@ -88,5 +113,30 @@
       "uso": "via più vicina e zona indicativa: ricavate in automatico, non verificate"
     }
   ],
-  "ultima_modifica": "2026-11-10"
+  "ultima_modifica": "2026-12-26",
+  "uso_verificato": "in_uso",
+  "scheda": {
+    "tipo": "in_uso",
+    "chi_ce": "Una sede dell'ASL Taranto: il Dipartimento di Prevenzione, con uffici, auditorium e un ambulatorio vaccinale.",
+    "visto": [
+      [
+        "Aperto?",
+        "È in uso. Dal cartello: ambulatorio vaccinale (dai 12 anni) il martedì e il giovedì, 9–12:30 e 15–16:30, senza prenotazione."
+      ],
+      [
+        "Com'è messo",
+        "In buono stato."
+      ],
+      [
+        "Scritte",
+        "Targa «PO Puglia FESR-FSE 2014/2020»; una mappa all'ingresso segna uffici, sala conferenze e palestra."
+      ]
+    ],
+    "domande": [
+      {
+        "testo": "Con quale titolo l'ASL usa gli edifici del Comune in via Leonida (foglio 241, particella 1269)?",
+        "stato": "da_inviare"
+      }
+    ]
+  }
 }
